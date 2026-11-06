@@ -16,6 +16,7 @@ const esquema = z.object({
   PAGO_BANCO: z.string().optional(),
   PAGO_TITULAR: z.string().optional(),
   PAGO_CLABE: z.string().optional(),
+  PAGO_TARJETA: z.string().optional(),
   CONTACT_TO_EMAIL: z
     .string()
     .email()

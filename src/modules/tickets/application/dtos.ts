@@ -8,7 +8,7 @@ import type { Ticket } from "../domain/ticket"
 export interface DatosPagoDTO {
   banco: string
   titular: string
-  clabe: string
+  cuenta: { tipo: "clabe" | "tarjeta"; numero: string }
 }
 
 /** Ítem tal como lo consume la presentación (montos en unidades, no centavos). */

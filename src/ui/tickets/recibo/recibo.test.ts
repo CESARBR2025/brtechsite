@@ -15,7 +15,7 @@ import PaginaTicket, { generateMetadata } from "@/src/app/t/[slug]/page"
 const cuerpo = "98765432109876543"
 const suma = [...cuerpo].reduce((s, d, i) => s + (Number(d) * [3, 7, 1][i % 3]) % 10, 0)
 const datos: DatosPagoDTO = {
-  banco: "Banco de prueba", titular: "Titular de prueba", clabe: `${cuerpo}${(10 - suma % 10) % 10}`,
+  banco: "Banco de prueba", titular: "Titular de prueba", cuenta: { tipo: "clabe", numero: `${cuerpo}${(10 - suma % 10) % 10}` },
 }
 const ticket: TicketPublicoDTO = {
   folio: "BRT-999999", slug: "recibo-ficticio", moneda: "MXN", fechaServicio: "2026-11-05",
@@ -71,12 +71,28 @@ describe("recibo público", () => {
     expect(html).toContain("Descargar comprobante")
     expect(html).not.toContain("OndasDiferidas")
     expect(html).toContain("987 654 32109876543 ")
+    expect(html).toContain("CLABE interbancaria")
+    expect(html).toContain("Copia los datos y transfiere desde tu banco.")
+    expect(html).not.toContain("Tarjeta de débito")
     for (const etiqueta of ["CLABE", "Monto", "Concepto"]) expect(html).toContain(`aria-label="Copiar ${etiqueta}"`)
     expect(html).toContain(encodeURIComponent(`Hola, ya pagué la nota ${ticket.folio} por ${formatearDinero(ticket.total, ticket.moneda)}. Te comparto mi comprobante.`))
     expect(html).toContain("print:flex")
     expect(html).toContain("Mantenimiento")
     expect(html).toContain("Subtotal")
     expect(html).not.toContain("Apellido de prueba")
+  })
+
+  it("presenta el pago con tarjeta de débito y conserva monto, concepto y comprobante", async () => {
+    dobles.datos.mockReturnValue({ ...datos, cuenta: { tipo: "tarjeta", numero: "4111111111111111" } })
+    const html = await renderizarRecibo()
+    for (const texto of ["Paga por transferencia", "Tarjeta de débito", "4111 1111 1111 1111", datos.banco, datos.titular, "Copia el número y transfiere o deposita desde tu banco.", "Ya transferí, enviar comprobante"]) {
+      expect(html).toContain(texto)
+    }
+    for (const etiqueta of ["Número de tarjeta", "Monto", "Concepto"]) expect(html).toContain(`aria-label="Copiar ${etiqueta}"`)
+    expect(html).toContain(encodeURIComponent(`Hola, ya pagué la nota ${ticket.folio} por ${formatearDinero(ticket.total, ticket.moneda)}. Te comparto mi comprobante.`))
+    expect(html).not.toContain("CLABE interbancaria")
+    expect(html).not.toContain('aria-label="Copiar CLABE"')
+    expect(html).not.toContain("Pedir datos de pago")
   })
 
   it("ofrece WhatsApp cuando no hay configuración bancaria", async () => {

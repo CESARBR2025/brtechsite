@@ -22,7 +22,7 @@ export function ComoPagar({ ticket, datos }: { ticket: TicketPublicoDTO; datos: 
       <h2 id="como-pagar" className="text-lg font-semibold text-text-primary">{datos ? "Paga por transferencia" : "Cómo pagar"}</h2>
       {datos ? (
         <>
-          <p className="mt-1 text-sm text-text-muted">Copia los datos y transfiere desde tu banco.</p>
+          <p className="mt-1 text-sm text-text-muted">{datos.cuenta.tipo === "clabe" ? "Copia los datos y transfiere desde tu banco." : "Copia el número y transfiere o deposita desde tu banco."}</p>
           <TarjetaBanco datos={datos} />
           <dl className="mt-2 divide-y divide-border">
             {filas.map((fila) => (
