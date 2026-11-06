@@ -13,7 +13,7 @@ import {
 
 const COLUMNAS_TICKET = `
   id, public_slug, folio, estado,
-  cliente_nombre, cliente_contacto, equipo_tipo, equipo_detalle, equipo_categoria, garantia_dias,
+  cliente_nombre, cliente_contacto, equipo_tipo, equipo_detalle, equipo_categoria, equipo_plataforma, garantia_dias,
   problema_reportado, diagnostico, trabajo_realizado, recomendaciones,
   nota_garantia, moneda, impuesto_centavos, pagado,
   to_char(fecha_servicio, 'YYYY-MM-DD') AS fecha_servicio,
@@ -115,9 +115,9 @@ export class RepositorioTicketsPostgres implements RepositorioTickets {
            cliente_nombre, cliente_contacto, equipo_tipo, equipo_detalle,
            problema_reportado, diagnostico, trabajo_realizado, recomendaciones,
            nota_garantia, moneda, impuesto_centavos, pagado, fecha_servicio,
-           creado_en, actualizado_en, publicado_en, equipo_categoria, garantia_dias
+           creado_en, actualizado_en, publicado_en, equipo_categoria, garantia_dias, equipo_plataforma
          ) VALUES (
-           $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22
+           $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23
          )
          ON CONFLICT (id) DO UPDATE SET
            public_slug = EXCLUDED.public_slug,
@@ -126,6 +126,7 @@ export class RepositorioTicketsPostgres implements RepositorioTickets {
            cliente_nombre = EXCLUDED.cliente_nombre,
            cliente_contacto = EXCLUDED.cliente_contacto,
            equipo_categoria = EXCLUDED.equipo_categoria,
+           equipo_plataforma = EXCLUDED.equipo_plataforma,
            garantia_dias = EXCLUDED.garantia_dias,
            equipo_tipo = EXCLUDED.equipo_tipo,
            equipo_detalle = EXCLUDED.equipo_detalle,
@@ -163,6 +164,7 @@ export class RepositorioTicketsPostgres implements RepositorioTickets {
           s.publicadoEn ? s.publicadoEn.toISOString() : null,
           s.equipoCategoria,
           s.garantiaDias,
+          s.equipoPlataforma,
         ],
       )
 

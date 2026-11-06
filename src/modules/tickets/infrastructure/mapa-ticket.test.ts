@@ -3,7 +3,7 @@ import { itemADominio, ticketADominio, type FilaItem, type FilaTicket } from "./
 
 const filaTicket: FilaTicket = {
   id: "ticket", public_slug: "slugtest0001", folio: "BRT-000001", estado: "borrador",
-  cliente_nombre: "Ana", cliente_contacto: null, equipo_categoria: "laptop", equipo_tipo: "Mi laptop", equipo_detalle: null,
+  cliente_nombre: "Ana", cliente_contacto: null, equipo_categoria: "laptop", equipo_plataforma: "windows", equipo_tipo: "Mi laptop", equipo_detalle: null,
   garantia_dias: 30, problema_reportado: null, diagnostico: null, trabajo_realizado: null,
   recomendaciones: null, nota_garantia: null, moneda: "MXN", impuesto_centavos: "50", pagado: false,
   fecha_servicio: "2026-11-06", creado_en: "2026-11-06T00:00:00Z", actualizado_en: "2026-11-06T00:00:00Z", publicado_en: null,
@@ -14,6 +14,16 @@ const filaItem: FilaItem = {
 }
 
 describe("mapa de tickets", () => {
+  it.each(["windows", "macos"])("rehidrata la plataforma %s", (plataforma) => {
+    const ticket = ticketADominio({ ...filaTicket, equipo_plataforma: plataforma }, [])
+    expect(ticket.equipo.plataforma).toBe(plataforma)
+    expect(ticket.instantanea().equipoPlataforma).toBe(plataforma)
+  })
+
+  it("una plataforma desconocida cae a Windows", () => {
+    expect(ticketADominio({ ...filaTicket, equipo_plataforma: "futura" }, []).equipo.plataforma).toBe("windows")
+  })
+
   it("rehidrata clasificación y garantía y ordena los conceptos", () => {
     const ticket = ticketADominio(filaTicket, [{ ...filaItem, id: "segundo", posicion: 1 }, filaItem])
     expect(ticket.equipo.categoria).toBe("laptop")

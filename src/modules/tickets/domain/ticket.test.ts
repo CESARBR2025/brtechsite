@@ -5,7 +5,7 @@ import { RelojFijo } from "@/src/testing/dobles"
 import { ItemTicket } from "./item-ticket"
 import { SlugTicket } from "./slug-ticket"
 import { Ticket, type DatosNuevoTicket } from "./ticket"
-import { CATEGORIAS_EQUIPO, ETIQUETA_CATEGORIA, type CategoriaEquipo } from "./clasificacion"
+import { CATEGORIAS_EQUIPO, ETIQUETA_CATEGORIA, type CategoriaEquipo, type PlataformaEquipo } from "./clasificacion"
 
 const reloj = new RelojFijo(new Date("2026-09-03T10:00:00.000Z"))
 
@@ -22,7 +22,7 @@ function nuevoTicket(items: ItemTicket[] = [], datos: Partial<DatosNuevoTicket> 
   return Ticket.crear(
     {
       cliente: { nombre: "Ana López" },
-      equipo: { categoria: "laptop", tipo: "Laptop", detalle: "Dell Inspiron 15" },
+      equipo: { plataforma: "windows", categoria: "laptop", tipo: "Laptop", detalle: "Dell Inspiron 15" },
       fechaServicio: new Date("2026-09-03T00:00:00.000Z"),
       impuesto: Dinero.desdeUnidades(50),
       items,
@@ -82,30 +82,50 @@ describe("Ticket", () => {
 })
 
 describe("Clasificación del ticket", () => {
+  it.each(CATEGORIAS_EQUIPO)("guarda y rehidrata macOS en %s sin restricciones cruzadas", (categoria) => {
+    const t = nuevoTicket([], { equipo: { categoria, plataforma: "macos" } })
+    expect(t.equipo.plataforma).toBe("macos")
+    expect(t.instantanea().equipoPlataforma).toBe("macos")
+    expect(Ticket.desdePersistencia(t.instantanea()).equipo.plataforma).toBe("macos")
+    t.actualizarEquipoYConceptos({ categoria, plataforma: "windows" }, [], reloj)
+    expect(t.equipo.plataforma).toBe("windows")
+    expect(t.instantanea().equipoPlataforma).toBe("windows")
+  })
+
+  it("rechaza plataforma inválida al crear y actualizar sin alterar el ticket", () => {
+    const equipo = { categoria: "laptop" as const, plataforma: "linux" as PlataformaEquipo }
+    expect(() => nuevoTicket([], { equipo })).toThrow(DatosInvalidos)
+    expect(() => nuevoTicket([], { equipo })).toThrow("La plataforma del equipo no es válida")
+    const t = nuevoTicket()
+    const anterior = t.instantanea()
+    expect(() => t.actualizarEquipoYConceptos(equipo, [], reloj)).toThrow(DatosInvalidos)
+    expect(t.instantanea()).toEqual(anterior)
+  })
+
   const bateria = new ItemTicket({ id: "bateria", concepto: "Batería", clase: "pieza", pieza: "bateria", cantidad: 1, precioUnitario: Dinero.cero() })
   const ensamble = new ItemTicket({ id: "ensamble", concepto: "Armado", clase: "ensamble", cantidad: 1, precioUnitario: Dinero.cero() })
 
   it("rechaza una pieza incompatible al crear", () => {
-    expect(() => nuevoTicket([bateria], { equipo: { categoria: "pc" } })).toThrow('La pieza "Batería" no aplica a PC de escritorio')
+    expect(() => nuevoTicket([bateria], { equipo: { plataforma: "windows", categoria: "pc" } })).toThrow('La pieza "Batería" no aplica a PC de escritorio')
   })
 
   it.each(CATEGORIAS_EQUIPO.filter((categoria) => categoria !== "pc"))("rechaza ensamble en %s", (categoria) => {
-    expect(() => nuevoTicket([ensamble], { equipo: { categoria } })).toThrow("El ensamble solo aplica a PC de escritorio")
+    expect(() => nuevoTicket([ensamble], { equipo: { plataforma: "windows", categoria } })).toThrow("El ensamble solo aplica a PC de escritorio")
   })
 
   it("permite ensamble en PC", () => {
-    expect(nuevoTicket([ensamble], { equipo: { categoria: "pc" } }).items).toHaveLength(1)
+    expect(nuevoTicket([ensamble], { equipo: { plataforma: "windows", categoria: "pc" } }).items).toHaveLength(1)
   })
 
   it("valida el cambio de equipo y conserva el estado si falla", () => {
     const t = nuevoTicket([bateria])
     const anterior = t.instantanea()
-    expect(() => t.actualizarEquipo({ categoria: "pc" }, reloj)).toThrow(DatosInvalidos)
+    expect(() => t.actualizarEquipo({ plataforma: "windows", categoria: "pc" }, reloj)).toThrow(DatosInvalidos)
     expect(t.instantanea()).toEqual(anterior)
   })
 
   it("valida el reemplazo de conceptos sin dejar cambios parciales", () => {
-    const t = nuevoTicket([], { equipo: { categoria: "pc" } })
+    const t = nuevoTicket([], { equipo: { plataforma: "windows", categoria: "pc" } })
     const anterior = t.instantanea()
     expect(() => t.reemplazarItems([bateria], reloj)).toThrow(DatosInvalidos)
     expect(t.instantanea()).toEqual(anterior)
@@ -113,21 +133,21 @@ describe("Clasificación del ticket", () => {
 
   it("cambia laptop a PC quitando la batería en un solo paso", () => {
     const t = nuevoTicket([bateria])
-    t.actualizarEquipoYConceptos({ categoria: "pc", tipo: "Mi PC" }, [ensamble], reloj)
-    expect(t.equipo).toEqual({ categoria: "pc", tipo: "Mi PC", detalle: null })
+    t.actualizarEquipoYConceptos({ plataforma: "windows", categoria: "pc", tipo: "Mi PC" }, [ensamble], reloj)
+    expect(t.equipo).toEqual({ categoria: "pc", plataforma: "windows", tipo: "Mi PC", detalle: null })
     expect(t.items).toEqual([ensamble])
     expect(t.instantanea()).toMatchObject({ equipoCategoria: "pc", garantiaDias: null })
   })
 
   it.each(CATEGORIAS_EQUIPO)("usa el nombre por defecto de %s", (categoria) => {
-    const t = nuevoTicket([], { equipo: { categoria, tipo: "  " } })
+    const t = nuevoTicket([], { equipo: { plataforma: "windows", categoria, tipo: "  " } })
     expect(t.equipo.tipo).toBe(ETIQUETA_CATEGORIA[categoria])
-    t.actualizarEquipo({ categoria }, reloj)
+    t.actualizarEquipo({ plataforma: "windows", categoria }, reloj)
     expect(t.equipo.tipo).toBe(ETIQUETA_CATEGORIA[categoria])
   })
 
   it("valida también la categoría en tiempo de ejecución", () => {
-    expect(() => nuevoTicket([], { equipo: { categoria: "tablet" as CategoriaEquipo } })).toThrow(DatosInvalidos)
+    expect(() => nuevoTicket([], { equipo: { plataforma: "windows", categoria: "tablet" as CategoriaEquipo } })).toThrow(DatosInvalidos)
   })
 
   it.each([-1, 366, 1.5, NaN, Infinity])("rechaza garantía %s al crear y modificar", (garantiaDias) => {
@@ -147,7 +167,7 @@ describe("Clasificación del ticket", () => {
   it("impide reclasificar o fijar garantía de un ticket archivado", () => {
     const t = nuevoTicket()
     t.archivar(reloj)
-    expect(() => t.actualizarEquipoYConceptos({ categoria: "pc" }, [], reloj)).toThrow(OperacionNoPermitida)
+    expect(() => t.actualizarEquipoYConceptos({ plataforma: "windows", categoria: "pc" }, [], reloj)).toThrow(OperacionNoPermitida)
     expect(() => t.fijarGarantia(30, reloj)).toThrow(OperacionNoPermitida)
   })
 })

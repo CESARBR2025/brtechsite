@@ -95,7 +95,7 @@ describe.skipIf(!activa)("RepositorioTicketsPostgres (integración)", () => {
     expect(recargado?.items).toHaveLength(0)
     expect(recargado?.total.unidades).toBe(0)
   }, TIMEOUT)
-  it("persiste categoría, garantía y clasificación al crear y actualizar", async () => {
+  it("persiste categoría, plataforma, garantía y clasificación al crear y actualizar", async () => {
     const crear = new CrearTicket(repo, generadorIdCrypto, generadorSlugNanoid, relojSistema)
     const actualizar = new ActualizarTicket(repo, generadorIdCrypto, relojSistema)
     const datos = {
@@ -111,21 +111,22 @@ describe.skipIf(!activa)("RepositorioTicketsPostgres (integración)", () => {
     const r = await crear.ejecutar(datos)
     creados.push(r.id)
     const creado = await repo.obtenerPorId(r.id)
-    expect(creado?.equipo).toMatchObject({ categoria: "laptop", tipo: "Mi laptop" })
+    expect(creado?.equipo).toMatchObject({ categoria: "laptop", plataforma: "windows", tipo: "Mi laptop" })
     expect(creado?.garantiaDias).toBe(30)
     expect(creado?.items[0]).toMatchObject({ clase: "pieza", pieza: "bateria", etiqueta: "Batería", piezaAnterior: "Agotada" })
     expect(creado?.items[1]).toMatchObject({ clase: "mantenimiento", pieza: null, etiqueta: null, piezaAnterior: null })
 
-    await actualizar.ejecutar(r.id, { ...datos, equipo: { categoria: "pc", tipo: "PC nueva" }, garantiaDias: 365, items: [
+    await actualizar.ejecutar(r.id, { ...datos, equipo: { categoria: "pc", plataforma: "macos", tipo: "PC nueva" }, garantiaDias: 365, items: [
       { concepto: "SSD", clase: "pieza", pieza: "disco", etiqueta: "SSD nuevo", piezaAnterior: "HDD", cantidad: 2, precioUnitario: 100 },
     ] })
     const actualizado = await repo.obtenerPorSlug(creado!.slug)
-    expect(actualizado?.equipo).toMatchObject({ categoria: "pc", tipo: "PC nueva" })
+    expect(actualizado?.equipo).toMatchObject({ categoria: "pc", plataforma: "macos", tipo: "PC nueva" })
     expect(actualizado?.garantiaDias).toBe(365)
     expect(actualizado?.items).toHaveLength(1)
     expect(actualizado?.items[0]).toMatchObject({ clase: "pieza", pieza: "disco", etiqueta: "SSD nuevo", piezaAnterior: "HDD" })
     expect(actualizado?.total.centavos).toBe(20000)
     const listado = await repo.listar()
+    expect(listado.find((ticket) => ticket.id === r.id)?.equipo.plataforma).toBe("macos")
     expect(listado.find((ticket) => ticket.id === r.id)?.items[0].piezaAnterior).toBe("HDD")
 
     await actualizar.ejecutar(r.id, { ...datos, garantiaDias: null, items: [] })

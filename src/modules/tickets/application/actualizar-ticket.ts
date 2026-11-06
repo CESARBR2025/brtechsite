@@ -4,7 +4,7 @@ import type { GeneradorId } from "@/src/modules/shared/domain/id"
 import type { Reloj } from "@/src/modules/shared/domain/reloj"
 import type { RepositorioTickets } from "../domain/repositorio-tickets"
 import type { DatosTicketEntrada } from "./entrada"
-import { construirItems, parsearCategoria, parsearFechaServicio } from "./ensamblado"
+import { construirItems, parsearCategoria, parsearFechaServicio, parsearPlataforma } from "./ensamblado"
 
 export class ActualizarTicket {
   constructor(
@@ -21,7 +21,7 @@ export class ActualizarTicket {
 
     ticket.actualizarCliente(datos.cliente, this.reloj)
     ticket.actualizarEquipoYConceptos(
-      { ...datos.equipo, categoria: parsearCategoria(datos.equipo.categoria) },
+      { ...datos.equipo, categoria: parsearCategoria(datos.equipo.categoria), plataforma: parsearPlataforma(datos.equipo.plataforma) },
       construirItems(datos.items ?? [], this.generadorId),
       this.reloj,
     )

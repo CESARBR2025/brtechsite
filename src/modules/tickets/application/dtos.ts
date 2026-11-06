@@ -1,6 +1,6 @@
 import { Dinero } from "@/src/modules/shared/domain/dinero"
 import { montoEnLetra } from "@/src/modules/shared/domain/monto-en-letra"
-import type { CategoriaEquipo, ClaseConcepto, TipoPieza } from "../domain/clasificacion"
+import type { CategoriaEquipo, ClaseConcepto, PlataformaEquipo, TipoPieza } from "../domain/clasificacion"
 import { derivarEscena, etiquetaDe, type EscenaServicio } from "./escena-servicio"
 import type { EstadoTicket } from "../domain/estado-ticket"
 import type { Ticket } from "../domain/ticket"
@@ -35,7 +35,7 @@ export interface TicketPublicoDTO {
   publicadoEn: string | null
   pagado: boolean
   cliente: { nombre: string; contacto: string | null }
-  equipo: { categoria: CategoriaEquipo; tipo: string; detalle: string | null }
+  equipo: { categoria: CategoriaEquipo; plataforma: PlataformaEquipo; tipo: string; detalle: string | null }
   problemaReportado: string | null
   diagnostico: string | null
   trabajoRealizado: string | null
@@ -100,7 +100,7 @@ export function aTicketPublicoDTO(ticket: Ticket): TicketPublicoDTO {
   const manoDeObra = ticket.items.filter((item) => item.clase !== "pieza").reduce((suma, item) => suma.mas(item.importe), Dinero.cero())
   return {
     garantiaDias: ticket.garantiaDias,
-    escena: derivarEscena(ticket.equipo.categoria, ticket.items),
+    escena: derivarEscena(ticket.equipo.categoria, ticket.items, ticket.equipo.plataforma),
     desglose: { piezas: piezas.unidades, manoDeObra: manoDeObra.unidades },
     totalEnLetra: montoEnLetra(ticket.total, ticket.moneda),
     folio: ticket.folio,

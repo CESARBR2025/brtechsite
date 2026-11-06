@@ -1,4 +1,4 @@
-import { type CategoriaEquipo, type ClaseConcepto, type TipoPieza, PIEZAS_POR_CATEGORIA } from "../domain/clasificacion"
+import { type CategoriaEquipo, type ClaseConcepto, type PlataformaEquipo, type TipoPieza, PIEZAS_POR_CATEGORIA } from "../domain/clasificacion"
 
 export type EscenaInterior = "pieza" | "mantenimiento" | "ensamble" | "diagnostico" | null
 export type EscenaPantalla = "logo" | "sistema" | "programas" | "sistema_y_programas"
@@ -6,6 +6,7 @@ export type ClasePrincipal = "ensamble" | "diagnostico" | "pieza" | "mantenimien
 
 export interface EscenaServicio {
   categoria: CategoriaEquipo
+  plataforma: PlataformaEquipo
   principal: ClasePrincipal
   interior: EscenaInterior
   pantalla: EscenaPantalla
@@ -42,7 +43,7 @@ export function etiquetaDe(item: ConceptoClasificado): string {
   return texto.length > 24 ? `${texto.slice(0, 23)}…` : texto
 }
 
-export function derivarEscena(categoria: CategoriaEquipo, items: readonly ConceptoClasificado[]): EscenaServicio {
+export function derivarEscena(categoria: CategoriaEquipo, items: readonly ConceptoClasificado[], plataforma: PlataformaEquipo = "windows"): EscenaServicio {
   const tiene = (clase: ClaseConcepto) => items.some((item) => item.clase === clase)
   const soloDiagnostico = items.length > 0 && items.every((item) => item.clase === "diagnostico")
   const ensamble = categoria === "pc" && tiene("ensamble")
@@ -57,6 +58,7 @@ export function derivarEscena(categoria: CategoriaEquipo, items: readonly Concep
 
   return {
     categoria,
+    plataforma,
     principal: ensamble ? "ensamble" : soloDiagnostico ? "diagnostico" : tiene("pieza") ? "pieza" : tiene("mantenimiento") ? "mantenimiento" : sistema ? "sistema" : programas.length ? "programa" : "otro",
     interior: categoria === "otro" ? null : ensamble ? "ensamble" : soloDiagnostico ? "diagnostico" : protagonista ? "pieza" : tiene("mantenimiento") ? "mantenimiento" : null,
     pantalla: sistema && programas.length ? "sistema_y_programas" : sistema ? "sistema" : programas.length ? "programas" : "logo",

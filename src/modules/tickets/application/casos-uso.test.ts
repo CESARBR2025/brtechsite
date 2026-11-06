@@ -56,6 +56,7 @@ describe("Casos de uso de tickets", () => {
 
     const t = await repo.obtenerPorId(r.id)
     expect(t?.estado).toBe("borrador")
+    expect(t?.equipo.plataforma).toBe("windows")
     expect(t?.total.unidades).toBe(1200) // 900 + 1.5*200
   })
 
@@ -95,6 +96,32 @@ describe("Casos de uso de tickets", () => {
     const t = await repo.obtenerPorId(r.id)
     expect(t?.items).toHaveLength(1)
     expect(t?.total.unidades).toBe(150)
+    expect(t?.equipo.plataforma).toBe("windows")
+  })
+
+  it("crea y actualiza la plataforma y la propaga a los DTO y la escena", async () => {
+    const datos = datosBase()
+    datos.equipo.plataforma = "macos"
+    const r = await crear.ejecutar(datos)
+    const consultar = new ConsultarTickets(repo)
+    expect((await consultar.obtenerDetalle(r.id)).equipo.plataforma).toBe("macos")
+    await estado.publicar(r.id)
+    expect((await publico.ejecutar(r.slug)).escena.plataforma).toBe("macos")
+    await actualizar.ejecutar(r.id, { ...datos, equipo: { ...datos.equipo, plataforma: "windows" } })
+    const dto = await publico.ejecutar(r.slug)
+    expect(dto.equipo.plataforma).toBe("windows")
+    expect(dto.escena.plataforma).toBe("windows")
+    await actualizar.ejecutar(r.id, datos)
+    expect((await consultar.obtenerDetalle(r.id)).escena.plataforma).toBe("macos")
+    await actualizar.ejecutar(r.id, datosBase())
+    expect((await repo.obtenerPorId(r.id))?.equipo.plataforma).toBe("windows")
+  })
+
+  it("rechaza plataforma inválida al actualizar", async () => {
+    const datos = datosBase()
+    const r = await crear.ejecutar(datos)
+    await expect(actualizar.ejecutar(r.id, { ...datos, equipo: { ...datos.equipo, plataforma: "linux" } })).rejects.toThrow("La plataforma del equipo no es válida")
+    expect((await repo.obtenerPorId(r.id))?.equipo.plataforma).toBe("windows")
   })
 
   it("actualizar un id inexistente lanza RecursoNoEncontrado", async () => {
@@ -146,6 +173,8 @@ describe("Casos de uso de tickets", () => {
 
   it.each([
     { equipo: { categoria: "inventada" } },
+    { equipo: { categoria: "pc", plataforma: "linux" } },
+    { equipo: { categoria: "pc", plataforma: "" } },
     { garantiaDias: 366 },
     { items: [{ concepto: "Servicio", clase: "inventada", cantidad: 1, precioUnitario: 1 }] },
     { items: [{ concepto: "Servicio", clase: "pieza", pieza: "tornillo", cantidad: 1, precioUnitario: 1 }] },

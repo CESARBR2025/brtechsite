@@ -2,6 +2,8 @@ import type { EscenaServicio } from "@/src/modules/tickets/application/escena-se
 import { SimboloBrTech } from "@/src/ui/marca/simbolo-brtech"
 import { PANTALLA_LOCAL } from "./geometria"
 
+const MANZANA = "M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"
+
 /** Porta escenaPantalla de la maqueta a las coordenadas locales de la pantalla 3D. */
 export function escenaPantalla(escena: EscenaServicio, base: number, id: string) {
   const { w, h } = PANTALLA_LOCAL
@@ -23,6 +25,7 @@ export function escenaPantalla(escena: EscenaServicio, base: number, id: string)
   const fin = base + 4
   const yListo = modo === "sistema_y_programas" ? h * .26 : cy - 8
   const tam = 64 * k
+  const tamManzana = 34 * k
 
   return <>
     <defs>
@@ -51,7 +54,11 @@ export function escenaPantalla(escena: EscenaServicio, base: number, id: string)
         <text x={cx - 36} y={yListo} fontSize="12.5" fontWeight="600" fill="#fff">{escena.sistema} listo</text>
       </g>
       {modo === "sistema" ? <g className="ilus-etq" style={{ animationDelay: `${fin + .6}s` }}>
-        {[0, 1, 2].map(i => <rect key={i} x={cx - 60 + i * 42} y={cy + 12} width="36" height="26" rx="4" fill="rgba(255,255,255,.06)" stroke="rgba(241,235,255,.25)" />)}
+        {escena.plataforma === "macos" ? (
+          <svg x={cx - tamManzana / 2} y={cy + 10} width={tamManzana} height={tamManzana} viewBox="0 0 24 24" aria-hidden="true">
+            <path d={MANZANA} fill="#000" stroke="rgba(241,235,255,.45)" strokeWidth=".5" />
+          </svg>
+        ) : [0, 1, 2].map(i => <rect key={i} x={cx - 60 + i * 42} y={cy + 12} width="36" height="26" rx="4" fill="rgba(255,255,255,.06)" stroke="rgba(241,235,255,.25)" />)}
       </g> : tarjetas(h * .42, fin + .7)}
     </> : <>
       <g className="ilus-etq" style={{ animationDelay: `${base + 1.5}s` }}>

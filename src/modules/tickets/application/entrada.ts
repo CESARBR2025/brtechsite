@@ -14,7 +14,7 @@ export interface ItemEntrada {
 
 export interface DatosTicketEntrada {
   cliente: { nombre: string; contacto?: string | null }
-  equipo: { categoria: string; tipo?: string | null; detalle?: string | null }
+  equipo: { categoria: string; plataforma?: string; tipo?: string | null; detalle?: string | null }
   problemaReportado?: string | null
   diagnostico?: string | null
   trabajoRealizado?: string | null

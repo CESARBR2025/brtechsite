@@ -1,5 +1,5 @@
 import { Dinero } from "@/src/modules/shared/domain/dinero"
-import { esCategoriaEquipo, esClaseConcepto, esTipoPieza } from "../domain/clasificacion"
+import { esCategoriaEquipo, esPlataformaEquipo, esClaseConcepto, esTipoPieza } from "../domain/clasificacion"
 import type { EstadoTicket } from "../domain/estado-ticket"
 import { ItemTicket } from "../domain/item-ticket"
 import { SlugTicket } from "../domain/slug-ticket"
@@ -13,6 +13,7 @@ export interface FilaTicket {
   cliente_nombre: string
   cliente_contacto: string | null
   equipo_categoria: string
+  equipo_plataforma: string
   garantia_dias: number | null
   equipo_tipo: string
   equipo_detalle: string | null
@@ -84,6 +85,7 @@ export function ticketADominio(
     clienteNombre: fila.cliente_nombre,
     clienteContacto: fila.cliente_contacto,
     equipoCategoria: esCategoriaEquipo(fila.equipo_categoria) ? fila.equipo_categoria : "otro",
+    equipoPlataforma: esPlataformaEquipo(fila.equipo_plataforma) ? fila.equipo_plataforma : "windows",
     garantiaDias: fila.garantia_dias,
     equipoTipo: fila.equipo_tipo,
     equipoDetalle: fila.equipo_detalle,

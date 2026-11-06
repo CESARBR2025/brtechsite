@@ -21,7 +21,7 @@ const ticket: TicketPublicoDTO = {
   folio: "BRT-999999", slug: "recibo-ficticio", moneda: "MXN", fechaServicio: "2026-11-05",
   publicadoEn: null, pagado: false,
   cliente: { nombre: "Andrea Apellido de prueba", contacto: null },
-  equipo: { categoria: "laptop", tipo: "Computadora portátil", detalle: "Equipo de prueba" },
+  equipo: { plataforma: "windows", categoria: "laptop", tipo: "Computadora portátil", detalle: "Equipo de prueba" },
   problemaReportado: "El equipo se apaga.", diagnostico: "Requiere mantenimiento.",
   trabajoRealizado: "Limpieza del equipo.", recomendaciones: null, notaGarantia: null,
   garantiaDias: 30, escena: derivarEscena("laptop", [{ concepto: "Mantenimiento", clase: "mantenimiento", pieza: null, etiqueta: null, piezaAnterior: null }]), desglose: { manoDeObra: 1234.5, piezas: 0 }, totalEnLetra: "Mil doscientos treinta y cuatro pesos 50/100 M.N.",
@@ -139,7 +139,7 @@ describe("recibo público", () => {
   })
 
   it.each([false, true])("otro equipo tiene escena genérica y HTML íntegro, pagado=%s", async (pagado) => {
-    dobles.obtener.mockResolvedValue({ ...ticket, pagado, garantiaDias: null, totalEnLetra: null, equipo: { categoria: "otro", tipo: "Impresora", detalle: null }, escena: derivarEscena("otro", []) })
+    dobles.obtener.mockResolvedValue({ ...ticket, pagado, garantiaDias: null, totalEnLetra: null, equipo: { plataforma: "windows", categoria: "otro", tipo: "Impresora", detalle: null }, escena: derivarEscena("otro", []) })
     const html = await renderizarRecibo()
     expect(html).toContain("Así quedó tu equipo")
     expect(html).toContain("Impresora")
@@ -149,7 +149,7 @@ describe("recibo público", () => {
   })
 
   it("ensamble conserva la narrativa capturada y el título de PC", async () => {
-    dobles.obtener.mockResolvedValue({ ...ticket, equipo: { categoria: "pc", tipo: "PC de escritorio", detalle: null }, escena: derivarEscena("pc", [{ concepto: "Armado", clase: "ensamble", pieza: null, etiqueta: null, piezaAnterior: null }]) })
+    dobles.obtener.mockResolvedValue({ ...ticket, equipo: { plataforma: "windows", categoria: "pc", tipo: "PC de escritorio", detalle: null }, escena: derivarEscena("pc", [{ concepto: "Armado", clase: "ensamble", pieza: null, etiqueta: null, piezaAnterior: null }]) })
     const html = await renderizarRecibo()
     for (const texto of ["Así armamos tu PC", "Lo que buscabas", "Lo que elegimos", "Sobre el armado y la configuración.", ticket.problemaReportado]) expect(html).toContain(texto)
     expect(html).not.toMatch(/undefined|NaN/)

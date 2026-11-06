@@ -58,6 +58,13 @@ const casos: Caso[] = [
 ]
 
 describe("derivarEscena", () => {
+  it("usa Windows por defecto y propaga macOS sin cambiar las reglas de la escena", () => {
+    const items = [concepto("sistema", "Instalación de macOS")]
+    const windows = derivarEscena("todo_en_uno", items)
+    expect(windows.plataforma).toBe("windows")
+    expect(derivarEscena("todo_en_uno", items, "macos")).toEqual({ ...windows, plataforma: "macos" })
+  })
+
   it.each(casos)("caso de la maqueta: $nombre", ({ categoria, items, esperado }) => {
     expect(derivarEscena(categoria, items)).toMatchObject(esperado)
   })
@@ -70,7 +77,7 @@ describe("derivarEscena", () => {
   })
 
   it("sin conceptos no es solo diagnóstico", () => {
-    expect(derivarEscena("laptop", [])).toEqual({ categoria: "laptop", principal: "otro", interior: null, pantalla: "logo", pieza: null, falla: null, sistema: null, programas: [], totalProgramas: 0, piezasEnsamble: 0, soloDiagnostico: false, chips: [] })
+    expect(derivarEscena("laptop", [])).toEqual({ categoria: "laptop", plataforma: "windows", principal: "otro", interior: null, pantalla: "logo", pieza: null, falla: null, sistema: null, programas: [], totalProgramas: 0, piezasEnsamble: 0, soloDiagnostico: false, chips: [] })
   })
 
   it("otro siempre usa escena genérica, aun con mantenimiento o diagnóstico", () => {

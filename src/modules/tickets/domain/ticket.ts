@@ -4,7 +4,7 @@ import {
   OperacionNoPermitida,
 } from "@/src/modules/shared/domain/errors"
 import type { Reloj } from "@/src/modules/shared/domain/reloj"
-import { type CategoriaEquipo, esCategoriaEquipo, ETIQUETA_CATEGORIA, ETIQUETA_PIEZA, GARANTIA_MAX_DIAS, PIEZAS_POR_CATEGORIA } from "./clasificacion"
+import { type CategoriaEquipo, type PlataformaEquipo, esCategoriaEquipo, esPlataformaEquipo, ETIQUETA_CATEGORIA, ETIQUETA_PIEZA, GARANTIA_MAX_DIAS, PIEZAS_POR_CATEGORIA } from "./clasificacion"
 import type { EstadoTicket } from "./estado-ticket"
 import { ItemTicket } from "./item-ticket"
 import { SlugTicket } from "./slug-ticket"
@@ -16,6 +16,7 @@ export interface DatosCliente {
 
 export interface DatosEquipo {
   categoria: CategoriaEquipo
+  plataforma: PlataformaEquipo
   tipo?: string | null
   detalle?: string | null
 }
@@ -48,6 +49,7 @@ export interface PropsTicket {
   clienteNombre: string
   clienteContacto: string | null
   equipoCategoria: CategoriaEquipo
+  equipoPlataforma: PlataformaEquipo
   garantiaDias: number | null
   equipoTipo: string
   equipoDetalle: string | null
@@ -92,6 +94,7 @@ export class Ticket {
     const ahora = deps.reloj.ahora()
     const d = datos.detalle ?? {}
     validarCategoria(datos.equipo.categoria)
+    validarPlataforma(datos.equipo.plataforma)
     validarGarantia(datos.garantiaDias ?? null)
     const ticket = new Ticket({
       id: deps.id,
@@ -101,6 +104,7 @@ export class Ticket {
       clienteNombre: textoRequerido(datos.cliente.nombre, "nombre del cliente"),
       clienteContacto: textoOpcional(datos.cliente.contacto),
       equipoCategoria: datos.equipo.categoria,
+      equipoPlataforma: datos.equipo.plataforma,
       garantiaDias: datos.garantiaDias ?? null,
       equipoTipo: textoOpcional(datos.equipo.tipo) ?? ETIQUETA_CATEGORIA[datos.equipo.categoria],
       equipoDetalle: textoOpcional(datos.equipo.detalle),
@@ -171,8 +175,8 @@ export class Ticket {
       contacto: this.props.clienteContacto,
     }
   }
-  get equipo(): { categoria: CategoriaEquipo; tipo: string; detalle: string | null } {
-    return { categoria: this.props.equipoCategoria, tipo: this.props.equipoTipo, detalle: this.props.equipoDetalle }
+  get equipo(): { categoria: CategoriaEquipo; plataforma: PlataformaEquipo; tipo: string; detalle: string | null } {
+    return { categoria: this.props.equipoCategoria, plataforma: this.props.equipoPlataforma, tipo: this.props.equipoTipo, detalle: this.props.equipoDetalle }
   }
   get garantiaDias(): number | null {
     return this.props.garantiaDias
@@ -229,10 +233,12 @@ export class Ticket {
   actualizarEquipoYConceptos(equipo: DatosEquipo, items: ItemTicket[], reloj: Reloj): void {
     this.garantizarEditable()
     validarCategoria(equipo.categoria)
+    validarPlataforma(equipo.plataforma)
     const anteriores = this.props
     this.props = {
       ...anteriores,
       equipoCategoria: equipo.categoria,
+      equipoPlataforma: equipo.plataforma,
       equipoTipo: textoOpcional(equipo.tipo) ?? ETIQUETA_CATEGORIA[equipo.categoria],
       equipoDetalle: textoOpcional(equipo.detalle),
       items: [...items],
@@ -336,6 +342,10 @@ export class Ticket {
 
 function validarCategoria(categoria: CategoriaEquipo): void {
   if (!esCategoriaEquipo(categoria)) throw new DatosInvalidos("La categoría del equipo no es válida")
+}
+
+function validarPlataforma(plataforma: PlataformaEquipo): void {
+  if (!esPlataformaEquipo(plataforma)) throw new DatosInvalidos("La plataforma del equipo no es válida")
 }
 
 function validarGarantia(dias: number | null): void {

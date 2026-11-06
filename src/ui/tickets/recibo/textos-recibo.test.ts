@@ -5,7 +5,7 @@ import { diasDesdeServicio, hoyDelRecibo, textosRecibo, vigenciaGarantia } from 
 
 const ticket: TicketPublicoDTO = {
   folio: "BRT-000001", slug: "prueba", moneda: "MXN", fechaServicio: "2026-11-05", publicadoEn: null,
-  pagado: false, cliente: { nombre: "Andrea", contacto: null }, equipo: { categoria: "laptop", tipo: "Laptop", detalle: null },
+  pagado: false, cliente: { nombre: "Andrea", contacto: null }, equipo: { plataforma: "windows", categoria: "laptop", tipo: "Laptop", detalle: null },
   problemaReportado: "Se apagaba.", diagnostico: "Polvo en el ventilador.", trabajoRealizado: "Limpieza interna.",
   recomendaciones: null, notaGarantia: null, garantiaDias: 30, escena: derivarEscena("laptop", []),
   desglose: { manoDeObra: 0, piezas: 0 }, totalEnLetra: null, items: [], subtotal: 0, impuesto: 0, total: 0,

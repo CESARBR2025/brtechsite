@@ -1,6 +1,11 @@
 export const CATEGORIAS_EQUIPO = ["laptop", "pc", "todo_en_uno", "otro"] as const
 export type CategoriaEquipo = (typeof CATEGORIAS_EQUIPO)[number]
 
+export const PLATAFORMAS_EQUIPO = ["windows", "macos"] as const
+export type PlataformaEquipo = (typeof PLATAFORMAS_EQUIPO)[number]
+export const ETIQUETA_PLATAFORMA: Record<PlataformaEquipo, string> = { windows: "Windows", macos: "macOS" }
+export const esPlataformaEquipo = (v: string): v is PlataformaEquipo => (PLATAFORMAS_EQUIPO as readonly string[]).includes(v)
+
 export const CLASES_CONCEPTO = ["pieza", "mano_de_obra", "mantenimiento", "sistema", "programa", "ensamble", "diagnostico", "otro"] as const
 export type ClaseConcepto = (typeof CLASES_CONCEPTO)[number]
 

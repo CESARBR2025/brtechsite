@@ -1,7 +1,7 @@
 import { Dinero } from "@/src/modules/shared/domain/dinero"
 import { DatosInvalidos } from "@/src/modules/shared/domain/errors"
 import type { GeneradorId } from "@/src/modules/shared/domain/id"
-import { type CategoriaEquipo, esCategoriaEquipo, esClaseConcepto, esTipoPieza } from "../domain/clasificacion"
+import { type CategoriaEquipo, type PlataformaEquipo, esCategoriaEquipo, esPlataformaEquipo, esClaseConcepto, esTipoPieza } from "../domain/clasificacion"
 import { ItemTicket } from "../domain/item-ticket"
 import type { ItemEntrada } from "./entrada"
 
@@ -28,6 +28,12 @@ export function construirItems(
 
 export function parsearCategoria(valor: string): CategoriaEquipo {
   if (!esCategoriaEquipo(valor)) throw new DatosInvalidos("La categoría del equipo no es válida")
+  return valor
+}
+
+export function parsearPlataforma(valor: string | undefined): PlataformaEquipo {
+  if (valor === undefined) return "windows"
+  if (!esPlataformaEquipo(valor)) throw new DatosInvalidos("La plataforma del equipo no es válida")
   return valor
 }
 

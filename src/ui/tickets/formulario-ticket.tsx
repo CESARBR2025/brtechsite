@@ -12,8 +12,8 @@ import { sugerirClasificacion } from "@/src/modules/tickets/application/sugerir-
 import { derivarEscena, etiquetaDe } from "@/src/modules/tickets/application/escena-servicio"
 import {
   CATEGORIAS_EQUIPO, CLASES_CONCEPTO, ETIQUETA_CATEGORIA, ETIQUETA_CLASE,
-  ETIQUETA_PIEZA, GARANTIA_MAX_DIAS, LARGO_ETIQUETA, PIEZAS_POR_CATEGORIA,
-  type CategoriaEquipo, type ClaseConcepto, type TipoPieza,
+  ETIQUETA_PIEZA, ETIQUETA_PLATAFORMA, GARANTIA_MAX_DIAS, LARGO_ETIQUETA, PIEZAS_POR_CATEGORIA, PLATAFORMAS_EQUIPO,
+  type CategoriaEquipo, type ClaseConcepto, type PlataformaEquipo, type TipoPieza,
 } from "@/src/modules/tickets/domain/clasificacion"
 import { PLANTILLAS_CONCEPTO, type PlantillaConcepto } from "./plantillas-concepto"
 import { Activador } from "./recibo/ilustracion/activador"
@@ -80,6 +80,7 @@ export function FormularioTicket({
     inicial?.cliente.contacto ?? "",
   )
   const [categoria, setCategoria] = useState<CategoriaEquipo>(inicial?.equipo.categoria ?? "laptop")
+  const [plataforma, setPlataforma] = useState<PlataformaEquipo>(inicial?.equipo.plataforma ?? "windows")
   const [avisosCategoria, setAvisosCategoria] = useState<string[]>([])
   const [repeticion, setRepeticion] = useState(0)
   const enfocarPrecio = useRef<string | null>(null)
@@ -140,7 +141,7 @@ export function FormularioTicket({
     etiqueta: it.etiqueta.trim() || null,
     piezaAnterior: it.piezaAnterior.trim() || null,
   }))
-  const escena = derivarEscena(categoria, conceptos)
+  const escena = derivarEscena(categoria, conceptos, plataforma)
   const avisosVistaPrevia = [
     conceptos.some((it) => it.clase === "pieza" && !it.pieza) && "Indica qué pieza es para dibujarla.",
     categoria === "otro" && "Con «Otro equipo» se muestra la ilustración genérica.",
@@ -221,6 +222,7 @@ export function FormularioTicket({
       },
       equipo: {
         categoria,
+        plataforma,
         tipo: equipoTipo.trim(),
         detalle: equipoDetalle.trim() || null,
       },
@@ -295,6 +297,22 @@ export function FormularioTicket({
                   className={`min-h-11 rounded-full px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${categoria === opcion ? "bg-primary text-white" : "bg-primary-light text-primary hover:bg-primary hover:text-white"}`}
                 >
                   {ETIQUETA_CATEGORIA[opcion]}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset className="mt-4">
+            <legend className={LABEL}>Sistema del equipo</legend>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {PLATAFORMAS_EQUIPO.map((opcion) => (
+                <button
+                  key={opcion}
+                  type="button"
+                  aria-pressed={plataforma === opcion}
+                  onClick={() => setPlataforma(opcion)}
+                  className={`min-h-11 rounded-full px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${plataforma === opcion ? "bg-primary text-white" : "bg-primary-light text-primary hover:bg-primary hover:text-white"}`}
+                >
+                  {ETIQUETA_PLATAFORMA[opcion]}
                 </button>
               ))}
             </div>
@@ -417,7 +435,7 @@ export function FormularioTicket({
           <div className="mt-4">
             <p className="text-xs font-medium text-text-muted">Agregar rápido</p>
             <div className="mt-2 flex flex-wrap gap-2">
-              {PLANTILLAS_CONCEPTO.filter((plantilla) => plantilla.categorias.includes(categoria)).map((plantilla) => (
+              {PLANTILLAS_CONCEPTO.filter((plantilla) => plantilla.categorias.includes(categoria) && (!plantilla.plataformas || plantilla.plataformas.includes(plataforma))).map((plantilla) => (
                 <button key={plantilla.nombre} type="button" onClick={() => agregarPlantilla(plantilla)}
                   className="min-h-11 rounded-full bg-primary-light px-3 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-white">
                   {plantilla.nombre}
