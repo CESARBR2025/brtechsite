@@ -28,10 +28,11 @@ export function ServiceList() {
         return (
           <section
             key={s.ancla}
-            id={s.ancla}
+            id={s.id}
             aria-labelledby={`${s.ancla}-titulo`}
             className="relative scroll-mt-24 bg-bg-section py-12 sm:py-24"
           >
+            <span id={s.ancla} aria-hidden="true" className="absolute top-0 scroll-mt-24" />
             <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
               {/* Qué es y para quién */}
               <div className="grid items-center gap-6 lg:grid-cols-2 lg:gap-16">

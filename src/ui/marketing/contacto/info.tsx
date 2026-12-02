@@ -40,7 +40,7 @@ export function ContactInfo() {
       <div>
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary-light">¿Prefieres WhatsApp?</p>
         <p className="mt-2 text-pretty text-sm leading-relaxed text-white/65">
-          Es la forma más rápida de platicar. Te contestamos en horario laboral.
+          Es la forma más rápida de platicar. Te contestamos en menos de 24 horas hábiles.
         </p>
         <a
           href={WHATSAPP.url}

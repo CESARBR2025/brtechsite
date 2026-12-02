@@ -10,7 +10,7 @@ export const EMPRESA = {
   ciudad: "San Juan del Río",
   estado: "Querétaro",
   pais: "MX",
-  horario: "Lun — Vie, 9:00 — 18:00",
+  horario: "Lun — Vie, 16:30 — 19:00 · Sáb, 9:00 — 13:00",
   fundador: "César Iván Bárcenas Rosales",
 }
 

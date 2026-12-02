@@ -28,7 +28,7 @@ const faqs = [
   },
   {
     q: "¿En qué horario dan soporte?",
-    a: "En horario comercial, de lunes a viernes. Para operaciones críticas ofrecemos un plan premium con atención a emergencias.",
+    a: "Te respondemos por WhatsApp en menos de 24 horas hábiles. Las consultas se agendan en línea: entre semana por la tarde y los sábados por la mañana. Para operaciones críticas hay un plan con atención a emergencias.",
   },
 ]
 
