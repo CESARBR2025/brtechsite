@@ -61,7 +61,7 @@ export interface CorreoContacto {
   texto: string
 }
 
-export function plantillaCorreoContacto(mensaje: MensajeContacto, fecha: Date = new Date()): CorreoContacto {
+export function plantillaCorreoContacto(mensaje: MensajeContacto, fecha: Date = new Date(), urlPanel?: string): CorreoContacto {
   const nombre = escaparHtml(mensaje.nombre)
   const email = escaparHtml(mensaje.email)
   const cuerpo = escaparHtml(mensaje.mensaje).replace(/\r?\n/g, "<br />")
@@ -142,6 +142,7 @@ export function plantillaCorreoContacto(mensaje: MensajeContacto, fecha: Date = 
     <div style="font-size:13px;color:${COLOR.textoTenue};margin-top:24px;">Mensaje</div>
     <div style="margin-top:8px;background:${COLOR.seccion};border-left:4px solid ${COLOR.marca};border-radius:12px;padding:18px 20px;font-size:15px;line-height:1.65;color:${COLOR.textoSecundario};">${cuerpo}</div>
 
+    ${urlPanel ? `<p><a href="${escaparHtml(urlPanel)}" style="color:${COLOR.marca};font-weight:600;">Ver en el panel</a></p>` : ""}
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:28px;"><tr>
       <td bgcolor="${COLOR.marca}" style="background:${COLOR.marca};border-radius:999px;">
         <a href="${responder}" style="display:inline-block;padding:14px 28px;font-family:${FUENTE};font-size:15px;font-weight:700;color:#FFFFFF;text-decoration:none;border-radius:999px;">Responder a ${primerNombre} &rarr;</a>
@@ -173,6 +174,7 @@ export function plantillaCorreoContacto(mensaje: MensajeContacto, fecha: Date = 
     "Mensaje:",
     mensaje.mensaje,
     "",
+    ...(urlPanel ? [`Ver en el panel: ${urlPanel}`, ""] : []),
     "Responde este correo para contestarle directamente.",
   ].join("\n")
 

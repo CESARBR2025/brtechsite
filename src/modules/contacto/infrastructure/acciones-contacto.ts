@@ -3,13 +3,10 @@
 import { ErrorDominio } from "@/src/modules/shared/domain/errors"
 import { EnviarMensajeContacto } from "../application/enviar-mensaje-contacto"
 import { NotificadorResend } from "./notificador-resend"
+import { registroProspectos } from "./registro-prospectos"
+import type { ResultadoContacto } from "./tipos"
 
-const enviarMensaje = new EnviarMensajeContacto(new NotificadorResend())
-
-export interface ResultadoContacto {
-  success: boolean
-  error?: string
-}
+const enviarMensaje = new EnviarMensajeContacto(new NotificadorResend(), registroProspectos)
 
 /** Server Action del formulario de contacto (adaptador primario). */
 export async function enviarMensajeContacto(

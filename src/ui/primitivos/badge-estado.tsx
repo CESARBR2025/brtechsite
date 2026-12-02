@@ -1,14 +1,19 @@
-import { Archive, CheckCircle2, Clock, PencilLine } from "lucide-react"
+import { Archive, CheckCircle2, Clock, Inbox, MessageCircle, PencilLine } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 import type { EstadoTicket } from "@/src/modules/tickets/domain/estado-ticket"
+import type { EstadoProspecto } from "@/src/modules/prospectos/domain/estado-prospecto"
 
 const BASE =
   "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
 
 const ESTADO: Record<
-  EstadoTicket,
+  EstadoTicket | EstadoProspecto,
   { clase: string; texto: string; Icono: LucideIcon }
 > = {
+  nuevo: { clase: "bg-primary-light text-primary", texto: "Nuevo", Icono: Inbox },
+  contactado: { clase: "bg-primary-light text-primary", texto: "Contactado", Icono: MessageCircle },
+  convertido: { clase: "bg-success-light text-success", texto: "Convertido", Icono: CheckCircle2 },
+  descartado: { clase: "bg-bg-section text-text-muted ring-1 ring-inset ring-border", texto: "Descartado", Icono: Archive },
   publicado: {
     clase: "bg-success-light text-success",
     texto: "Publicado",
@@ -26,7 +31,7 @@ const ESTADO: Record<
   },
 }
 
-export function BadgeEstado({ estado }: { estado: EstadoTicket }) {
+export function BadgeEstado({ estado }: { estado: EstadoTicket | EstadoProspecto }) {
   const { clase, texto, Icono } = ESTADO[estado]
   return (
     <span className={`${BASE} ${clase}`}>

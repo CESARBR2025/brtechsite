@@ -67,4 +67,13 @@ describe("plantillaCorreoContacto", () => {
     expect(correo.texto).toContain("Le interesa: Software para restaurantes")
     expect(correo.texto).toContain("WhatsApp: 427 123 4567")
   })
+
+  it("solo agrega el enlace al panel cuando hubo registro", () => {
+    const url = 'https://brtech.mx/panel/prospectos/p1?dato="valor"&otro=1'
+    const correo = plantillaCorreoContacto(mensaje(), fecha, url)
+    expect(correo.html).toContain('href="https://brtech.mx/panel/prospectos/p1?dato=&quot;valor&quot;&amp;otro=1"')
+    expect(correo.html).toContain("Ver en el panel")
+    expect(correo.texto).toContain(`Ver en el panel: ${url}`)
+    expect(plantillaCorreoContacto(mensaje(), fecha).html).not.toContain("Ver en el panel")
+  })
 })

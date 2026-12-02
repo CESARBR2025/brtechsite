@@ -10,6 +10,7 @@ import {
   ExternalLink,
   FolderKanban,
   Globe,
+  Inbox,
   LogOut,
   Menu,
   ReceiptText,
@@ -48,6 +49,7 @@ const SECCIONES: SeccionNav[] = [
   {
     titulo: "Software a la medida",
     items: [
+      { href: "/panel/prospectos", label: "Prospectos", icon: Inbox },
       { href: "/panel/levantamientos", label: "Levantamientos", icon: ClipboardList },
       { href: "/panel/proyectos", label: "Proyectos", icon: FolderKanban },
     ],
@@ -201,11 +203,13 @@ function PildoraUsuario() {
 export function ShellPanel({ children }: { children: React.ReactNode }) {
   const [drawer, setDrawer] = useState(false)
   const pathname = usePathname()
-  const titulo = pathname.startsWith("/panel/levantamientos")
-    ? "Levantamientos"
-    : pathname.startsWith("/panel/proyectos")
-      ? "Proyectos"
-      : "Panel de tickets"
+  const titulo = pathname.startsWith("/panel/prospectos")
+    ? "Prospectos"
+    : pathname.startsWith("/panel/levantamientos")
+      ? "Levantamientos"
+      : pathname.startsWith("/panel/proyectos")
+        ? "Proyectos"
+        : "Panel de tickets"
 
   return (
     <div className="min-h-screen bg-bg-section">

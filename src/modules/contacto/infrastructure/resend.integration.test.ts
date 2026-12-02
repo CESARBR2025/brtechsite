@@ -14,7 +14,7 @@ describe.skipIf(!activa)("NotificadorResend (integración)", () => {
   it(
     "envía un correo real vía Resend sin lanzar",
     async () => {
-      const enviar = new EnviarMensajeContacto(new NotificadorResend())
+      const enviar = new EnviarMensajeContacto(new NotificadorResend(), { registrar: async () => null })
       await enviar.ejecutar({
         nombre: "Prueba BR TECH",
         email: "prueba@brtechds.com",

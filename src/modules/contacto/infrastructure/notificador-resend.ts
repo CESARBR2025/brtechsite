@@ -6,13 +6,16 @@ import { plantillaCorreoContacto } from "./plantilla-correo-contacto"
 
 /** Adaptador: entrega el mensaje de contacto por correo vía Resend. */
 export class NotificadorResend implements NotificadorContacto {
-  async enviar(mensaje: MensajeContacto): Promise<void> {
+  async enviar(mensaje: MensajeContacto, prospectoId?: string): Promise<void> {
     const env = getEnv()
     if (!env.RESEND_API_KEY) {
       throw new Error("RESEND_API_KEY no está configurada en el servidor")
     }
 
-    const correo = plantillaCorreoContacto(mensaje)
+    const urlPanel = prospectoId
+      ? `${env.SITE_URL.replace(/\/$/, "")}/panel/prospectos/${encodeURIComponent(prospectoId)}`
+      : undefined
+    const correo = plantillaCorreoContacto(mensaje, new Date(), urlPanel)
     const resend = new Resend(env.RESEND_API_KEY)
     const respuesta = await resend.emails.send({
       from: "BR TECH · Sitio web <onboarding@resend.dev>",

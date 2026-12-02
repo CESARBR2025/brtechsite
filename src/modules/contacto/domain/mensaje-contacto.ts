@@ -1,20 +1,10 @@
 import { DatosInvalidos } from "@/src/modules/shared/domain/errors"
 
+import { INTERESES, esInteres, type InteresContacto } from "@/src/modules/shared/domain/intereses"
+
+export { INTERESES, esInteres, type InteresContacto } from "@/src/modules/shared/domain/intereses"
+
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-
-/** Lo que le interesa al visitante; el formulario lo ofrece como opciones. */
-export const INTERESES = {
-  restaurantes: "Software para restaurantes",
-  inventarios: "Control de inventarios",
-  web: "Presencia digital",
-  otro: "Otro / aún no sé",
-} as const
-
-export type InteresContacto = keyof typeof INTERESES
-
-function esInteres(valor: string): valor is InteresContacto {
-  return Object.hasOwn(INTERESES, valor)
-}
 
 /** Mensaje enviado desde el formulario de contacto del sitio. */
 export class MensajeContacto {
