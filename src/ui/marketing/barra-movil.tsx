@@ -45,7 +45,7 @@ export function BarraMovil() {
     >
       <div className="flex items-center gap-2 rounded-[1.75rem] border border-white/10 bg-bg-dark/90 p-2 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.6)] backdrop-blur-xl">
         <Link
-          href="/contacto"
+          href="/agendar"
           {...evento("agendar-consulta", { origen: "barra-movil" })}
           className="group flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-primary-hover text-sm font-semibold text-white shadow-lg shadow-primary/30 outline-none transition-all focus-visible:ring-2 focus-visible:ring-primary-light active:scale-[0.98]"
         >

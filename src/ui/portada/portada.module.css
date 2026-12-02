@@ -159,7 +159,7 @@
   .cabeza { max-width: var(--ancho); margin: 0 auto 28px; padding: 0 24px; }
   .cabeza h2 { font-size: clamp(24px, 2.3vw, 30px); line-height: 1.15; }
 
-  .cabeza h2 .acento { color: #810831; } /* vino, como los títulos de la tienda de Apple */
+  .cabeza :is(h1, h2) .acento { color: #810831; } /* vino, como los títulos de la tienda de Apple */
 
   /* ---------- Tarjetas (gramática de Apple) ---------- */
   .carta {
@@ -602,3 +602,48 @@
 .opciones { display: flex; flex-direction: column; align-items: center; gap: 12px; flex: none; }
 
 .regalo-v2 .contenido img { object-fit: cover; object-position: 50% 85.4%; transform: scale(1.377); }
+
+/* Agenda: el mismo lienzo, títulos y tarjetas de la portada. */
+.agenda { min-height: calc(100svh - 57px); }
+.agenda .cabeza h1 { font-size: clamp(28px, 3.5vw, 44px); line-height: 1.15; max-width: 860px; text-wrap: balance; }
+.agenda-bajada { margin-top: 14px; color: var(--texto-2); font-size: 19px; line-height: 1.4; }
+.agenda-contenido { max-width: var(--ancho); padding: 0 24px; margin: 0 auto; }
+.agenda-formulario { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.agenda-tarjeta { min-width: 0; padding: 30px; border: 1px solid var(--linea); border-radius: 18px; background: var(--tarjeta); box-shadow: var(--sombra); }
+.agenda-tarjeta h2 { font-size: clamp(24px, 2.3vw, 30px); line-height: 1.2; text-wrap: balance; }
+.agenda-tarjeta > p { margin-top: 18px; line-height: 1.5; }
+.agenda-tarjeta > .boton { margin-top: 24px; }
+.agenda-tarjeta fieldset { border: 0; min-width: 0; }
+.agenda-tarjeta fieldset + fieldset { margin-top: 32px; }
+.agenda-tarjeta legend { font-family: var(--titulos); font-size: 22px; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 12px; }
+.agenda-tarjeta fieldset > p { font-size: 15px; line-height: 1.5; }
+.agenda-opciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.agenda-pastilla { min-height: 44px; border: 1px solid var(--linea); border-radius: 999px; padding: 10px 16px; background: var(--lienzo); color: var(--texto); font: inherit; font-size: 15px; cursor: pointer; transition: background .3s, border-color .3s; }
+.agenda-pastilla:hover { border-color: var(--violeta); }
+.agenda-pastilla[aria-pressed="true"] { background: var(--violeta); border-color: var(--violeta); color: var(--fondo); }
+.agenda-campos { display: grid; gap: 18px; margin-top: 24px; }
+.agenda-campos label { display: grid; gap: 8px; font-size: 15px; font-weight: 500; }
+.agenda-campos input, .agenda-campos textarea, .agenda-campos select { width: 100%; min-width: 0; min-height: 44px; border: 1px solid var(--linea); border-radius: 12px; background: var(--fondo); color: var(--texto); padding: 12px 16px; font: inherit; font-size: 16px; font-weight: 400; }
+.agenda-campos textarea { resize: vertical; }
+.agenda-campos > p { font-size: 13px; line-height: 1.5; margin-top: -10px; }
+.agenda-modalidad > span { font-size: 15px; font-weight: 500; }
+.agenda-modalidad .agenda-opciones { margin-top: 8px; }
+@media (min-width: 761px) { .agenda-formulario > .agenda-tarjeta:first-child { position: sticky; top: 81px; } }
+.agenda-dolores { margin-top: 24px; }
+.agenda-dolores .agenda-pastilla { text-align: left; line-height: 1.4; }
+.agenda-dolores .agenda-pastilla span { margin-left: 6px; color: var(--violeta); }
+.agenda-privacidad { margin: 24px 0; color: var(--texto-2); }
+.agenda-privacidad a { text-decoration: underline; text-underline-offset: 3px; color: var(--violeta); }
+.agenda .boton { cursor: pointer; border: 0; font-family: inherit; justify-content: center; }
+.agenda .boton:disabled, .agenda fieldset:disabled { opacity: .6; }
+.agenda .boton:disabled { cursor: default; transform: none; }
+.agenda-nota { margin-top: 16px; color: var(--texto-2); }
+.agenda-aviso { padding: 16px; border: 1px solid var(--violeta); border-radius: 12px; background: var(--lienzo); line-height: 1.5; }
+.agenda-acciones { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; margin-top: 28px; }
+.agenda-trampa { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.agenda :is(button, a, input, textarea, select, [tabindex]):focus-visible { outline: 2px solid var(--violeta); outline-offset: 4px; }
+@media (max-width: 760px) {
+  .agenda-formulario { grid-template-columns: 1fr; }
+  .agenda-tarjeta { padding: 24px; }
+  .agenda .boton { height: auto; min-height: 44px; padding-block: 12px; text-align: center; }
+}

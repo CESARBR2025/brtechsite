@@ -68,7 +68,7 @@ export function Footer() {
               entorno.
             </p>
             <Link
-              href="/contacto"
+              href="/agendar"
               {...evento("agendar-consulta", { origen: "footer" })}
               className="group mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-semibold text-white sm:mt-6 outline-none transition-colors hover:text-primary-light focus-visible:ring-2 focus-visible:ring-primary"
             >

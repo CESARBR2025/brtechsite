@@ -105,7 +105,7 @@ export function Navbar() {
             </nav>
 
             <BotonEspecular
-              href="/contacto"
+              href="/agendar"
               atributos={evento("agendar-consulta", { origen: "navbar" })}
               className={`group hidden items-center gap-1.5 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_-8px_rgba(120,54,226,0.8),inset_0_1px_0_rgba(255,255,255,0.2)] transition-colors hover:bg-primary-hover md:inline-flex ${focusRing}`}
             >
@@ -149,7 +149,7 @@ export function Navbar() {
                   ))}
                 </nav>
                 <Link
-                  href="/contacto"
+                  href="/agendar"
                   onClick={() => setMobileOpen(false)}
                   {...evento("agendar-consulta", { origen: "navbar-movil" })}
                   className={`group mt-3 flex min-h-12 w-full items-center justify-center gap-1.5 rounded-full bg-primary px-4 py-3 text-sm font-semibold text-white shadow-[0_8px_24px_-8px_rgba(120,54,226,0.8)] transition-colors hover:bg-primary-hover ${focusRing}`}

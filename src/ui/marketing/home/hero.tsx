@@ -84,7 +84,7 @@ export function HeroSection() {
             className="mt-7 flex flex-col gap-2 sm:mt-12 sm:flex-row sm:gap-3 motion-safe:animate-aparecer"
           >
             <BotonEspecular
-              href="/contacto"
+              href="/agendar"
               atributos={evento("agendar-consulta", { origen: "hero" })}
               className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-primary-hover px-7 py-4 text-sm font-semibold text-white shadow-lg shadow-primary/30 sm:py-3.5 transition-all hover:shadow-xl hover:shadow-primary/40 active:scale-[0.98] sm:w-auto"
             >

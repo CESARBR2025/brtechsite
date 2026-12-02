@@ -118,7 +118,7 @@ export function ProyectosRecientesSection() {
                         <ArrowRight className="h-4 w-4 transition-transform group-hover/caso:translate-x-1" />
                       </Link>
                       <Link
-                        href="/contacto"
+                        href="/agendar"
                         {...evento("agendar-consulta", { origen: "proyecto-destacado" })}
                         className={`group/enlace inline-flex min-h-12 whitespace-nowrap items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-6 py-3 text-sm font-semibold text-white transition-all hover:border-primary/60 hover:bg-primary/20 ${focusRing}`}
                       >

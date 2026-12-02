@@ -9,11 +9,11 @@ export function Nav() {
       <div className={estilos.dentro}>
         <Link className={estilos.logotipo} href="/"><Image src="/portada/brtech-horizontal-oscuro.svg" alt="BR TECH Digital Systems" style={{ "height": "30px","width": "auto" }} width={1633} height={512} sizes="96px" /></Link>
         <ul>
-          <li><a href="#trabajo">Trabajo</a></li>
-          <li><a href="#servicios">Servicios</a></li>
-          <li><a href="#metodo">Método</a></li>
-          <li><a href="#preguntas">Preguntas</a></li>
-          <li><a href="#contacto">Contacto</a></li>
+          <li><Link href="/#trabajo">Trabajo</Link></li>
+          <li><Link href="/#servicios">Servicios</Link></li>
+          <li><Link href="/#metodo">Método</Link></li>
+          <li><Link href="/#preguntas">Preguntas</Link></li>
+          <li><Link href="/#contacto">Contacto</Link></li>
         </ul>
         <Link className={estilos.pildora} href="/agendar" {...evento("agendar-consulta",{ origen: "nav-portada" })}>Agendar consulta</Link>
       </div>

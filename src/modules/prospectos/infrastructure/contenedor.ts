@@ -10,10 +10,15 @@ import { GuardarNotasProspecto } from "../application/guardar-notas-prospecto"
 import { ConvertirEnLevantamiento } from "../application/convertir-en-levantamiento"
 import { creadorLevantamientos } from "./creador-levantamientos"
 import { RepositorioProspectosPostgres } from "./repositorio-prospectos-postgres"
+import { ConsultarDisponibilidad } from "../application/consultar-disponibilidad"
+import { AgendarConsulta } from "../application/agendar-consulta"
+import { NotificadorProspectosResend } from "./notificador-prospectos-resend"
 
 function construir() {
   const repo = new RepositorioProspectosPostgres(getPool())
   return {
+    consultarDisponibilidad: new ConsultarDisponibilidad(repo, relojSistema),
+    agendarConsulta: new AgendarConsulta(repo, generadorIdCrypto, relojSistema, new NotificadorProspectosResend()),
     registrarProspecto: new RegistrarProspecto(repo, generadorIdCrypto, relojSistema),
     consultarProspectos: new ConsultarProspectos(repo, relojSistema),
     cambiarEstado: new CambiarEstadoProspecto(repo, relojSistema),

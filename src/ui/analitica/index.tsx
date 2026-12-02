@@ -29,6 +29,7 @@ const snippetClarity = `if (${JSON.stringify(DOMINIOS.split(","))}.includes(loca
 export type NombreEvento =
   | "whatsapp"
   | "agendar-consulta"
+  | "consulta-agendada"
   | "cotizar-servicio"
   | "contacto-enviado"
 

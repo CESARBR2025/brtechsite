@@ -21,7 +21,7 @@ export function CTAFinal({
   titulo = "¿Listo para llevar tu negocio al siguiente nivel?",
   texto = "Cuéntanos cómo funciona tu negocio por dentro y te proponemos la solución correcta.",
   boton = "Agendar consulta gratuita",
-  href = "/contacto",
+  href = "/agendar",
   nota = "Cotización gratuita y sin compromiso",
   deshabilitado = false,
   enlaceSecundario,

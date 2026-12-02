@@ -53,7 +53,7 @@ export function FAQSection() {
             ¿Tu duda no está aquí? Cuéntanos de tu negocio y te respondemos.
           </p>
           <Link
-            href="/contacto"
+            href="/agendar"
             {...evento("agendar-consulta", { origen: "faq" })}
             className="group mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-semibold text-primary sm:mt-6 outline-none transition-colors hover:text-primary-hover focus-visible:ring-2 focus-visible:ring-primary"
           >
