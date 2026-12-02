@@ -1,0 +1,1293 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maqueta · Expediente de servicio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: "Clash"; src: url("../../../src/fonts/ClashDisplay-Semibold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@property --a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+
+:root {
+  --primary: #7836E2; --primary-hover: #471FA3; --primary-light: #F1EBFF;
+  --success: #10B981; --success-light: #D1FAE5; --warning: #F59E0B;
+  --bg-dark: #151127; --bg-deep: #0B0818;
+  --text-primary: #15121F; --text-secondary: #3E3A4F; --text-muted: #6F6A82;
+  --bg-section: #F7F6FA; --surface: #FFF; --border: #EAE7F1;
+  --lila: #B27BFF; --lila-claro: #E9D9FF;
+  --hero: "Clash", "Poppins", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --sombra: 0 1px 2px rgba(21,18,31,.04), 0 24px 48px -28px rgba(41,20,100,.28);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: "Poppins", system-ui, sans-serif; background: var(--bg-section); color: var(--text-primary); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button, select { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+.tabular { font-variant-numeric: tabular-nums; }
+svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+:focus-visible { outline: 2px solid var(--lila); outline-offset: 3px; border-radius: 10px; }
+.contenedor { width: min(1120px, 100% - 48px); margin: 0 auto; }
+[hidden] { display: none !important; }
+
+/* ═════════ Portada ═════════ */
+.portada { position: relative; color: #fff; background: var(--bg-deep); overflow: hidden; padding-bottom: 170px; }
+.portada .fondo { position: absolute; inset: 0; pointer-events: none;
+  /* El mismo material que la tarjeta de banco: degradado violeta profundo, rayas de seguridad finas y un reflejo arriba */
+  background:
+    radial-gradient(55% 70% at 18% 0%, rgba(255,255,255,.10), transparent 60%),
+    repeating-linear-gradient(115deg, transparent 0 22px, rgba(255,255,255,.025) 22px 23px),
+    linear-gradient(135deg, #2A1670 0%, #151127 60%, #24145A 100%); }
+.portada canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .9s ease; }
+.portada canvas.listo { opacity: .9; }
+.portada .velo { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, transparent 65%, rgba(11,8,24,.35)); }
+.portada > .contenedor { position: relative; }
+
+.barra { display: flex; align-items: center; justify-content: space-between; padding: 28px 0; }
+.barra img { height: 34px; width: auto; display: block; }
+.boton-vidrio { display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 0 18px; border-radius: 999px; font-size: 14px; font-weight: 500; color: rgba(255,255,255,.85);
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: background .2s, border-color .2s; }
+.boton-vidrio:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.28); }
+
+.heroe { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; padding-top: 48px; }
+.rotulo { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: rgba(241,235,255,.7); }
+.rotulo .linea { width: 28px; height: 1px; background: rgba(241,235,255,.4); }
+h1 { margin-top: 20px; font-family: var(--hero); font-weight: 600; font-size: clamp(56px, 8vw, 104px); line-height: .98; letter-spacing: -.03em; }
+h1 .p { display: inline-block; animation: desenfoque .9s cubic-bezier(.2,.7,.2,1) backwards; }
+@keyframes desenfoque { from { opacity: 0; filter: blur(14px); transform: translateY(12px); } }
+.apoyo { margin-top: 22px; max-width: 460px; font-size: 18px; line-height: 1.6; color: rgba(255,255,255,.75); }
+.entra { animation: aparece .9s cubic-bezier(.2,.7,.2,1) backwards; }
+@keyframes aparece { from { opacity: 0; transform: translateY(14px); } }
+
+.metas { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 14px 40px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.12); }
+.metas dt { font-size: 12.5px; color: rgba(241,235,255,.5); }
+.metas dd { margin-top: 3px; font-size: 15px; font-weight: 500; color: #fff; display: flex; align-items: center; gap: 8px; }
+.vivo { width: 7px; height: 7px; border-radius: 50%; background: #34D399; box-shadow: 0 0 0 0 rgba(52,211,153,.6); animation: pulso 2.4s ease-out infinite; }
+@keyframes pulso { 70% { box-shadow: 0 0 0 8px rgba(52,211,153,0); } 100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); } }
+
+/* ─── Ilustración: equipo base + escena según el servicio ─── */
+.ilustracion { position: relative; }
+.ilustracion svg { width: 100%; height: auto; display: block; overflow: visible; }
+/* Luz de estudio neutra detrás del equipo: lo separa del fondo sin teñirlo */
+.ilustracion .halo { position: absolute; inset: 6% 4% 14%; border-radius: 50%; background: radial-gradient(closest-side, rgba(233,226,255,.13), rgba(120,54,226,.08) 60%, transparent); filter: blur(30px); }
+.ilus text { font-family: "Poppins", sans-serif; }
+.ilus .trazo { fill: none; stroke: rgba(241,235,255,.55); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.ilus .trazo.fino { stroke: rgba(241,235,255,.22); stroke-width: 1; }
+.ilus .trazo.nuevo { stroke: var(--lila); stroke-width: 1.8; filter: drop-shadow(0 0 6px rgba(178,123,255,.8)); }
+.ilus .trazo.e { stroke: var(--lila); stroke-width: 1.3; filter: drop-shadow(0 0 4px rgba(178,123,255,.7)); }
+.ilus .trazo.falla { stroke: #FCD34D; stroke-width: 1.8; filter: drop-shadow(0 0 6px rgba(245,158,11,.85)); }
+.ilus .trazo.viejo { stroke: rgba(241,235,255,.3); stroke-dasharray: 4 5; }
+.ilus .trazo:not(.viejo):not(.e) { animation: trazar 1.6s cubic-bezier(.6,.1,.2,1) backwards; }
+@keyframes trazar { from { stroke-dashoffset: 1; } }
+.ilus .etq { animation: etq-entra .6s ease backwards; }
+@keyframes etq-entra { from { opacity: 0; transform: translateY(6px); } }
+.ilus .luz { animation: fundido 1.2s ease backwards; }
+@keyframes fundido { from { opacity: 0; } }
+@keyframes salir { to { opacity: 0; } }
+.ilus .flota { animation: flota 6s ease-in-out infinite; }
+@keyframes flota { 50% { transform: translateY(-6px); } }
+.ilus .gira { animation: girar 1.1s linear infinite; }
+.ilus .progreso { transform-box: fill-box; transform-origin: left center; animation: llenar 2s cubic-bezier(.4,0,.2,1) backwards; }
+@keyframes llenar { from { transform: scaleX(0); } }
+.ilus .app { transform-box: fill-box; transform-origin: center; animation: pop .55s cubic-bezier(.3,1.5,.5,1) backwards; }
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.7); } }
+.ilus .polvo { animation: polvo 1.8s ease-out 3 backwards; opacity: 0; }
+@keyframes polvo { from { opacity: .9; transform: translate(0, 0); } to { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+.ilus .escaneo { opacity: 0; animation: escanear 1.6s ease-in-out 2 backwards; }
+@keyframes escanear { 0% { opacity: 0; transform: translateY(0); } 15%, 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(var(--h)); } }
+.ilus .marca-falla { transform-box: fill-box; transform-origin: center; animation: fundido .4s ease backwards, latir-falla 1.8s ease-out infinite; }
+@keyframes latir-falla { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2.2); opacity: 0; } }
+.ilus .encaja { animation: encaja 1s cubic-bezier(.2,.9,.3,1.1) backwards; }
+@keyframes encaja { from { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+.ilus .destello { transform-box: fill-box; transform-origin: center; animation: destello 1.2s ease-out backwards; opacity: 0; }
+@keyframes destello { 0% { opacity: 0; transform: scale(.4) rotate(0); } 40% { opacity: 1; } 100% { opacity: 0; transform: scale(1.2) rotate(90deg); } }
+/* Modo 3D: imágenes con fondo transparente + capa de pantalla en perspectiva */
+.ilus .img3d { animation: sube-3d 1.1s cubic-bezier(.2,.8,.2,1) backwards; }
+@keyframes sube-3d { from { opacity: 0; transform: translateY(16px); } }
+.ilus .marca-zona { transform-box: fill-box; transform-origin: center; animation: fundido .4s ease backwards, latir-falla 1.8s ease-out infinite; }
+.capa3d { position: absolute; inset: 0; pointer-events: none; }
+.capa3d .lienzo { position: absolute; left: 0; top: 0; width: 520px; height: 400px; transform-origin: 0 0; }
+#pantalla3d { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; }
+#pantalla3d svg { display: block; width: 100%; height: 100%; }
+.panel .nota-3d { margin-top: 6px; font-size: 11.5px; line-height: 1.45; color: rgba(255,255,255,.5); }
+
+/* ═════════ Cuerpo ═════════ */
+.cuerpo { position: relative; margin-top: -120px; padding-bottom: 96px; }
+.rejilla { display: grid; grid-template-columns: 1fr 372px; gap: 28px; align-items: start; }
+
+.tarjeta { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 24px; box-shadow: var(--sombra); }
+.con-luz::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: conic-gradient(from var(--a), transparent 0 78%, rgba(178,123,255,0) 80%, rgba(178,123,255,.9) 88%, rgba(120,54,226,0) 96%, transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: recorrer 9s linear infinite; }
+@keyframes recorrer { to { --a: 360deg; } }
+
+.servicio { padding: 44px 48px 48px; }
+.encabezado { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+.encabezado h2 { font-size: 26px; font-weight: 600; letter-spacing: -.02em; }
+.encabezado p { margin-top: 6px; font-size: 15px; color: var(--text-muted); }
+.sello-folio { flex: none; font-family: var(--mono); font-size: 12.5px; letter-spacing: .06em; color: var(--text-muted); padding: 6px 12px; border-radius: 8px; background: var(--bg-section); border: 1px solid var(--border); }
+
+.historia { position: relative; margin-top: 36px; display: grid; gap: 8px; }
+.historia .riel { position: absolute; left: 25px; top: 26px; bottom: 26px; width: 2px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.historia .llenado { position: absolute; left: 0; top: 0; width: 100%; height: calc(var(--p, 0) * 100%); background: linear-gradient(to bottom, var(--primary), var(--lila)); border-radius: 2px; }
+.paso { position: relative; display: grid; grid-template-columns: 52px 1fr; gap: 22px; padding: 6px 0 22px; }
+.paso .nodo { position: relative; z-index: 1; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; color: var(--text-muted); background: var(--surface); border: 1px solid var(--border);
+  transition: background .5s ease, color .5s ease, border-color .5s ease, box-shadow .5s ease; }
+.paso.activo .nodo { color: #fff; border-color: transparent; background: linear-gradient(145deg, #8A4BF0, var(--primary-hover)); box-shadow: 0 0 0 6px rgba(120,54,226,.1), 0 12px 24px -10px rgba(120,54,226,.7); }
+.paso .nodo svg { width: 22px; height: 22px; }
+.paso.activo .nodo svg { animation: var(--gesto) .8s cubic-bezier(.3,1.4,.5,1) .15s both; }
+@keyframes golpe { 40% { transform: translateY(-4px) scale(1.08); } }
+@keyframes latido { 25% { transform: scale(1.18); } 50% { transform: scale(.96); } 70% { transform: scale(1.08); } }
+@keyframes giro { 0% { transform: rotate(-35deg); } 60% { transform: rotate(10deg); } }
+.paso .texto { padding-top: 4px; opacity: .55; transform: translateX(-6px); transition: opacity .6s ease, transform .6s ease; }
+.paso.activo .texto { opacity: 1; transform: none; }
+.paso h3 { font-size: 14px; font-weight: 600; color: var(--primary); }
+.paso p { margin-top: 6px; font-size: 16px; line-height: 1.6; color: var(--text-secondary); max-width: 560px; }
+.chips { display: flex; margin-top: 10px; gap: 8px; flex-wrap: wrap; }
+.chips:empty { display: none; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 500; background: var(--bg-section); border: 1px solid var(--border); color: var(--text-secondary); }
+.chip.violeta { background: var(--primary-light); border-color: rgba(120,54,226,.18); color: var(--primary-hover); }
+.chip.ambar { background: #FEF3C7; border-color: rgba(245,158,11,.3); color: #92400E; }
+.chip svg { width: 13px; height: 13px; }
+
+.conceptos { margin-top: 28px; padding-top: 36px; border-top: 1px solid var(--border); }
+.conceptos h2 { font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+table { width: 100%; border-collapse: collapse; margin-top: 18px; }
+th { text-align: left; font-size: 12.5px; font-weight: 500; color: var(--text-muted); padding: 0 12px 12px; border-bottom: 1px solid var(--border); }
+th:first-child, td:first-child { padding-left: 0; } th:last-child, td:last-child { padding-right: 0; }
+td { padding: 18px 12px; border-bottom: 1px solid var(--border); font-size: 15.5px; vertical-align: top; transition: background .25s; }
+tbody tr:hover td { background: linear-gradient(90deg, rgba(241,235,255,0), rgba(241,235,255,.7) 15%, rgba(241,235,255,.7) 85%, rgba(241,235,255,0)); }
+td .nombre { font-weight: 500; color: var(--text-primary); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+td small { display: block; margin-top: 4px; font-size: 13px; color: var(--text-muted); }
+.c { text-align: center; } .d { text-align: right; white-space: nowrap; }
+td.d.importe { font-weight: 600; }
+.pieza { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; color: #047857; background: var(--success-light); }
+.pieza::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--success); }
+
+.cuentas { margin-top: 24px; margin-left: auto; width: min(340px, 100%); }
+.cuentas .fila { display: flex; justify-content: space-between; padding: 8px 0; font-size: 15px; color: var(--text-secondary); }
+.cuentas .fila.total { margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--text-primary); align-items: baseline; color: var(--text-primary); font-weight: 600; }
+.cuentas .fila.total b { font-family: var(--hero); font-size: 28px; letter-spacing: -.01em; }
+
+/* ═════════ Columna lateral ═════════ */
+.lateral { position: sticky; top: 24px; display: grid; gap: 18px; }
+
+.resumen { position: relative; overflow: hidden; border-radius: 24px; padding: 28px; color: #fff;
+  background: radial-gradient(130% 110% at 100% 0%, #3B1C8C 0%, #24145A 42%, var(--bg-dark) 82%);
+  box-shadow: 0 30px 60px -30px rgba(41,20,100,.7), inset 0 0 0 1px rgba(255,255,255,.1); }
+.resumen svg.guilloche { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.resumen svg.guilloche path { fill: none; stroke: rgba(201,163,255,.13); stroke-width: .6; }
+.resumen > *:not(svg) { position: relative; }
+.resumen .cab { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.resumen .cab span:first-child { font-size: 14px; color: rgba(241,235,255,.7); }
+.estado { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 500; background: rgba(245,158,11,.13); color: #FCD34D; border: 1px solid rgba(245,158,11,.3); }
+.estado .punto { width: 6px; height: 6px; border-radius: 50%; background: var(--warning); }
+.monto { margin-top: 26px; display: flex; align-items: flex-start; font-family: var(--hero); font-weight: 600; letter-spacing: -.02em; line-height: 1; }
+.monto .sig { font-size: 24px; margin-top: 4px; margin-right: 2px; color: var(--lila-claro); }
+.monto .ent { font-size: 48px; }
+.monto .cen { font-size: 22px; margin-top: 4px; margin-left: 2px; color: var(--lila-claro); }
+.resumen .letra { margin-top: 10px; font-size: 13px; color: rgba(241,235,255,.55); }
+.resumen .partes { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.12); display: grid; gap: 8px; font-size: 13.5px; color: rgba(241,235,255,.7); }
+.resumen .partes div { display: flex; justify-content: space-between; }
+.resumen .partes b { font-weight: 500; color: #fff; }
+.sello { position: absolute; right: 22px; top: 64px; transform: rotate(-12deg); padding: 6px 14px; border: 3px double #34D399; border-radius: 12px; font: 600 26px/1 var(--hero); letter-spacing: .04em; color: #34D399; background: rgba(16,185,129,.1); text-shadow: 0 0 18px rgba(16,185,129,.6); box-shadow: 0 0 30px -6px rgba(16,185,129,.6); opacity: 0; pointer-events: none; }
+.chispa { position: absolute; left: 0; top: 0; pointer-events: none; }
+
+.pago { padding: 26px; }
+.pago h2 { font-size: 18px; font-weight: 600; }
+.pago .sub { margin-top: 4px; font-size: 14px; color: var(--text-muted); }
+.plastico { position: relative; overflow: hidden; margin-top: 18px; border-radius: 18px; padding: 20px; color: #fff; aspect-ratio: 1.75;
+  display: flex; flex-direction: column; justify-content: space-between;
+  background: linear-gradient(135deg, #2A1670 0%, #151127 60%, #24145A 100%); box-shadow: 0 18px 36px -18px rgba(21,17,39,.7), inset 0 0 0 1px rgba(255,255,255,.1);
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .3s ease-out; }
+.plastico::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(115deg, transparent 0 14px, rgba(255,255,255,.025) 14px 15px); }
+.plastico::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 80% at var(--bx, 30%) var(--by, 0%), rgba(255,255,255,.18), transparent 60%); }
+.plastico > * { position: relative; z-index: 1; }
+.plastico .arriba { display: flex; justify-content: space-between; align-items: center; }
+.plastico .arriba img { width: 30px; height: 30px; }
+.plastico .arriba span { font-size: 12px; color: rgba(241,235,255,.6); }
+.plastico .clabe-lbl { font-size: 11.5px; color: rgba(241,235,255,.55); }
+.plastico .clabe { margin-top: 4px; font-family: var(--mono); font-size: 17px; letter-spacing: .08em; text-shadow: 0 1px 0 rgba(0,0,0,.4); }
+.plastico .abajo { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; }
+.plastico .titular { font-size: 13px; font-weight: 500; }
+.plastico .titular small { display: block; font-size: 11px; font-weight: 400; color: rgba(241,235,255,.55); }
+
+.copiar { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--primary); background: var(--primary-light); transition: background .2s, color .2s; }
+.copiar:hover { background: var(--primary); color: #fff; }
+.copiar.en-oscuro { color: #fff; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18); }
+.copiar.en-oscuro:hover { background: rgba(255,255,255,.2); }
+.copiar.hecho { background: var(--success-light); color: #047857; border-color: transparent; }
+.copiar svg { width: 14px; height: 14px; }
+.datos { margin-top: 8px; }
+.dato { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--border); }
+.dato:last-child { border-bottom: 0; }
+.dato dt { font-size: 12.5px; color: var(--text-muted); }
+.dato dd { margin-top: 2px; font-size: 15px; font-weight: 500; }
+.boton { display: flex; width: 100%; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border-radius: 16px; font-size: 15px; font-weight: 600; color: #fff;
+  background: linear-gradient(180deg, #8A4BF0, var(--primary)); box-shadow: 0 14px 28px -12px rgba(120,54,226,.75), inset 0 1px 0 rgba(255,255,255,.2); transition: transform .1s, filter .2s; }
+.boton:hover { filter: brightness(1.08); }
+.boton:active { transform: scale(.985); }
+.boton svg { width: 18px; height: 18px; fill: currentColor; }
+.pago .boton { margin-top: 14px; }
+
+.confirmado { display: none; padding: 26px; text-align: center; }
+.confirmado .circulo { margin: 4px auto 0; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: var(--success); color: #fff; box-shadow: 0 0 0 8px rgba(16,185,129,.12), 0 12px 24px -10px rgba(16,185,129,.6); }
+.confirmado .circulo svg { width: 28px; height: 28px; stroke-width: 3; stroke-dasharray: 24; }
+.confirmado h2 { margin-top: 16px; font-size: 19px; font-weight: 600; }
+.confirmado p { margin-top: 6px; font-size: 14px; line-height: 1.55; color: var(--text-secondary); }
+
+.garantia { padding: 22px 24px; display: grid; grid-template-columns: 118px 1fr; gap: 18px; align-items: center; }
+.medalla-caja { position: relative; width: 118px; height: 118px; transform: perspective(600px) rotateX(var(--mrx, 0deg)) rotateY(var(--mry, 0deg)); transition: transform .25s ease-out; }
+.medalla-caja svg { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 10px 16px rgba(41,20,100,.35)); }
+.medalla-caja .giro { transform-origin: 85px 85px; animation: girar 40s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+.medalla-caja text { font: 600 8.6px var(--mono); letter-spacing: 2.6px; fill: rgba(233,217,255,.85); }
+.foil { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; mix-blend-mode: overlay; opacity: .8;
+  -webkit-mask: radial-gradient(circle, transparent 0 44px, #000 45px 56px, transparent 57px); mask: radial-gradient(circle, transparent 0 44px, #000 45px 56px, transparent 57px);
+  background: conic-gradient(from var(--ang, 160deg), #fff, #C9A3FF, #fff, #7dd3fc, #fff, #f0abfc, #fff); }
+.medalla-caja .centro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; }
+.medalla-caja .centro b { font: 600 34px/1 var(--hero); text-shadow: 0 0 16px rgba(168,107,250,.7); }
+.medalla-caja .centro span { margin-top: 2px; font-size: 10px; color: rgba(241,235,255,.8); }
+.garantia h3 { font-size: 16px; font-weight: 600; }
+.garantia p { margin-top: 4px; font-size: 13.5px; line-height: 1.5; color: var(--text-secondary); }
+.barra-g { margin-top: 12px; height: 6px; border-radius: 6px; background: var(--bg-section); overflow: hidden; }
+.barra-g i { display: block; height: 100%; width: var(--g, 100%); border-radius: inherit; background: linear-gradient(90deg, var(--success), #34D399); transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+.garantia small { display: block; margin-top: 6px; font-size: 12px; color: var(--text-muted); }
+
+.ayuda { padding: 18px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--text-secondary); }
+.ayuda a { font-weight: 600; color: var(--primary); }
+
+body.pagado .estado { background: rgba(16,185,129,.15); color: #6EE7B7; border-color: rgba(16,185,129,.35); }
+body.pagado .estado .punto { background: #34D399; }
+body.pagado .sello { opacity: 1; }
+body.pagado .pago { display: none; }
+body.pagado .confirmado { display: block; }
+
+/* ═════════ Cierre de BR TECH ═════════ */
+.gancho { position: relative; overflow: hidden; margin-top: 64px; border-radius: 28px; padding: 72px 48px; text-align: center; color: #fff; background: var(--bg-dark); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.gancho .cuadricula { position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px); background-size: 44px 44px;
+  -webkit-mask: radial-gradient(260px circle at var(--mx, 50%) var(--my, 30%), #000, transparent 70%); mask: radial-gradient(260px circle at var(--mx, 50%) var(--my, 30%), #000, transparent 70%); }
+.gancho .luz { position: absolute; width: 560px; height: 300px; left: 50%; bottom: -160px; transform: translateX(-50%); border-radius: 50%; background: rgba(120,54,226,.5); filter: blur(90px); }
+.gancho > *:not(.cuadricula):not(.luz) { position: relative; }
+.gancho img { height: 44px; width: auto; margin: 0 auto; display: block; }
+.gancho h2 { margin-top: 24px; font-family: var(--hero); font-weight: 600; font-size: clamp(32px, 4.4vw, 48px); line-height: 1.05; letter-spacing: -.02em; }
+.gancho p { margin: 16px auto 0; max-width: 520px; font-size: 16px; line-height: 1.65; color: rgba(255,255,255,.7); }
+.gancho .boton { margin: 32px auto 0; width: auto; display: inline-flex; padding: 0 28px; }
+.pie { margin-top: 32px; text-align: center; font-size: 13px; color: var(--text-muted); }
+
+.aviso { position: fixed; left: 50%; bottom: 28px; z-index: 60; display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 14px; font-size: 14px; font-weight: 500; color: #fff;
+  background: rgba(21,17,39,.94); box-shadow: 0 18px 40px -12px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.1); transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: opacity .25s, transform .35s cubic-bezier(.2,1.2,.4,1); }
+.aviso.visible { opacity: 1; transform: translate(-50%, 0); }
+.aviso svg { color: #34D399; }
+
+/* ═════════ Panel de la maqueta (no va a producción) ═════════ */
+.panel { position: fixed; left: 20px; bottom: 20px; z-index: 70; width: 290px; border-radius: 18px; color: #fff; font-size: 13px;
+  background: rgba(21,17,39,.95); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 20px 50px rgba(0,0,0,.45); backdrop-filter: blur(10px); }
+.panel > button { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; font-weight: 600; }
+.panel > button span { color: rgba(255,255,255,.5); font-weight: 400; }
+.panel .contenido { padding: 0 16px 16px; display: grid; gap: 12px; max-height: 70vh; overflow: auto; }
+.panel.cerrado .contenido { display: none; }
+.panel label.t { display: block; margin-bottom: 6px; font-size: 11.5px; color: rgba(255,255,255,.5); }
+.panel select { width: 100%; padding: 9px 10px; border-radius: 10px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); color: #fff; }
+.panel select option { color: #15121F; }
+.seg { display: flex; gap: 4px; padding: 3px; border-radius: 10px; background: rgba(255,255,255,.06); }
+.seg button { flex: 1; padding: 7px 6px; border-radius: 8px; color: rgba(255,255,255,.7); }
+.seg button.activo { background: var(--primary); color: #fff; }
+.checks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+.checks label { display: flex; align-items: center; gap: 7px; color: rgba(255,255,255,.85); cursor: pointer; }
+.checks label.apagado { opacity: .35; cursor: not-allowed; }
+.checks input { accent-color: var(--primary); }
+
+/* ═════════ Celular ═════════ */
+@media (max-width: 960px) {
+  .heroe { grid-template-columns: 1fr; padding-top: 16px; }
+  .ilustracion { max-width: 460px; margin: 0 auto; }
+  .rejilla { grid-template-columns: 1fr; }
+  .lateral { position: static; order: -1; }
+}
+@media (max-width: 600px) {
+  .contenedor { width: calc(100% - 32px); }
+  .barra .boton-vidrio span { display: none; }
+  .portada { padding-bottom: 140px; }
+  .apoyo { font-size: 16px; }
+  .metas { gap: 14px 28px; }
+  .servicio { padding: 28px 20px 32px; }
+  .encabezado { flex-direction: column; align-items: flex-start; }
+  .paso { grid-template-columns: 44px 1fr; gap: 16px; }
+  .paso .nodo { width: 44px; height: 44px; border-radius: 14px; }
+  .historia .riel { left: 21px; }
+  thead { display: none; }
+  table, tbody, tr, td { display: block; }
+  tr { display: grid; grid-template-columns: 1fr auto; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  td { padding: 0; border: 0; }
+  td.c, td.unitario { display: none; }
+  .gancho { padding: 56px 24px; }
+  .panel { left: 8px; right: 8px; bottom: 8px; width: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@media print {
+  @page { margin: 14mm; }
+  body { background: #fff; }
+  .portada { background: #fff; color: var(--text-primary); padding-bottom: 0; }
+  .portada canvas, .portada .fondo, .portada .velo, .ilustracion, .boton-vidrio, .gancho, .panel, .aviso, .ayuda, .copiar, .pago .boton, .con-luz::before { display: none !important; }
+  .barra img { filter: brightness(0); }
+  .heroe { grid-template-columns: 1fr; padding-top: 0; }
+  h1 { font-size: 40px; }
+  .apoyo, .metas dd { color: var(--text-primary); } .metas dt, .rotulo { color: var(--text-muted); }
+  .metas { border-color: var(--border); }
+  .cuerpo { margin-top: 24px; padding-bottom: 0; }
+  .rejilla { grid-template-columns: 1fr; }
+  .lateral { position: static; order: -1; grid-template-columns: 1fr 1fr; }
+  .tarjeta, .resumen { box-shadow: none; break-inside: avoid; }
+  .paso .texto { opacity: 1; transform: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═════════ PORTADA ═════════ -->
+<header class="portada" id="portada">
+  <div class="fondo"></div>
+  <div class="velo"></div>
+
+  <div class="contenedor">
+    <nav class="barra">
+      <img src="logo.png" alt="BR TECH Digital Systems">
+      <button class="boton-vidrio" onclick="window.print()"><svg class="i" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg><span>Descargar comprobante</span></button>
+    </nav>
+
+    <div class="heroe">
+      <div>
+        <p class="rotulo"><span class="linea"></span><span id="rotulo"></span></p>
+        <h1 id="saludo"></h1>
+        <p class="apoyo" id="apoyo"></p>
+        <dl class="metas" id="metas">
+          <div><dt>Equipo</dt><dd id="m-equipo"></dd></div>
+          <div><dt>Fecha del servicio</dt><dd id="m-fecha"></dd></div>
+          <div><dt>Entrega</dt><dd><span class="vivo"></span><span id="m-hace"></span></dd></div>
+        </dl>
+      </div>
+      <div class="ilustracion">
+        <div class="halo"></div>
+        <svg class="ilus" id="ilus" viewBox="0 0 520 400" role="img"></svg>
+        <div class="capa3d" aria-hidden="true"><div class="lienzo" id="lienzo3d"><div id="pantalla3d"></div></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═════════ CUERPO ═════════ -->
+<main class="cuerpo">
+  <div class="contenedor">
+    <div class="rejilla">
+
+      <article class="tarjeta servicio con-luz">
+        <div class="encabezado">
+          <div><h2 id="h-titulo"></h2><p id="h-sub"></p></div>
+          <span class="sello-folio" id="h-folio"></span>
+        </div>
+
+        <div class="historia" id="historia">
+          <div class="riel"><div class="llenado" id="llenado"></div></div>
+          <div class="paso" style="--gesto: golpe">
+            <div class="nodo"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 12h6M9 16h4"/></svg></div>
+            <div class="texto"><h3 id="p1-t"></h3><p id="p1"></p></div>
+          </div>
+          <div class="paso" style="--gesto: latido">
+            <div class="nodo"><svg class="i" viewBox="0 0 24 24"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg></div>
+            <div class="texto"><h3 id="p2-t"></h3><p id="p2"></p><div class="chips" id="p2-chips"></div></div>
+          </div>
+          <div class="paso" style="--gesto: giro">
+            <div class="nodo" id="p3-icono"></div>
+            <div class="texto"><h3 id="p3-t"></h3><p id="p3"></p><div class="chips" id="p3-chips"></div></div>
+          </div>
+        </div>
+
+        <section class="conceptos">
+          <h2>Conceptos</h2>
+          <table class="tabular">
+            <thead><tr><th>Concepto</th><th class="c">Cant.</th><th class="d">Precio</th><th class="d">Importe</th></tr></thead>
+            <tbody id="filas"></tbody>
+          </table>
+          <div class="cuentas tabular">
+            <div class="fila"><span>Subtotal</span><span id="subtotal"></span></div>
+            <div class="fila total"><span>Total</span><b id="total-tabla"></b></div>
+          </div>
+        </section>
+      </article>
+
+      <aside class="lateral">
+        <section class="resumen" id="resumen" aria-label="Resumen de cuenta">
+          <svg class="guilloche" id="guilloche" viewBox="0 0 372 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+          <div class="cab"><span id="lbl-total"></span><span class="estado"><span class="punto"></span><span id="estado-txt"></span></span></div>
+          <p class="monto tabular"><span class="sig">$</span><span class="ent" id="monto"></span><span class="cen">.00</span></p>
+          <p class="letra" id="letra"></p>
+          <div class="partes tabular" id="partes"></div>
+          <div class="sello" id="sello">Pagado</div>
+        </section>
+
+        <section class="tarjeta pago">
+          <h2>Paga por transferencia</h2>
+          <p class="sub">Copia los datos y transfiere desde tu banco.</p>
+          <div class="plastico" id="plastico">
+            <div class="arriba"><img src="simbolo.png" alt=""><span>Banco de prueba</span></div>
+            <div><div class="clabe-lbl">CLABE interbancaria</div><div class="clabe tabular">012 180 00123456789 9</div></div>
+            <div class="abajo">
+              <div class="titular"><small>Titular</small>BR TECH Digital Systems</div>
+              <button class="copiar en-oscuro" data-copiar="012180001234567899" data-aviso="CLABE copiada"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Copiar</button>
+            </div>
+          </div>
+          <dl class="datos">
+            <div class="dato"><div><dt>Monto</dt><dd class="tabular" id="pago-monto"></dd></div><button class="copiar" id="copiar-monto" data-aviso="Monto copiado"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Copiar</button></div>
+            <div class="dato"><div><dt>Concepto</dt><dd id="pago-folio"></dd></div><button class="copiar" id="copiar-folio" data-aviso="Concepto copiado"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Copiar</button></div>
+          </dl>
+          <a class="boton" href="#" onclick="return false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Ya transferí, enviar comprobante</a>
+        </section>
+
+        <section class="tarjeta confirmado">
+          <div class="circulo"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <h2>Pago recibido</h2>
+          <p id="confirmado-txt"></p>
+        </section>
+
+        <section class="tarjeta garantia" id="garantia">
+          <div class="medalla-caja" id="medalla">
+            <svg viewBox="0 0 170 170" aria-hidden="true">
+              <defs>
+                <linearGradient id="g-medalla" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9D9FF"/><stop offset=".35" stop-color="#A86BFA"/><stop offset=".7" stop-color="#7836E2"/><stop offset="1" stop-color="#471FA3"/></linearGradient>
+                <linearGradient id="g-centro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1670"/><stop offset="1" stop-color="#151127"/></linearGradient>
+                <path id="anillo-txt" d="M85 85m-55 0a55 55 0 1 1 110 0a55 55 0 1 1-110 0"/>
+              </defs>
+              <path d="M85.00 5.00L92.16 12.35L100.61 6.54L106.19 15.14L115.61 11.09L119.41 20.62L129.45 18.48L131.31 28.57L141.57 28.43L141.43 38.69L151.52 40.55L149.38 50.59L158.91 54.39L154.86 63.81L163.46 69.39L157.65 77.84L165.00 85.00L157.65 92.16L163.46 100.61L154.86 106.19L158.91 115.61L149.38 119.41L151.52 129.45L141.43 131.31L141.57 141.57L131.31 141.43L129.45 151.52L119.41 149.38L115.61 158.91L106.19 154.86L100.61 163.46L92.16 157.65L85.00 165.00L77.84 157.65L69.39 163.46L63.81 154.86L54.39 158.91L50.59 149.38L40.55 151.52L38.69 141.43L28.43 141.57L28.57 131.31L18.48 129.45L20.62 119.41L11.09 115.61L15.14 106.19L6.54 100.61L12.35 92.16L5.00 85.00L12.35 77.84L6.54 69.39L15.14 63.81L11.09 54.39L20.62 50.59L18.48 40.55L28.57 38.69L28.43 28.43L38.69 28.57L40.55 18.48L50.59 20.62L54.39 11.09L63.81 15.14L69.39 6.54L77.84 12.35Z" fill="url(#g-medalla)"/>
+              <circle cx="85" cy="85" r="68" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1"/>
+              <circle cx="85" cy="85" r="64" fill="url(#g-centro)"/>
+              <circle cx="85" cy="85" r="46" fill="none" stroke="rgba(233,217,255,.35)" stroke-dasharray="1.5 3"/>
+              <g class="giro"><text><textPath href="#anillo-txt">GARANTÍA BR TECH · SERVICIO RESPALDADO · </textPath></text></g>
+            </svg>
+            <div class="foil"></div>
+            <div class="centro"><b>30</b><span>días</span></div>
+          </div>
+          <div>
+            <h3>Garantía de 30 días</h3>
+            <p id="g-texto"></p>
+            <div class="barra-g"><i id="barra-g"></i></div>
+            <small id="restan"></small>
+          </div>
+        </section>
+
+        <div class="tarjeta ayuda">¿Dudas con tu servicio?<a href="#" onclick="return false">Escríbenos</a></div>
+      </aside>
+    </div>
+
+    <section class="gancho" id="gancho">
+      <div class="cuadricula"></div><div class="luz"></div>
+      <img src="simbolo.png" alt="">
+      <h2>Esta nota la generó nuestro propio sistema</h2>
+      <p>En BR TECH construimos software a la medida para negocios como el tuyo: puntos de venta, inventarios, sitios web y automatización.</p>
+      <a class="boton" href="https://www.brtechds.com">Conoce lo que hacemos</a>
+    </section>
+    <p class="pie">BR TECH Digital Systems, brtechds.com</p>
+  </div>
+</main>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span></span></div>
+
+<!-- Solo para revisar la maqueta -->
+<div class="panel" id="panel">
+  <button id="panel-toggle" aria-expanded="true">Casos de la maqueta <span id="panel-flecha">Ocultar</span></button>
+  <div class="contenido">
+    <div><label class="t" for="caso">Caso de ejemplo</label><select id="caso"></select></div>
+    <div><label class="t">Estilo de la ilustración</label><div class="seg" id="seg-estilo"><button data-v="lineas" class="activo">Líneas</button><button data-v="3d">3D</button></div><p class="nota-3d" id="nota-3d"></p></div>
+    <div><label class="t">Equipo</label><div class="seg" id="seg-equipo"></div></div>
+    <div><label class="t" for="pieza">Pieza cambiada</label><select id="pieza"></select></div>
+    <div><label class="t">Servicios</label><div class="checks" id="checks"></div></div>
+    <div><label class="t">Estado</label><div class="seg" id="seg-estado"><button data-v="0" class="activo">Pendiente</button><button data-v="1">Pagado</button><button data-v="r">Repetir</button></div></div>
+  </div>
+</div>
+
+<script>
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches
+const $ = id => document.getElementById(id)
+const fmt = n => n.toLocaleString("es-MX")
+const fmtD = n => "$" + n.toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1)
+const lista = xs => xs.length < 2 ? (xs[0] || "") : xs.slice(0, -1).join(", ") + " y " + xs[xs.length - 1]
+const DIAS_GARANTIA = 30
+
+/* ═════════════════════════════════════════════════════════════
+   1. DATOS: así vendría el ticket desde el dominio.
+   Cada concepto lleva `clase` (y `pieza` si aplica); el equipo lleva `tipo`.
+   ═════════════════════════════════════════════════════════════ */
+const EQUIPOS = {
+  laptop: { nombre: "laptop", etiqueta: "Laptop", piezas: ["disco", "ram", "bateria", "ventilador"] },
+  pc:     { nombre: "PC", etiqueta: "PC de escritorio", piezas: ["disco", "ram", "ventilador", "fuente"] },
+  aio:    { nombre: "computadora", etiqueta: "Todo en uno", piezas: ["disco", "ram"] },
+}
+const PIEZAS = {
+  disco:      { titulo: "Disco", nombre: "SSD de 240 GB", detalle: "Marca ADATA", precio: 1181, corto: "SSD 240 GB", antes: "disco mecánico", nuevo: "SSD 240 GB",
+                quitado: "el disco mecánico", puesto: "una unidad SSD de 240 GB", rep: "estaba extremadamente lenta, al grado de afectar su uso diario", enc: "El disco duro mecánico llegó al final de su vida útil y había entrado en modo de reparación.", hallazgo: "Disco HDD dañado" },
+  ram:        { titulo: "RAM", nombre: "Memoria RAM de 8 GB DDR4", detalle: "Marca Kingston", precio: 780, corto: "RAM 8 GB", antes: "RAM de 4 GB", nuevo: "RAM 8 GB",
+                quitado: "la memoria de 4 GB", puesto: "una de 8 GB", rep: "se trababa al tener varios programas abiertos", enc: "La memoria RAM era insuficiente para el uso que le das.", hallazgo: "RAM insuficiente" },
+  bateria:    { titulo: "Batería", nombre: "Batería de reemplazo", detalle: "Compatible con el modelo original", precio: 1150, corto: "Batería nueva", antes: "batería agotada", nuevo: "Batería",
+                quitado: "la batería", puesto: "una nueva", rep: "se apagaba en cuanto la desconectabas del cargador", enc: "La batería había perdido casi toda su capacidad de carga.", hallazgo: "Batería agotada" },
+  ventilador: { titulo: "Ventilador", nombre: "Ventilador de enfriamiento", detalle: "Pieza nueva compatible", precio: 420, corto: "Ventilador nuevo", antes: "ventilador desgastado", nuevo: "Ventilador",
+                quitado: "el ventilador", puesto: "uno nuevo", rep: "se calentaba y el ventilador hacía mucho ruido", enc: "El ventilador estaba desgastado y ya no enfriaba lo suficiente.", hallazgo: "Ventilador desgastado" },
+  fuente:     { titulo: "Fuente", nombre: "Fuente de poder de 600 W", detalle: "Certificación 80 Plus", precio: 1250, corto: "Fuente 600 W", antes: "fuente dañada", nuevo: "Fuente 600 W",
+                quitado: "la fuente de poder", puesto: "una de 600 W", rep: "se apagaba de repente y a veces no encendía", enc: "La fuente de poder estaba dañada y no entregaba energía estable.", hallazgo: "Fuente dañada" },
+}
+const ENSAMBLE = [
+  { pieza: "placa",      nombre: "Tarjeta madre B550", detalle: "Formato ATX", precio: 2450 },
+  { pieza: "procesador", nombre: "Procesador Ryzen 5 5600", precio: 2890 },
+  { pieza: "ram",        nombre: "Memoria RAM de 16 GB DDR4", detalle: "Dos módulos de 8 GB", precio: 980 },
+  { pieza: "video",      nombre: "Tarjeta de video RTX 3050", precio: 4300 },
+  { pieza: "disco",      nombre: "SSD NVMe de 1 TB", precio: 1150 },
+  { pieza: "fuente",     nombre: "Fuente de poder de 650 W", detalle: "80 Plus Bronze", precio: 1290 },
+  { pieza: "gabinete",   nombre: "Gabinete con cristal templado", precio: 1100 },
+]
+const PROGRAMAS = [
+  { software: "Office LTSC", inicial: "O", nombre: "Office LTSC", detalle: "Licencia activada", precio: 350 },
+  { software: "Antivirus", inicial: "A", nombre: "Antivirus ESET", detalle: "Un año de protección", precio: 250 },
+  { software: "Zoom", inicial: "Z", nombre: "Zoom y navegador", detalle: "Configurados con tu cuenta", precio: 150 },
+]
+
+/* Casos de ejemplo. `cfg` es lo que el panel capturaría. */
+const CASOS = [
+  { id: "mari",    titulo: "Disco + sistema + mantenimiento", cliente: "Mari",    folio: "BRT-000131", cfg: { equipo: "laptop", pieza: "disco", mant: true, sist: true, officeEnSistema: true } },
+  { id: "luis",    titulo: "Solo mantenimiento",              cliente: "Luis",    folio: "BRT-000132", cfg: { equipo: "laptop", mant: true } },
+  { id: "carmen",  titulo: "Solo sistema operativo",          cliente: "Carmen",  folio: "BRT-000133", cfg: { equipo: "laptop", sist: true } },
+  { id: "jorge",   titulo: "Programas (todo en uno)",         cliente: "Jorge",   folio: "BRT-000134", cfg: { equipo: "aio", prog: true } },
+  { id: "pato",    titulo: "Sistema + programas",             cliente: "Pato",    folio: "BRT-000135", cfg: { equipo: "laptop", sist: true, prog: true } },
+  { id: "diego",   titulo: "Ensamble de PC",                  cliente: "Diego",   folio: "BRT-000136", cfg: { equipo: "pc", ens: true, sist: true } },
+  { id: "laura",   titulo: "RAM en PC + mantenimiento",       cliente: "Laura",   folio: "BRT-000137", cfg: { equipo: "pc", pieza: "ram", mant: true } },
+  { id: "ana",     titulo: "Batería de laptop",               cliente: "Ana",     folio: "BRT-000138", cfg: { equipo: "laptop", pieza: "bateria" } },
+  { id: "roberto", titulo: "Fuente de poder en PC",           cliente: "Roberto", folio: "BRT-000139", cfg: { equipo: "pc", pieza: "fuente" } },
+  { id: "pablo",   titulo: "Ventilador + mantenimiento",      cliente: "Pablo",   folio: "BRT-000140", cfg: { equipo: "laptop", pieza: "ventilador", mant: true } },
+  { id: "sofia",   titulo: "Solo diagnóstico",                cliente: "Sofía",   folio: "BRT-000141", cfg: { equipo: "pc", diag: true } },
+  { id: "elena",   titulo: "Otro servicio (genérico)",        cliente: "Elena",   folio: "BRT-000142", cfg: { equipo: "aio", otro: true } },
+]
+
+function armarTicket(caso) {
+  const c = caso.cfg, eq = EQUIPOS[c.equipo], conceptos = []
+  const p = c.pieza && !c.ens ? PIEZAS[c.pieza] : null
+  if (c.ens) {
+    ENSAMBLE.forEach(e => conceptos.push({ clase: "pieza", ...e, cantidad: 1 }))
+    conceptos.push({ clase: "ensamble", nombre: "Armado, cableado y pruebas", detalle: "Incluye pruebas de estrés y temperatura", precio: 900, cantidad: 1 })
+  }
+  if (c.diag) conceptos.push({ clase: "diagnostico", nombre: "Diagnóstico completo del equipo", detalle: "Revisión de componentes y pruebas de encendido", precio: 250, cantidad: 1, falla: "placa" })
+  if (c.mant) conceptos.push({ clase: "mantenimiento", nombre: "Mantenimiento interno del equipo", detalle: "Limpieza de polvo y cambio de pasta térmica", precio: 480, cantidad: 1 })
+  if (p) {
+    conceptos.push({ clase: "pieza", pieza: c.pieza, nombre: p.nombre, detalle: p.detalle, precio: p.precio, cantidad: 1 })
+    if (!c.mant) conceptos.push({ clase: "mano", nombre: "Instalación de la pieza", detalle: "Incluye pruebas de funcionamiento", precio: 200, cantidad: 1 })
+  }
+  if (c.sist) conceptos.push({ clase: "sistema", software: "Windows 11", nombre: "Instalación de Windows 11", detalle: c.officeEnSistema ? "Incluye paquetería de Office LTSC activada" : "Con controladores actualizados", precio: 460, cantidad: 1 })
+  if (c.prog) PROGRAMAS.forEach(pr => conceptos.push({ clase: "programa", ...pr, cantidad: 1 }))
+  if (c.otro || !conceptos.length) conceptos.push({ clase: "otro", nombre: "Configuración de impresora y red Wi-Fi", detalle: "Impresora compartida en tu red", precio: 350, cantidad: 1 })
+
+  return { folio: caso.folio, cliente: caso.cliente, fecha: new Date(2026, 10, 4), equipo: { tipo: c.equipo, ...eq }, conceptos,
+           officeEnSistema: !!c.officeEnSistema }
+}
+
+/* ═════════════════════════════════════════════════════════════
+   2. REGLAS: del ticket salen la clase principal y las escenas.
+   ═════════════════════════════════════════════════════════════ */
+function derivar(t) {
+  const tiene = k => t.conceptos.some(c => c.clase === k)
+  const piezaCambiada = t.conceptos.find(c => c.clase === "pieza" && PIEZAS[c.pieza])
+  const ens = tiene("ensamble")
+  const soloDiag = tiene("diagnostico") && t.conceptos.every(c => c.clase === "diagnostico")
+  const sist = t.conceptos.find(c => c.clase === "sistema")
+  const progs = t.conceptos.filter(c => c.clase === "programa")
+  const principal = ens ? "ensamble" : soloDiag ? "diagnostico" : piezaCambiada && !ens ? "pieza" : tiene("mantenimiento") ? "mantenimiento"
+    : sist ? "sistema" : progs.length ? "programa" : "otro"
+  // La escena interior la decide el trabajo físico; la pantalla, el software.
+  const interior = ens ? "ensamble" : soloDiag ? "diagnostico" : piezaCambiada ? "pieza" : tiene("mantenimiento") ? "mantenimiento" : null
+  const pantalla = sist && progs.length ? "ambos" : sist ? "sistema" : progs.length ? "programas" : "logo"
+  const total = t.conceptos.reduce((s, c) => s + c.precio * c.cantidad, 0)
+  const piezas = t.conceptos.filter(c => c.clase === "pieza").reduce((s, c) => s + c.precio * c.cantidad, 0)
+  return { principal, interior, pantalla, soloDiag, ens, sist, progs, total, piezas, manoDeObra: total - piezas,
+           pieza: piezaCambiada && !ens ? piezaCambiada.pieza : null, mant: tiene("mantenimiento"), falla: (t.conceptos.find(c => c.falla) || {}).falla }
+}
+
+function textos(t, d) {
+  const eq = t.equipo.nombre, la = `la ${eq}`, p = d.pieza ? PIEZAS[d.pieza] : null
+  const tx = {}
+  if (d.ens) {
+    tx.apoyo = "Tu nueva PC ya está armada y probada. Aquí tienes cada pieza, tu garantía y la forma de pago."
+    tx.titulo = "Así armamos tu PC"; tx.sub = "Lo que buscabas, lo que elegimos y cómo quedó."
+    tx.t = ["Lo que buscabas", "Lo que elegimos", "Lo que hicimos"]
+    tx.p1 = "Querías una PC nueva, armada a la medida de lo que necesitas."
+    tx.p2 = "Elegimos piezas compatibles entre sí, pensadas para tu uso y tu presupuesto."
+  } else if (d.soloDiag) {
+    tx.apoyo = `Ya sabemos qué tiene tu ${eq}. Aquí tienes el diagnóstico, lo que sigue y la forma de pago.`
+    tx.titulo = `Lo que encontramos en tu ${eq}`; tx.sub = "Lo que nos contaste, lo que encontramos y lo que sigue."
+    tx.t = ["Lo que nos contaste", "Lo que encontramos", "Lo que sigue"]
+    tx.p1 = `${cap(la)} no encendía.`
+    tx.p2 = "La tarjeta madre presenta una falla en el circuito de encendido."; tx.hallazgo = "Tarjeta madre con falla"
+    tx.p3 = "Te compartimos el presupuesto para repararla. En cuanto lo apruebes, agendamos el trabajo."
+  } else {
+    tx.apoyo = `Tu ${eq} ya está lista y vuelve a funcionar como debe. Aquí tienes todo lo que le hicimos, tu garantía y la forma de pago.`
+    tx.titulo = `Así quedó tu ${eq}`; tx.sub = "Lo que nos contaste, lo que encontramos y lo que hicimos."
+    tx.t = ["Lo que nos contaste", "Lo que encontramos", "Lo que hicimos"]
+    const REP = {
+      pieza: p && `${cap(la)} ${p.rep}.`,
+      mantenimiento: `${cap(la)} se calentaba y el ventilador hacía mucho ruido.`,
+      sistema: `${cap(la)} estaba lenta y mostraba errores al iniciar.`,
+      programa: "Necesitabas tus programas de trabajo listos para usar.",
+      otro: "Necesitabas imprimir desde tu computadora y la impresora no respondía.",
+    }
+    const ENC = {
+      pieza: p && p.enc,
+      mantenimiento: "Polvo acumulado en el sistema de enfriamiento y pasta térmica seca.",
+      sistema: "El sistema operativo estaba dañado; lo mejor era instalarlo desde cero.",
+      programa: "Revisamos que tu equipo cumpla los requisitos de cada programa.",
+      otro: "La impresora no estaba vinculada a tu red Wi-Fi.",
+    }
+    const HALL = { pieza: p && p.hallazgo, mantenimiento: "Polvo acumulado", sistema: "Sistema dañado" }
+    tx.p1 = REP[d.principal]; tx.p2 = ENC[d.principal]; tx.hallazgo = HALL[d.principal]
+  }
+  if (!d.soloDiag) {
+    const hechos = []
+    const progs = lista(d.progs.map(x => x.software))
+    if (d.ens) hechos.push("armamos y cableamos tu PC pieza por pieza")
+    if (p) hechos.push(`sustituimos ${p.quitado} por ${p.puesto}`)
+    if (d.sist) hechos.push(`instalamos ${d.sist.software}` + (t.officeEnSistema ? " con Office" : d.progs.length ? ` junto con ${progs}` : " con sus controladores"))
+    else if (d.progs.length) hechos.push(`instalamos y activamos ${progs}`)
+    if (d.mant) hechos.push("dimos mantenimiento preventivo al equipo")
+    if (t.conceptos.some(c => c.clase === "otro")) hechos.push("configuramos la impresora y la dejamos conectada a tu red")
+    tx.p3 = cap(lista(hechos)) + "." + (d.ens ? " La probamos a fondo antes de entregártela." : "")
+  }
+  // Chips de lo que se hizo
+  tx.chips = []
+  if (d.ens) tx.chips.push(`${t.conceptos.filter(c => c.clase === "pieza").length} piezas`, "Armado y pruebas")
+  if (p) tx.chips.push(p.corto)
+  if (d.sist) tx.chips.push(d.sist.software)
+  d.progs.forEach(x => tx.chips.push(x.software))
+  if (d.mant) tx.chips.push("Mantenimiento")
+  if (t.conceptos.some(c => c.clase === "otro")) tx.chips.push("Configuración")
+  tx.garantia = d.ens ? "Sobre el armado y la configuración." : "Sobre el trabajo realizado."
+  tx.equipo = d.ens ? "PC armada a la medida" : t.equipo.etiqueta
+  tx.lista = d.soloDiag ? "Diagnóstico listo" : "Lista"
+  return tx
+}
+
+/* Monto en letra */
+function letras(n) {
+  const U = ["", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "once", "doce", "trece", "catorce", "quince", "dieciséis", "diecisiete", "dieciocho", "diecinueve",
+             "veinte", "veintiuno", "veintidós", "veintitrés", "veinticuatro", "veinticinco", "veintiséis", "veintisiete", "veintiocho", "veintinueve"]
+  const DEC = ["", "", "", "treinta", "cuarenta", "cincuenta", "sesenta", "setenta", "ochenta", "noventa"]
+  const CEN = ["", "ciento", "doscientos", "trescientos", "cuatrocientos", "quinientos", "seiscientos", "setecientos", "ochocientos", "novecientos"]
+  const m100 = n => n < 30 ? U[n] : DEC[Math.floor(n / 10)] + (n % 10 ? " y " + U[n % 10] : "")
+  const m1000 = n => n === 100 ? "cien" : (CEN[Math.floor(n / 100)] + (n % 100 ? " " + m100(n % 100) : "")).trim()
+  const apocope = s => s.replace(/veintiuno$/, "veintiún").replace(/uno$/, "un")
+  if (n === 0) return "Cero pesos"
+  const miles = Math.floor(n / 1000), resto = n % 1000
+  let s = miles ? (miles === 1 ? "mil" : apocope(m1000(miles)) + " mil") : ""
+  if (resto) s += (s ? " " : "") + apocope(m1000(resto))
+  return cap(s) + (n === 1 ? " peso" : " pesos") + " 00/100 M.N."
+}
+
+/* ═════════════════════════════════════════════════════════════
+   3. ILUSTRACIÓN: equipo base con zonas + escena interior + escena de pantalla.
+   ═════════════════════════════════════════════════════════════ */
+const at = o => Object.entries(o).map(([k, v]) => `${k}="${v}"`).join(" ")
+const tr = (tag, o, cls = "", d = 0, extra = "") => `<${tag} class="trazo ${cls}" ${/viejo/.test(cls) ? "" : 'pathLength="1"'} style="animation-delay:${d}s${extra}" ${at(o)}/>`
+const R = (x, y, w, h, rx, cls, d) => tr("rect", { x, y, width: w, height: h, rx }, cls, d)
+const P = (dd, cls, d) => tr("path", { d: dd }, cls, d)
+const C = (cx, cy, r, cls, d) => tr("circle", { cx, cy, r }, cls, d)
+const T = (x, y, txt, o = {}) => `<text ${at({ x, y, "font-size": 12, fill: "rgba(241,235,255,.55)", ...o })}>${txt}</text>`
+const centro = z => z.c ? z.c : [z.x + z.w / 2, z.y + z.h / 2]
+const zonaForma = (z, cls, d) => z.c ? C(z.c[0], z.c[1], z.r, cls, d) : R(z.x, z.y, z.w, z.h, 3, cls, d)
+
+function aspas(cx, cy, r, cls, d, gira) {
+  let s = `<g ${gira ? `class="gira" style="transform-origin:${cx}px ${cy}px"` : ""}>`
+  for (let i = 0; i < 5; i++) s += `<path class="trazo ${cls}" ${/viejo/.test(cls) ? "" : 'pathLength="1"'} style="animation-delay:${d}s" transform="rotate(${i * 72} ${cx} ${cy})" d="M${cx} ${cy - r * .22} C ${cx + r * .45} ${cy - r * .45}, ${cx + r * .55} ${cy - r * .85}, ${cx + r * .12} ${cy - r}"/>`
+  return s + "</g>"
+}
+
+function pastilla(txt, x, y, d, tono = "violeta") {
+  const w = Math.round(txt.length * 6.6 + 26)
+  const col = { violeta: ["rgba(120,54,226,.28)", "rgba(178,123,255,.65)"], verde: ["rgba(16,185,129,.22)", "rgba(52,211,153,.6)"], ambar: ["rgba(245,158,11,.2)", "rgba(252,211,77,.65)"] }[tono]
+  return `<g class="etq" style="animation-delay:${d}s"><rect x="${x}" y="${y}" width="${w}" height="26" rx="13" fill="${col[0]}" stroke="${col[1]}"/>${T(x + w / 2, y + 17, txt, { "font-size": 11.5, "font-weight": 500, "text-anchor": "middle", fill: "#fff" })}</g>`
+}
+
+/* Equipos base. Cada uno declara su pantalla, sus zonas y dónde van las piezas. */
+const BASES = {
+  laptop: () => ({
+    svg: R(78, 26, 324, 206, 14, "", .1) + R(92, 40, 296, 178, 6, "fino", .35) + C(240, 33, 2, "fino", .5)
+       + P("M58 236 H422 L456 272 Q460 282 448 282 H32 Q20 282 24 272 Z", "", .45)
+       + P("M206 236 v6 q0 4 4 4 h60 q4 0 4 -4 v-6", "fino", .7) + P("M90 256 H390 M80 266 H400", "fino", .8),
+    pantalla: { x: 92, y: 40, w: 296, h: 178 },
+    zonas: { disco: { x: 334, y: 251, w: 56, h: 18 }, ram: { x: 262, y: 252, w: 52, h: 14 }, bateria: { x: 110, y: 250, w: 130, h: 20 }, ventilador: { c: [96, 262], r: 9 }, placa: { x: 200, y: 249, w: 120, h: 22 } },
+    nuevo: { x: 380, y: 300 }, viejo: { x: 38, y: 300 }, pastilla: { x: 392, y: 232 }, caja: { x: 20, y: 22, w: 440, h: 264 },
+    // Si la zona queda del lado izquierdo, la pieza nueva sale por ese lado para que la guía no cruce el equipo
+    izq: { nuevo: { x: 24, y: 300 }, viejo: { x: 362, y: 300 }, pastilla: { x: 24, y: 232 } },
+  }),
+  pc: (escena, mant) => {
+    const fino = escena === "ensamble" ? null : "fino"
+    const interno = fino ? TORRE.map((pz, i) => pz.dibujo("fino", .7 + i * .06, mant)).join("") : ""
+    return {
+      svg: R(20, 40, 290, 186, 12, "", .1) + R(32, 52, 266, 162, 4, "fino", .3) + P("M165 226 v26 M128 254 h74", "", .5)
+         + R(340, 30, 160, 300, 12, "", .4) + R(352, 44, 136, 272, 6, "fino", .55) + interno,
+      pantalla: { x: 32, y: 52, w: 266, h: 162 },
+      zonas: { ram: { x: 426, y: 64, w: 23, h: 56 }, disco: { x: 366, y: 226, w: 46, h: 28 }, fuente: { x: 360, y: 268, w: 120, h: 38 }, ventilador: { c: [472, 92], r: 13 },
+               placa: { x: 362, y: 56, w: 96, h: 150 }, procesador: { x: 392, y: 80, w: 26, h: 26 }, video: { x: 366, y: 150, w: 92, h: 14 } },
+      nuevo: { x: 190, y: 296 }, viejo: { x: 30, y: 296 }, pastilla: { x: 192, y: 366 }, caja: { x: 16, y: 26, w: 490, h: 308 },
+    }
+  },
+  aio: () => ({
+    svg: R(60, 20, 400, 256, 16, "", .1) + R(74, 34, 372, 196, 6, "fino", .3) + P("M74 246 H446", "fino", .5) + C(260, 260, 3, "fino", .55)
+       + P("M232 276 L214 336 H306 L288 276", "", .6),
+    pantalla: { x: 74, y: 34, w: 372, h: 196 },
+    zonas: { disco: { x: 330, y: 252, w: 50, h: 16 }, ram: { x: 274, y: 254, w: 40, h: 12 }, placa: { x: 140, y: 250, w: 110, h: 20 }, ventilador: { c: [410, 260], r: 8 } },
+    nuevo: { x: 380, y: 300 }, viejo: { x: 38, y: 300 }, pastilla: { x: 384, y: 264 }, caja: { x: 56, y: 16, w: 410, h: 324 },
+    izq: { nuevo: { x: 24, y: 300 }, viejo: { x: 362, y: 300 }, pastilla: { x: 24, y: 264 } },
+  }),
+}
+
+/* Interior de la torre, pieza por pieza (se usa también para el ensamble) */
+const TORRE = [
+  { pieza: "placa",      dibujo: (k, d) => R(362, 56, 96, 150, 3, k, d) + R(370, 186, 30, 10, 2, k, d) },
+  { pieza: "procesador", dibujo: (k, d) => R(392, 80, 26, 26, 3, k, d) + R(398, 86, 14, 14, 2, k, d) },
+  { pieza: "ram",        dibujo: (k, d) => R(429, 66, 6, 52, 1, k, d) + R(440, 66, 6, 52, 1, k, d) },
+  { pieza: "video",      dibujo: (k, d) => R(366, 150, 92, 14, 3, k, d) + C(390, 157, 4, k, d) + C(414, 157, 4, k, d) },
+  { pieza: "disco",      dibujo: (k, d) => R(366, 228, 44, 24, 2, k, d) + P("M372 240 H404", k, d) },
+  { pieza: "fuente",     dibujo: (k, d) => R(360, 268, 120, 38, 4, k, d) + C(400, 287, 12, k, d) },
+  { pieza: "ventilador", dibujo: (k, d, gira) => C(472, 92, 13, k, d) + aspas(472, 92, 11, k, d, gira) },
+]
+
+/* Piezas sueltas (tarjeta de 120 × 62) */
+function pieza(tipo, x, y, k, d) {
+  const n = k === "nuevo", f = n ? "fino" : k, fondo = n ? `<rect x="${x}" y="${y}" width="120" height="62" rx="7" fill="url(#g-ssd)" opacity=".9"/>` : ""
+  const lbl = txt => n ? `<text class="etq" style="animation-delay:${d + .6}s" x="${x + 60}" y="${y + 50}" font-size="11" font-weight="600" text-anchor="middle" fill="#E9D9FF">${txt}</text>` : ""
+  switch (tipo) {
+    case "disco":
+      if (!n) return R(x, y, 120, 70, 8, k) + C(x + 48, y + 35, 24, k) + C(x + 48, y + 35, 5, k) + P(`M${x + 48} ${y + 35} L${x + 98} ${y + 18}`, k)
+      return fondo + R(x, y, 120, 62, 7, k, d) + P([10, 18, 26, 34, 42, 50].map(o => `M${x} ${y + o} h-8`).join(" "), k, d + .3)
+        + R(x + 14, y + 14, 30, 34, 3, f, d + .4) + R(x + 52, y + 14, 22, 16, 2, f, d + .5) + R(x + 80, y + 14, 22, 16, 2, f, d + .55) + `<text class="etq" style="animation-delay:${d + .6}s" x="${x + 54}" y="${y + 49}" font-size="11" font-weight="600" fill="#E9D9FF">SSD</text>`
+    case "ram":
+      return (n ? `<rect x="${x}" y="${y + 14}" width="120" height="34" rx="3" fill="url(#g-ssd)" opacity=".9"/>` : "") + R(x, y + 14, 120, 34, 3, k, d)
+        + [0, 1, 2, 3, 4].map(i => R(x + 8 + i * 22, y + 20, 16, 14, 2, f, d + .3 + i * .05)).join("")
+        + P(Array.from({ length: 14 }, (_, i) => `M${x + 6 + i * 8} ${y + 48} v4`).join(" "), f, d + .5) + lbl("")
+    case "bateria":
+      return (n ? `<rect x="${x}" y="${y + 8}" width="110" height="46" rx="8" fill="url(#g-ssd)" opacity=".9"/>` : "") + R(x, y + 8, 110, 46, 8, k, d) + R(x + 110, y + 22, 8, 18, 2, k, d + .2)
+        + P(`M${x + 60} ${y + 16} l-12 16 h11 l-6 14 l17 -19 h-11 l6 -11 z`, k, d + .4)
+    case "ventilador":
+      return fondo + R(x + 26, y - 2, 68, 66, 12, k, d) + C(x + 60, y + 31, 26, f, d + .2) + C(x + 60, y + 31, 5, k, d + .3) + aspas(x + 60, y + 31, 23, k, d + .4, n)
+    case "fuente":
+      return fondo + R(x, y, 120, 62, 6, k, d) + C(x + 40, y + 31, 20, f, d + .2) + aspas(x + 40, y + 31, 18, f, d + .3, n)
+        + R(x + 80, y + 14, 26, 22, 3, f, d + .4) + R(x + 86, y + 44, 10, 7, 1, f, d + .5)
+  }
+  return ""
+}
+
+function guia(desde, z, d) {
+  const [zx, zy] = centro(z), [ax, ay] = desde
+  return P(`M${ax} ${ay} C ${ax} ${ay - 26}, ${zx + (ax > zx ? 20 : -20)} ${zy + 18}, ${zx} ${zy}`, "fino", d)
+}
+
+function particulas(cx, cy, d, n = 12) {
+  let s = ""
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2 + Math.random() * .4, dist = 40 + Math.random() * 40
+    s += `<circle class="polvo" cx="${cx}" cy="${cy}" r="${1.2 + Math.random() * 1.6}" fill="rgba(241,235,255,.7)" style="--dx:${(Math.cos(a) * dist).toFixed(1)}px;--dy:${(Math.sin(a) * dist).toFixed(1)}px;animation-delay:${(d + Math.random() * .6).toFixed(2)}s"/>`
+  }
+  return s
+}
+const destello = (x, y, d, s = 10) => `<path class="destello" style="animation-delay:${d}s" fill="#fff" d="M${x} ${y - s} l${s * .22} ${s * .78} l${s * .78} ${s * .22} l-${s * .78} ${s * .22} l-${s * .22} ${s * .78} l-${s * .22} -${s * .78} l-${s * .78} -${s * .22} l${s * .78} -${s * .22} z"/>`
+
+/* Escena de pantalla: logo, instalación de sistema, programas o ambas */
+function escenaPantalla(S, modo, d, base) {
+  const cx = S.x + S.w / 2, cy = S.y + S.h / 2, k = Math.min(1, S.h / 178)
+  let s = `<rect class="luz" style="animation-delay:${base + 1.4}s" x="${S.x}" y="${S.y}" width="${S.w}" height="${S.h}" rx="5" fill="url(#g-pantalla)"/>`
+  const logo = (y, tam) => `<image class="luz" style="animation-delay:${base + 1.5}s" href="simbolo.png" x="${cx - tam / 2}" y="${y}" width="${tam}" height="${tam}" opacity=".9"/>`
+  const tarjetas = (y0, retraso) => d.progs.slice(0, 3).map((pr, i, arr) => {
+    const cw = Math.min(86, (S.w - 40) / 3 - 8), gap = 10, ancho = arr.length * cw + (arr.length - 1) * gap, x = cx - ancho / 2 + i * (cw + gap)
+    return `<g class="app" style="animation-delay:${retraso + i * .35}s"><rect x="${x}" y="${y0}" width="${cw}" height="${52 * k}" rx="8" fill="rgba(255,255,255,.07)" stroke="rgba(178,123,255,.55)"/>`
+      + `<circle cx="${x + 16}" cy="${y0 + 16 * k}" r="${8 * k}" fill="#7836E2"/>${T(x + 16, y0 + 16 * k + 3.5, pr.inicial, { "font-size": 9, "font-weight": 600, fill: "#fff", "text-anchor": "middle" })}`
+      + T(x + 10, y0 + 40 * k, pr.software, { "font-size": 9.5 * Math.max(.85, k), fill: "rgba(255,255,255,.85)" }) + `</g>`
+  }).join("")
+  if (modo === "logo") {
+    const tam = 64 * k
+    s += logo(cy - tam / 2 - 10 * k, tam) + `<g class="luz" style="animation-delay:${base + 1.6}s"><rect x="${cx - 44}" y="${cy + tam / 2 + 2}" width="88" height="4" rx="2" fill="#B27BFF"/></g>`
+    return s
+  }
+  if (modo === "sistema" || modo === "ambos") {
+    const sw = d.sist.software, fin = base + 4
+    s += `<g style="animation: fundido .6s ease ${base + 1.4}s backwards, salir .5s ease ${fin}s forwards">`
+       + T(cx, cy - 6, `Instalando ${sw}`, { "font-size": 11.5, "text-anchor": "middle", fill: "rgba(255,255,255,.75)" })
+       + `<rect x="${cx - 70}" y="${cy + 6}" width="140" height="5" rx="2.5" fill="rgba(241,235,255,.14)"/>`
+       + `<rect class="progreso" style="animation-delay:${base + 1.7}s" x="${cx - 70}" y="${cy + 6}" width="140" height="5" rx="2.5" fill="#B27BFF"/></g>`
+    const yListo = modo === "ambos" ? S.y + S.h * .26 : cy - 8
+    s += `<g class="etq" style="animation-delay:${fin + .3}s"><circle cx="${cx - 52}" cy="${yListo - 4}" r="9" fill="#10B981"/><path d="M${cx - 56} ${yListo - 4} l3 3 l6 -6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`
+       + T(cx - 36, yListo, `${sw} listo`, { "font-size": 12.5, "font-weight": 600, fill: "#fff" }) + `</g>`
+    if (modo === "sistema") s += `<g class="etq" style="animation-delay:${fin + .6}s">` + [0, 1, 2].map(i => `<rect x="${cx - 60 + i * 42}" y="${cy + 12}" width="36" height="26" rx="4" fill="rgba(255,255,255,.06)" stroke="rgba(241,235,255,.25)"/>`).join("") + `</g>`
+    else s += tarjetas(S.y + S.h * .42, fin + .7)
+    return s
+  }
+  // Solo programas
+  s += `<g class="etq" style="animation-delay:${base + 1.5}s">` + T(cx, S.y + S.h * .3, "Programas instalados", { "font-size": 12, "font-weight": 500, "text-anchor": "middle", fill: "rgba(255,255,255,.8)" }) + `</g>`
+  return s + tarjetas(S.y + S.h * .4, base + 1.9)
+}
+
+/* ── Modo 3D: imágenes generadas (fondo transparente) que sustituyen los trazos ──
+   CAJAS: dónde está el objeto dentro de cada PNG [x0, y0, x1, y1, lado], medido con sharp. Así cada imagen
+   se encaja por su objeto, no por su margen. En las bases, `destino` es el rectángulo del lienzo 520 × 400
+   donde va el equipo; `pantalla` (sup-izq, sup-der, inf-der, inf-izq) y `zonas` van en píxeles de la imagen. */
+const CAJAS = {
+  "3d/aio.png": [136, 117, 1108, 1130, 1254],
+  "3d/bateria-vieja.png": [21, 249, 1225, 1015, 1254],
+  "3d/bateria.png": [23, 253, 1223, 1014, 1254],
+  "3d/fuente-vieja.png": [91, 210, 1168, 1076, 1254],
+  "3d/fuente.png": [93, 210, 1164, 1075, 1254],
+  "3d/hdd.png": [90, 377, 1173, 936, 1254],
+  "3d/laptop.png": [52, 143, 1197, 1133, 1254],
+  "3d/nvme.png": [67, 401, 1182, 867, 1254],
+  "3d/pc-vacia.png": [100, 311, 1147, 953, 1254],
+  "3d/pc.png": [100, 311, 1147, 955, 1254],
+  "3d/placa.png": [47, 150, 1203, 1113, 1254],
+  "3d/procesador.png": [83, 318, 1148, 959, 1254],
+  "3d/ram-vieja.png": [57, 228, 1192, 1070, 1254],
+  "3d/ram.png": [44, 317, 1218, 979, 1254],
+  "3d/ssd.png": [102, 403, 1153, 899, 1254],
+  "3d/ventilador-sucio.png": [94, 361, 1164, 938, 1254],
+  "3d/ventilador.png": [94, 364, 1162, 936, 1254],
+  "3d/video.png": [89, 271, 1177, 956, 1254],
+}
+const IMAGENES_3D = {
+  bases: {
+    laptop: { src: "3d/laptop.png", destino: { x: 70, y: 0, w: 366, h: 316 },
+      pantalla: [[458, 180], [1170, 254], [1086, 772], [368, 662]],
+      zonas: { disco: [880, 1010], ram: [640, 860], bateria: [470, 985], ventilador: [330, 820], placa: [700, 830] } },
+    // Monitor a la izquierda y torre con cristal a la derecha; pc-vacia.png es la misma toma sin piezas
+    pc: { src: "3d/pc.png", vacia: "3d/pc-vacia.png", destino: { x: 20, y: 10, w: 480, h: 270 },
+      pantalla: [[124, 494], [608, 424], [610, 752], [120, 826]],
+      zonas: { ram: [912, 545], procesador: [812, 545], placa: [880, 610], video: [810, 680], fuente: [735, 800], disco: [700, 625], ventilador: [695, 505] } },
+    aio: { src: "3d/aio.png", destino: { x: 110, y: 0, w: 300, h: 300 },
+      pantalla: [[198, 152], [1068, 328], [1032, 862], [150, 700]],
+      zonas: { disco: [900, 880], ram: [700, 840], placa: [500, 800], ventilador: [980, 885] } },
+  },
+  piezas: {
+    disco: { nuevo: "3d/ssd.png", viejo: "3d/hdd.png" },
+    ram: { nuevo: "3d/ram.png", viejo: "3d/ram-vieja.png" },
+    bateria: { nuevo: "3d/bateria.png", viejo: "3d/bateria-vieja.png" },
+    ventilador: { nuevo: "3d/ventilador.png", viejo: "3d/ventilador-sucio.png" },
+    fuente: { nuevo: "3d/fuente.png", viejo: "3d/fuente-vieja.png" },
+  },
+  // Piezas que vuelan a la torre vacía en el ensamble
+  ensamble: { placa: "3d/placa.png", procesador: "3d/procesador.png", ram: "3d/ram.png", video: "3d/video.png", disco: "3d/nvme.png", fuente: "3d/fuente.png" },
+}
+const DISPONIBLE = {}
+let estilo = "lineas", pantalla3d = null
+const hay = (...srcs) => srcs.every(s => s && DISPONIBLE[s] && CAJAS[s])
+// Encaja el objeto de la imagen dentro de un rectángulo y devuelve cómo pasar píxeles de la imagen al lienzo
+function encajar(src, r) {
+  const [x0, y0, x1, y1, L] = CAJAS[src], k = Math.min(r.w / (x1 - x0), r.h / (y1 - y0))
+  const ox = r.x + (r.w - (x1 - x0) * k) / 2 - x0 * k, oy = r.y + (r.h - (y1 - y0) * k) / 2 - y0 * k
+  return { x: ox, y: oy, w: L * k, h: L * k, punto: ([px, py]) => [+(ox + px * k).toFixed(1), +(oy + py * k).toFixed(1)] }
+}
+const imgEn = (src, p, d, extra = "") => `<image class="img3d" style="animation-delay:${d}s;${extra}" href="${src}" x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}" width="${p.w.toFixed(1)}" height="${p.h.toFixed(1)}"/>`
+const img3d = (src, r, d, extra = "") => imgEn(src, encajar(src, r), d, extra)
+const marcaZona = ([x, y], d, color = "#B27BFF") => `<circle class="marca-zona" style="animation-delay:${d}s,${d}s" cx="${x}" cy="${y}" r="9" fill="none" stroke="${color}" stroke-width="1.5"/><circle class="etq" style="animation-delay:${d}s" cx="${x}" cy="${y}" r="3.5" fill="${color === "#B27BFF" ? "#E9D9FF" : color}"/>`
+const ORDEN_ENSAMBLE = ["placa", "procesador", "ram", "video", "disco", "fuente"]
+
+function ilustrar(t, d) {
+  const B = BASES[t.equipo.tipo](d.interior, d.mant), Z = B.zonas
+  let fondo = B.svg, escena = "", etiqueta = "", pantallaBase = 0
+  // Base 3D: solo si están su imagen (y, en el ensamble, la torre vacía y todas las piezas)
+  const cfg = estilo === "3d" ? IMAGENES_3D.bases[t.equipo.tipo] : null
+  const listo3d = cfg && hay(cfg.src) && (d.interior !== "ensamble" || (hay(cfg.vacia) && hay(...Object.values(IMAGENES_3D.ensamble))))
+  const base3d = listo3d ? cfg : null
+  const P3 = base3d ? encajar(base3d.src, base3d.destino) : null
+  if (base3d) fondo = imgEn(d.interior === "ensamble" ? base3d.vacia : base3d.src, P3, .1)
+  // Zona de una pieza: en 3D es el punto calibrado sobre la imagen; en trazos, la forma del dibujo
+  const zona = tipo => base3d ? (base3d.zonas[tipo] ? { c: P3.punto(base3d.zonas[tipo]), r: 4 } : null) : Z[tipo]
+  // La pieza nueva sale por el lado de su zona, para que la guía no cruce el equipo
+  const lado = z => (B.izq && z && centro(z)[0] < 240) ? B.izq : B
+  const marca = (z, dl) => !z ? "" : base3d ? marcaZona(z.c, dl) : zonaForma(z, "nuevo", dl)
+  const tarjeta = p => ({ x: p.x - 12, y: p.y - 12, w: 144, h: 86 })
+  const im3 = tipo => { const im = estilo === "3d" && IMAGENES_3D.piezas[tipo]; return im && hay(im.nuevo, im.viejo) ? im : null }
+
+  if (d.interior === "pieza") {
+    const pz = PIEZAS[d.pieza], z = zona(d.pieza), L = lado(z || Z[d.pieza]), im = im3(d.pieza)
+    escena += `<g opacity="${im ? 1 : .75}">${im ? img3d(im.viejo, tarjeta(L.viejo), .3) : pieza(d.pieza, L.viejo.x, L.viejo.y, "viejo", 0)}</g>`
+      + `<g class="etq" style="animation-delay:1.9s">${T(L.viejo.x, L.viejo.y + 90, `Antes: ${pz.antes}`)}</g>`
+      + marca(z, 1.2) + (z ? guia([L.nuevo.x + 60, L.nuevo.y], z, 1.5) : "")
+      + `<g class="flota">${im ? img3d(im.nuevo, tarjeta(L.nuevo), 1.3) : pieza(d.pieza, L.nuevo.x, L.nuevo.y, "nuevo", 1.3)}</g>`
+    etiqueta = pastilla(`Nuevo: ${pz.nuevo}`, L.pastilla.x, L.pastilla.y, 2.1)
+  } else if (d.interior === "mantenimiento") {
+    const z = zona("ventilador"), L = lado(z || Z.ventilador), im = im3("ventilador"), cx = L.nuevo.x + 60, cy = L.nuevo.y + 31
+    escena += (im ? img3d(im.viejo, tarjeta(L.viejo), .3)
+        : `<g opacity=".75">${pieza("ventilador", L.viejo.x, L.viejo.y, "viejo", 0)}`
+          + [[20, 18], [44, 50], [82, 12], [96, 46], [60, 58], [30, 40], [70, 30]].map(([dx, dy]) => `<circle cx="${L.viejo.x + dx}" cy="${L.viejo.y + dy}" r="1.8" fill="rgba(241,235,255,.35)"/>`).join("") + `</g>`)
+      + `<g class="etq" style="animation-delay:1.9s">${T(L.viejo.x, L.viejo.y + 90, "Antes: polvo acumulado")}</g>`
+      + marca(z, 1.2) + (z ? guia([cx, L.nuevo.y], z, 1.5) : "")
+      + `<g class="flota">${im ? img3d(im.nuevo, tarjeta(L.nuevo), 1.3) : pieza("ventilador", L.nuevo.x, L.nuevo.y, "nuevo", 1.3)}</g>`
+      + particulas(cx, cy, 2) + destello(L.nuevo.x + 100, L.nuevo.y + 4, 4.2) + destello(L.nuevo.x + 22, L.nuevo.y + 58, 4.5, 7)
+    etiqueta = pastilla("Limpieza interna", L.pastilla.x, L.pastilla.y, 2.1)
+  } else if (d.interior === "diagnostico") {
+    const z = zona(d.falla) || zona("placa"), c = base3d ? base3d.destino : B.caja
+    escena += `<rect class="escaneo" style="--h:${c.h - 20}px;animation-delay:.9s" x="${c.x}" y="${c.y}" width="${c.w}" height="20" fill="url(#g-escaneo)"/>`
+    if (z) {
+      const [zx, zy] = centro(z)
+      escena += (base3d ? "" : zonaForma(z, "falla", 3.6)) + `<circle class="marca-falla" style="animation-delay:3.8s,3.8s" cx="${zx}" cy="${zy}" r="10" fill="none" stroke="#FCD34D" stroke-width="1.5"/>`
+        + `<circle class="etq" style="animation-delay:3.8s" cx="${zx}" cy="${zy}" r="3.5" fill="#FCD34D"/>`
+    }
+    etiqueta = pastilla("Falla: tarjeta madre", B.pastilla.x, B.pastilla.y, 4.1, "ambar")
+  } else if (d.interior === "ensamble") {
+    const fin = 1 + ORDEN_ENSAMBLE.length * .45 + .4
+    if (base3d) {
+      // Las piezas vuelan a su lugar en la torre vacía; al final aparece la PC armada
+      ORDEN_ENSAMBLE.forEach((p, i) => {
+        const z = zona(p); if (!z) return
+        const [zx, zy] = z.c, dl = 1 + i * .45
+        escena += `<g style="--dx:-190px;--dy:${(i % 2 ? 1 : -1) * 30}px;animation:encaja 1s cubic-bezier(.2,.9,.3,1.1) ${dl}s backwards,salir .5s ease ${fin}s forwards">`
+          + img3d(IMAGENES_3D.ensamble[p], { x: zx - 34, y: zy - 22, w: 68, h: 44 }, 0, "animation:none") + `</g>` + destello(zx, zy, dl + .85, 9)
+      })
+      escena += imgEn(base3d.src, P3, 0, `animation:fundido .9s ease ${fin}s backwards`)
+    } else {
+      escena += TORRE.filter(p => p.pieza === "ventilador").map(p => p.dibujo("fino", .7, false)).join("")
+      TORRE.filter(p => p.pieza !== "ventilador").forEach((pz, i) => {
+        const dl = 1 + i * .45, [zx, zy] = centro(Z[pz.pieza])
+        escena += `<g class="encaja" style="--dx:${-190 + i * 6}px;--dy:${(i % 2 ? 1 : -1) * 30}px;animation-delay:${dl}s">${pz.dibujo("e", 0)}</g>` + destello(zx, zy, dl + .85, 9)
+      })
+    }
+    etiqueta = pastilla(`${t.conceptos.filter(c => c.clase === "pieza").length} piezas armadas`, B.pastilla.x, B.pastilla.y, fin + .2)
+    pantallaBase = fin
+  }
+
+  // Sin trabajo físico: la pantalla es la protagonista y lleva su propia etiqueta
+  if (!d.interior) {
+    const S = B.pantalla
+    const txt = d.pantalla === "sistema" ? `${d.sist.software} instalado` : d.pantalla === "programas" ? `${d.progs.length} programas instalados` : d.pantalla === "ambos" ? "Sistema y programas listos" : "Servicio completado"
+    etiqueta = pastilla(txt, B.pastilla.x, B.pastilla.y, d.pantalla === "logo" ? 2.2 : 5.2, "verde")
+    if (d.pantalla === "logo" && !base3d) escena += `<g class="etq" style="animation-delay:2s"><circle cx="${S.x + S.w - 22}" cy="${S.y + 22}" r="11" fill="#10B981"/><path d="M${S.x + S.w - 27} ${S.y + 22} l3.5 3.5 l7 -7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>`
+  }
+
+  const pantSvg = escenaPantalla(B.pantalla, d.pantalla, d, pantallaBase)
+  // Con base 3D la pantalla va en una capa HTML con perspectiva (si ya está calibrada)
+  pantalla3d = base3d && base3d.pantalla ? { quad: base3d.pantalla.map(P3.punto), S: B.pantalla, svg: pantSvg } : null
+  const pant = base3d ? "" : pantSvg
+  const defs = `<defs>
+    <radialGradient id="g-pantalla" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#7836E2" stop-opacity=".55"/><stop offset="1" stop-color="#151127" stop-opacity="0"/></radialGradient>
+    <linearGradient id="g-ssd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B1C8C"/><stop offset="1" stop-color="#151127"/></linearGradient>
+    <linearGradient id="g-escaneo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B27BFF" stop-opacity="0"/><stop offset=".85" stop-color="#B27BFF" stop-opacity=".35"/><stop offset="1" stop-color="#E9D9FF" stop-opacity=".9"/></linearGradient>
+  </defs>`
+  // La pantalla va detrás de los trazos del equipo; la escena y la etiqueta, encima.
+  return defs + pant + fondo + escena + etiqueta
+}
+
+function descripcion(t, d) {
+  const eq = t.equipo.nombre
+  if (d.interior === "pieza") return `${cap(eq)} con ${PIEZAS[d.pieza].antes} sustituido por ${PIEZAS[d.pieza].nuevo}`
+  if (d.interior === "mantenimiento") return `${cap(eq)} con su sistema de enfriamiento limpio`
+  if (d.interior === "diagnostico") return `${cap(eq)} con la falla de la tarjeta madre señalada`
+  if (d.interior === "ensamble") return "PC armada pieza por pieza"
+  return `${cap(eq)} con el servicio completado`
+}
+
+/* ═════════════════════════════════════════════════════════════
+   4. PÁGINA: todo lo visible sale del ticket.
+   ═════════════════════════════════════════════════════════════ */
+const ICONO_HECHO = '<svg class="i" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>'
+const ICONO_SIGUE = '<svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15h6M9 11h2"/></svg>'
+const CHECK = '<svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>'
+
+let ticket, deriv, pagado = false, casoActual = CASOS[0]
+
+function pintar() {
+  ticket = armarTicket(casoActual); deriv = derivar(ticket)
+  const t = ticket, d = deriv, tx = textos(t, d)
+
+  document.body.classList.toggle("pagado", pagado)
+  $("rotulo").textContent = `${pagado ? "Recibo de pago" : "Nota de servicio"} ${t.folio}`
+  $("apoyo").textContent = pagado ? "Recibimos tu pago. Guarda esta página: es tu comprobante" + (d.soloDiag ? "." : " y tu garantía.") : tx.apoyo
+  $("m-equipo").textContent = tx.equipo
+  $("m-fecha").textContent = t.fecha.toLocaleDateString("es-MX", { day: "2-digit", month: "short", year: "numeric" }).replace(".", "")
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0)
+  const dias = Math.round((hoy - t.fecha) / 864e5)
+  $("m-hace").textContent = dias <= 0 ? `${tx.lista} hoy` : dias === 1 ? `${tx.lista} desde ayer` : `${tx.lista} hace ${dias} días`
+
+  $("h-titulo").textContent = tx.titulo; $("h-sub").textContent = tx.sub; $("h-folio").textContent = t.folio
+  $("p1-t").textContent = tx.t[0]; $("p2-t").textContent = tx.t[1]; $("p3-t").textContent = tx.t[2]
+  $("p1").textContent = tx.p1; $("p2").textContent = tx.p2; $("p3").textContent = tx.p3
+  $("p2-chips").innerHTML = tx.hallazgo ? `<span class="chip ${d.soloDiag ? "ambar" : ""}">${tx.hallazgo}</span>` : ""
+  $("p3-chips").innerHTML = d.soloDiag ? "" : tx.chips.map(c => `<span class="chip violeta">${CHECK}${c}</span>`).join("")
+  $("p3-icono").innerHTML = d.soloDiag ? ICONO_SIGUE : ICONO_HECHO
+
+  $("filas").innerHTML = t.conceptos.map(c => `<tr><td><span class="nombre">${c.nombre}${c.clase === "pieza" ? ' <span class="pieza">Pieza nueva</span>' : ""}</span>${c.detalle ? `<small>${c.detalle}</small>` : ""}</td>`
+    + `<td class="c">${c.cantidad}</td><td class="d unitario">${fmtD(c.precio)}</td><td class="d importe" data-valor="${c.precio * c.cantidad}">${fmtD(c.precio * c.cantidad)}</td></tr>`).join("")
+  $("subtotal").textContent = fmtD(d.total)
+  $("total-tabla").textContent = fmtD(d.total); $("total-tabla").dataset.valor = d.total
+
+  $("lbl-total").textContent = pagado ? "Total pagado" : "Total a pagar"
+  $("estado-txt").textContent = pagado ? "Pagado" : "Pendiente de pago"
+  $("monto").textContent = fmt(d.total)
+  $("letra").textContent = letras(d.total)
+  $("partes").innerHTML = [d.manoDeObra && `<div><span>${d.soloDiag ? "Diagnóstico" : "Mano de obra"}</span><b>${fmtD(d.manoDeObra)}</b></div>`, d.piezas && `<div><span>Piezas</span><b>${fmtD(d.piezas)}</b></div>`].filter(Boolean).join("")
+  $("pago-monto").textContent = fmtD(d.total); $("copiar-monto").dataset.copiar = d.total.toFixed(2)
+  $("pago-folio").textContent = t.folio; $("copiar-folio").dataset.copiar = t.folio
+  $("confirmado-txt").innerHTML = `Recibimos tus <b class="tabular">${fmtD(d.total)}</b>. Gracias por confiar en nosotros, ${t.cliente}.`
+
+  $("garantia").hidden = d.soloDiag
+  $("g-texto").textContent = tx.garantia
+  const fin = new Date(t.fecha); fin.setDate(fin.getDate() + DIAS_GARANTIA)
+  const restan = Math.max(0, Math.round((fin - hoy) / 864e5))
+  $("restan").textContent = `Te quedan ${restan} días, vigente hasta el ${fin.toLocaleDateString("es-MX", { day: "2-digit", month: "long" })}`
+  $("barra-g").dataset.g = (restan / DIAS_GARANTIA * 100).toFixed(1) + "%"
+
+  $("ilus").setAttribute("aria-label", descripcion(t, d))
+  reproducir()
+}
+
+/* Entrada: se repite cada vez que cambia el caso */
+const h1 = $("saludo")
+function reproducir() {
+  const txt = `${pagado ? "Gracias" : "Hola"}, ${ticket.cliente}`
+  h1.setAttribute("aria-label", txt)
+  h1.innerHTML = txt.split(" ").map((p, i) => `<span class="p" aria-hidden="true" style="animation-delay:${120 + i * 130}ms">${p}</span>`).join(" ")
+  ;["apoyo", "metas"].forEach((id, i) => { const el = $(id); el.classList.remove("entra"); void el.offsetWidth; el.style.animationDelay = (.5 + i * .15) + "s"; el.classList.add("entra") })
+  $("ilus").innerHTML = ilustrar(ticket, deriv)
+  pintarPantalla3d()
+  contarEn($("monto"), deriv.total, 1200, false)
+  // Historia y conteos se vuelven a armar
+  pasos.forEach(p => p.classList.remove("activo")); avanzarHistoria()
+  document.querySelectorAll("[data-valor]").forEach(el => ioImportes.observe(el))
+  barraG.style.setProperty("--g", "100%"); ioGarantia.observe(barraG)
+  if (pagado) celebrar(900)
+}
+
+/* ── Saludos de apoyo: ondas, guilloché, historia, conteos ── */
+;(function ondas() {
+  const canvas = $("ondas")
+  if (!canvas) return // el encabezado del recibo ya no lleva ondas
+  const gl = canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false })
+  if (!gl) return
+  const VERT = `#version 300 es
+in vec2 position; void main(){ gl_Position = vec4(position,0.,1.); }`
+  const FRAG = `#version 300 es
+precision highp float;
+uniform vec2 iResolution; uniform float iTime; uniform vec2 uMouse;
+out vec4 fragColor;
+const float uSpeed=.25, uAmplitude=2.5, uWaveScale=.6, uWaveRatio=.9, uSwell=35., uTurbulence=20., uTilt=1.11, uZoom=1., uHeight=5.5, uFogDepth=15., uSteps=70., uBrightness=1.15, uOpacity=1., uGrainIntensity=.04, uParallax=.4;
+const vec3 uHorizonColor=vec3(.357,.129,.902), uWaveColor=vec3(.616,.302,1.), uCrestColor=vec3(.698,.482,1.);
+const float MAX_DIST=20000.;
+float hash21(vec2 p){ vec3 p3=fract(vec3(p.xyx)*.1031); p3+=dot(p3,p3.yzx+33.33); return fract((p3.x+p3.y)*p3.z); }
+float plasma(vec3 r, vec2 freq, vec4 tc){ float mx=r.x+tc.x; mx+=uSwell*sin((r.y+mx)/20.+tc.y); float my=r.y-tc.z; my+=uTurbulence*cos(r.x/23.+tc.w); return r.z-(sin(mx*freq.x)*uAmplitude+sin(my*freq.y)*uAmplitude+uHeight); }
+float raymarch(vec3 pos, vec3 dir, vec2 freq, vec4 tc){ float dist=0.; for(int i=0;i<128;i++){ if(float(i)>=uSteps) break; float d=plasma(pos+dist*dir,freq,tc); if(abs(d)<.1) break; dist+=.9*d; if(!(abs(dist)<MAX_DIST)) return MAX_DIST; } return dist; }
+void main(){
+  float T=iTime*uSpeed; vec2 freq=vec2(uWaveScale/7.,(uWaveScale*uWaveRatio)/3.); vec4 tc=vec4(T/.130,T/.810,T/.200,T/.710);
+  float c,s; float vfov=(3.14159/2.3)/max(uZoom,.05); vec3 cam=vec3(0.,0.,30.);
+  vec2 uv=(gl_FragCoord.xy/iResolution.xy)-.5; uv.x*=iResolution.x/iResolution.y; uv.y*=-1.;
+  vec3 dir=vec3(0.,0.,-1.); float ulen=length(uv); float xrot=vfov*ulen; c=cos(xrot); s=sin(xrot);
+  dir=mat3(1.,0.,0.,0.,c,-s,0.,s,c)*dir; vec2 nuv=ulen>1e-5?uv/ulen:vec2(1.,0.); c=nuv.x; s=nuv.y;
+  dir=mat3(c,-s,0.,s,c,0.,0.,0.,1.)*dir; c=cos(uTilt); s=sin(uTilt); dir=mat3(c,0.,s,0.,1.,0.,-s,0.,c)*dir;
+  float yaw=(uMouse.x-.5)*uParallax*.4, pitch=(uMouse.y-.5)*uParallax*.4;
+  c=cos(yaw); s=sin(yaw); dir=mat3(c,0.,s,0.,1.,0.,-s,0.,c)*dir; c=cos(pitch); s=sin(pitch); dir=mat3(1.,0.,0.,0.,c,-s,0.,s,c)*dir;
+  float dist=raymarch(cam,dir,freq,tc); vec3 pos=cam+dist*dir;
+  float t=clamp(uFogDepth/max(dist,.001),0.,1.);
+  vec3 body=mix(uWaveColor,uCrestColor,clamp(pos.z*.08+.5,0.,1.)); vec3 col=mix(uHorizonColor,body,t)*uBrightness; col=clamp(col,0.,1.);
+  float alpha=clamp(t,0.,1.)*uOpacity; float g=hash21(gl_FragCoord.xy+mod(iTime,64.)*11.); alpha+=(g-.5)*uGrainIntensity; alpha=clamp(alpha,0.,1.);
+  fragColor=vec4(col*alpha,alpha);
+}`
+  const sh = (tp, src) => { const s = gl.createShader(tp); gl.shaderSource(s, src); gl.compileShader(s); return s }
+  const prog = gl.createProgram()
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(prog)
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return
+  gl.useProgram(prog)
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
+  const loc = gl.getAttribLocation(prog, "position"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
+  const uRes = gl.getUniformLocation(prog, "iResolution"), uTime = gl.getUniformLocation(prog, "iTime"), uMouse = gl.getUniformLocation(prog, "uMouse")
+  const portada = $("portada")
+  const tam = () => { const w = Math.max(1, Math.round(portada.clientWidth * .6)), h = Math.max(1, Math.round(portada.clientHeight * .6)); canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); gl.uniform2f(uRes, w, h) }
+  new ResizeObserver(tam).observe(portada); tam()
+  const raton = { x: .5, y: .5, ox: .5, oy: .5 }
+  if (!quieto) addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; const r = portada.getBoundingClientRect(); raton.ox = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); raton.oy = Math.min(1, Math.max(0, 1 - (e.clientY - r.top) / r.height)) }, { passive: true })
+  let tiempo = 4, ultimo = performance.now(), visible = true
+  new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(portada)
+  const dibujar = () => { raton.x += .05 * (raton.ox - raton.x); raton.y += .05 * (raton.oy - raton.y); gl.uniform1f(uTime, tiempo); gl.uniform2f(uMouse, raton.x, raton.y); gl.drawArrays(gl.TRIANGLES, 0, 3); canvas.classList.add("listo") }
+  const cuadro = now => { requestAnimationFrame(cuadro); const dt = now - ultimo; if (dt < 31 || !visible || document.hidden) return; ultimo = now; tiempo += Math.min(dt, 100) / 1000; dibujar() }
+  quieto ? dibujar() : requestAnimationFrame(cuadro)
+})()
+
+;(function guilloche() {
+  const svg = $("guilloche"), NS = "http://www.w3.org/2000/svg"
+  const roseta = (cx, cy, a, b, k, fase) => { let s = ""; for (let i = 0; i <= 600; i++) { const t = i / 600 * Math.PI * 2, r = a + b * Math.cos(k * t + fase); s += (i ? "L" : "M") + (cx + r * Math.cos(t)).toFixed(1) + " " + (cy + r * Math.sin(t)).toFixed(1) } return s + "Z" }
+  for (let j = 0; j < 9; j++) { const p = document.createElementNS(NS, "path"); p.setAttribute("d", roseta(330, 40, 90 + j * 9, 10, 22, j * .5)); svg.appendChild(p) }
+})()
+
+const historia = $("historia"), llenado = $("llenado"), pasos = [...historia.querySelectorAll(".paso")]
+function avanzarHistoria() {
+  if (quieto) { pasos.forEach(p => p.classList.add("activo")); llenado.style.setProperty("--p", 1); return }
+  const r = historia.getBoundingClientRect(), meta = innerHeight * .62
+  llenado.style.setProperty("--p", Math.min(1, Math.max(0, (meta - r.top - 26) / (r.height - 52))))
+  pasos.forEach(paso => { if (paso.getBoundingClientRect().top + 26 < meta) paso.classList.add("activo") })
+}
+addEventListener("scroll", avanzarHistoria, { passive: true }); addEventListener("resize", avanzarHistoria)
+
+function contarEn(el, valor, dur = 1000, conCentavos = true) {
+  if (quieto) return
+  const t0 = performance.now()
+  const paso = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4), v = Math.round(valor * e); el.textContent = conCentavos ? fmtD(v) : fmt(v); if (k < 1) requestAnimationFrame(paso) }
+  requestAnimationFrame(paso)
+}
+const ioImportes = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { contarEn(e.target, +e.target.dataset.valor, 900); ioImportes.unobserve(e.target) } }), { threshold: .6 })
+const barraG = $("barra-g")
+const ioGarantia = new IntersectionObserver(([e]) => { if (e.isIntersecting) { requestAnimationFrame(() => barraG.style.setProperty("--g", barraG.dataset.g)); ioGarantia.unobserve(barraG) } }, { threshold: .8 })
+
+/* ── Tarjeta de banco y medalla reaccionan al cursor ── */
+function inclinable(el, alMover) {
+  if (quieto) return
+  el.addEventListener("pointermove", e => { const r = el.getBoundingClientRect(); alMover((e.clientX - r.left) / r.width - .5, (e.clientY - r.top) / r.height - .5) })
+  el.addEventListener("pointerleave", () => alMover(0, 0))
+}
+const plastico = $("plastico"), medalla = $("medalla")
+inclinable(plastico, (x, y) => { plastico.style.setProperty("--ry", (x * 10) + "deg"); plastico.style.setProperty("--rx", (-y * 10) + "deg"); plastico.style.setProperty("--bx", (50 + x * 100) + "%"); plastico.style.setProperty("--by", (50 + y * 100) + "%") })
+inclinable($("garantia"), (x, y) => { medalla.style.setProperty("--mry", (x * 30) + "deg"); medalla.style.setProperty("--mrx", (-y * 30) + "deg"); medalla.querySelector(".foil").style.setProperty("--ang", (160 + x * 160) + "deg") })
+addEventListener("deviceorientation", e => { if (quieto || e.gamma == null) return; const x = Math.max(-1, Math.min(1, e.gamma / 30)); medalla.querySelector(".foil").style.setProperty("--ang", (160 + x * 160) + "deg"); plastico.style.setProperty("--bx", (50 + x * 50) + "%") })
+
+const gancho = $("gancho")
+gancho.addEventListener("pointermove", e => { const r = gancho.getBoundingClientRect(); gancho.style.setProperty("--mx", (e.clientX - r.left) + "px"); gancho.style.setProperty("--my", (e.clientY - r.top) + "px") })
+
+const aviso = $("aviso"); let tAviso
+document.querySelectorAll(".copiar").forEach(b => b.addEventListener("click", () => {
+  navigator.clipboard?.writeText(b.dataset.copiar).catch(() => {})
+  const antes = b.innerHTML
+  b.classList.add("hecho"); b.innerHTML = CHECK + "Copiado"
+  setTimeout(() => { b.classList.remove("hecho"); b.innerHTML = antes }, 1600)
+  aviso.querySelector("span").textContent = b.dataset.aviso
+  aviso.classList.add("visible"); clearTimeout(tAviso); tAviso = setTimeout(() => aviso.classList.remove("visible"), 1800)
+}))
+
+function celebrar(retraso) {
+  if (quieto) return
+  const sello = $("sello"), resumen = $("resumen")
+  sello.animate([{ transform: "rotate(-12deg) scale(2.6)", opacity: 0 }, { transform: "rotate(-12deg) scale(.92)", opacity: 1, offset: .7 }, { transform: "rotate(-12deg) scale(1)", opacity: 1 }],
+    { duration: 560, delay: retraso, easing: "cubic-bezier(.2,1.5,.4,1)", fill: "backwards" })
+  resumen.animate([{ transform: "translateY(0)" }, { transform: "translateY(4px)" }, { transform: "translateY(0)" }], { duration: 260, delay: retraso + 380, easing: "ease-out" })
+  document.querySelector(".confirmado .circulo svg").animate([{ strokeDashoffset: 24 }, { strokeDashoffset: 0 }], { duration: 500, delay: retraso + 200, fill: "backwards" })
+  setTimeout(() => {
+    const sr = sello.getBoundingClientRect(), rr = resumen.getBoundingClientRect(), cx = sr.left - rr.left + sr.width / 2, cy = sr.top - rr.top + sr.height / 2
+    for (let i = 0; i < 20; i++) {
+      const s = document.createElement("span"), estrella = i < 6, tam = estrella ? 12 : 4 + Math.random() * 3
+      s.className = "chispa"; s.style.cssText = `width:${tam}px;height:${tam}px;margin:${-tam / 2}px;`
+      s.innerHTML = estrella ? `<svg viewBox="0 0 24 24" width="${tam}" height="${tam}"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff"/></svg>`
+        : `<i style="display:block;width:100%;height:100%;border-radius:50%;background:${i % 2 ? "#C9A3FF" : "#6EE7B7"}"></i>`
+      resumen.appendChild(s)
+      const ang = Math.random() * Math.PI * 2, dist = 40 + Math.random() * 80
+      s.animate([{ transform: `translate(${cx}px,${cy}px) scale(.4)`, opacity: 1 }, { transform: `translate(${cx + Math.cos(ang) * dist}px,${cy + Math.sin(ang) * dist * .7}px) scale(1) rotate(${estrella ? 180 : 0}deg)`, opacity: 0 }],
+        { duration: 700 + Math.random() * 300, easing: "cubic-bezier(.2,.8,.3,1)" }).onfinish = () => s.remove()
+    }
+  }, retraso + 300)
+}
+
+/* ═════════════════════════════════════════════════════════════
+   5. PANEL: casos de ejemplo + armar cualquier combinación.
+   ═════════════════════════════════════════════════════════════ */
+const selCaso = $("caso"), selPieza = $("pieza"), segEq = $("seg-equipo"), checks = $("checks")
+const SERVICIOS = [["mant", "Mantenimiento"], ["sist", "Sistema operativo"], ["prog", "Programas"], ["ens", "Ensamble (PC)"], ["diag", "Solo diagnóstico"], ["otro", "Otro servicio"]]
+selCaso.innerHTML = CASOS.map(c => `<option value="${c.id}">${c.cliente}: ${c.titulo}</option>`).join("") + `<option value="propio">Combinación propia</option>`
+segEq.innerHTML = Object.entries(EQUIPOS).map(([k, e]) => `<button data-v="${k}">${e.etiqueta === "PC de escritorio" ? "PC" : e.etiqueta}</button>`).join("")
+checks.innerHTML = SERVICIOS.map(([k, n]) => `<label data-k="${k}"><input type="checkbox" value="${k}">${n}</label>`).join("")
+
+function sincronizarPanel() {
+  const c = casoActual.cfg, eq = EQUIPOS[c.equipo]
+  selCaso.value = casoActual.id
+  segEq.querySelectorAll("button").forEach(b => b.classList.toggle("activo", b.dataset.v === c.equipo))
+  selPieza.innerHTML = `<option value="">Ninguna</option>` + eq.piezas.map(p => `<option value="${p}">${PIEZAS[p].titulo}</option>`).join("")
+  selPieza.value = c.pieza && !c.ens ? c.pieza : ""; selPieza.disabled = !!c.ens || !!c.diag
+  checks.querySelectorAll("label").forEach(l => {
+    const k = l.dataset.k, inp = l.querySelector("input"), apagado = k === "ens" && c.equipo !== "pc"
+    inp.checked = !!c[k]; inp.disabled = apagado; l.classList.toggle("apagado", apagado)
+  })
+}
+
+function aPropio(cambio) {
+  const base = { ...casoActual.cfg }
+  delete base.officeEnSistema
+  const c = { ...base, ...cambio }
+  // Reglas para que la combinación tenga sentido
+  if (cambio.diag) Object.assign(c, { pieza: null, mant: false, sist: false, prog: false, ens: false, otro: false })
+  else if (Object.values(cambio).some(Boolean) && !("diag" in cambio) && !("equipo" in cambio)) c.diag = false
+  if (cambio.ens) Object.assign(c, { equipo: "pc", pieza: null })
+  if (c.equipo !== "pc") c.ens = false
+  if (c.pieza && !EQUIPOS[c.equipo].piezas.includes(c.pieza)) c.pieza = null
+  casoActual = { id: "propio", titulo: "Combinación propia", cliente: casoActual.cliente, folio: casoActual.folio, cfg: c }
+  sincronizarPanel(); pintar()
+}
+
+selCaso.onchange = () => { const c = CASOS.find(x => x.id === selCaso.value); if (c) { casoActual = c; sincronizarPanel(); pintar() } }
+segEq.onclick = e => { const b = e.target.closest("button"); if (b) aPropio({ equipo: b.dataset.v }) }
+selPieza.onchange = () => aPropio({ pieza: selPieza.value || null })
+checks.onchange = e => aPropio({ [e.target.value]: e.target.checked })
+$("seg-estado").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return
+  if (b.dataset.v === "r") return reproducir()
+  pagado = b.dataset.v === "1"
+  $("seg-estado").querySelectorAll("button[data-v='0'],button[data-v='1']").forEach(x => x.classList.toggle("activo", x === b))
+  pintar()
+  if (pagado) $("resumen").scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "center" })
+}
+/* ── Modo 3D: carga de imágenes, pantalla en perspectiva y selector ── */
+// Matriz que lleva un rectángulo w × h a un cuadrilátero (sup-izq, sup-der, inf-der, inf-izq)
+function homografia(w, h, [[x0, y0], [x1, y1], [x2, y2], [x3, y3]]) {
+  const dx1 = x1 - x2, dx2 = x3 - x2, dy1 = y1 - y2, dy2 = y3 - y2
+  const sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3, det = dx1 * dy2 - dx2 * dy1
+  const g = (sx * dy2 - dx2 * sy) / det, k = (dx1 * sy - sx * dy1) / det
+  const a = x1 - x0 + g * x1, b = x3 - x0 + k * x3, d = y1 - y0 + g * y1, e = y3 - y0 + k * y3
+  return `matrix3d(${a / w},${d / w},0,${g / w},${b / h},${e / h},0,${k / h},0,0,1,0,${x0},${y0},0,1)`
+}
+const capa = $("pantalla3d"), lienzo3d = $("lienzo3d")
+function pintarPantalla3d() {
+  if (!pantalla3d) { capa.innerHTML = ""; capa.style.display = "none"; return }
+  const { quad, S, svg } = pantalla3d
+  capa.style.display = "block"; capa.style.width = S.w + "px"; capa.style.height = S.h + "px"
+  capa.style.transform = homografia(S.w, S.h, quad)
+  capa.innerHTML = `<svg class="ilus" viewBox="${S.x} ${S.y} ${S.w} ${S.h}" preserveAspectRatio="none">${svg}</svg>`
+}
+new ResizeObserver(() => { lienzo3d.style.transform = `scale(${$("ilus").clientWidth / 520})` }).observe($("ilus"))
+
+function rutas3d() {
+  const r = new Set()
+  Object.values(IMAGENES_3D.bases).forEach(b => { r.add(b.src); if (b.vacia) r.add(b.vacia) })
+  Object.values(IMAGENES_3D.ensamble).forEach(src => r.add(src))
+  Object.values(IMAGENES_3D.piezas).forEach(p => { r.add(p.nuevo); r.add(p.viejo) })
+  return [...r]
+}
+function notaEstilo() {
+  const faltan = rutas3d().filter(src => !DISPONIBLE[src])
+  $("nota-3d").textContent = faltan.length ? `Faltan: ${faltan.join(", ")}. Mientras, se usan los trazos.` : "Imágenes 3D cargadas. Prueba el caso de Mari."
+}
+rutas3d().forEach(src => {
+  const im = new Image()
+  im.onload = () => { DISPONIBLE[src] = true; notaEstilo(); if (estilo === "3d") reproducir() }
+  im.onerror = notaEstilo
+  im.src = src
+})
+notaEstilo()
+$("seg-estilo").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return
+  estilo = b.dataset.v
+  $("seg-estilo").querySelectorAll("button").forEach(x => x.classList.toggle("activo", x === b))
+  reproducir()
+}
+
+const panel = $("panel")
+$("panel-toggle").onclick = () => { const cerrado = panel.classList.toggle("cerrado"); $("panel-toggle").setAttribute("aria-expanded", !cerrado); $("panel-flecha").textContent = cerrado ? "Mostrar" : "Ocultar" }
+if (matchMedia("(max-width: 600px)").matches) $("panel-toggle").click()
+
+if (location.hash === "#pagado") { pagado = true; $("seg-estado").querySelectorAll("button").forEach(x => x.classList.toggle("activo", x.dataset.v === "1")) }
+sincronizarPanel()
+pintar()
+</script>
+</body>
+</html>

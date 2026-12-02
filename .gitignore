@@ -54,3 +54,7 @@ next-env.d.ts
 # - Espacio de trabajo de redes: ~390 MB de imágenes generadas y perfiles de Chrome
 #   (cookies y datos de sesión) de la automatización de capturas
 /marketing/redes/
+
+# Referencias de terceros (fotos y capturas de Apple) usadas para generar recursos de las maquetas: no se redistribuyen
+marketing/maquetas/portadas/img/dispositivos/referencias/
+marketing/maquetas/portadas/img/sello/referencias/apple-ponle-tu-sello.png

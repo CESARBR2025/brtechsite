@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maqueta · Nota de servicio (escritorio)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: "Clash"; src: url("../../../src/fonts/ClashDisplay-Semibold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+  --primary: #7836E2; --primary-hover: #471FA3; --primary-light: #F1EBFF;
+  --success: #10B981; --success-light: #D1FAE5; --warning: #F59E0B;
+  --bg-dark: #151127; --bg-deep: #000;
+  --text-primary: #15121F; --text-secondary: #3E3A4F; --text-muted: #6F6A82;
+  --bg-section: #F7F6FA; --surface: #FFF; --border: #EAE7F1;
+  --shadow-card: 0 1px 2px rgba(21,18,31,.04), 0 12px 32px -18px rgba(21,18,31,.14);
+  --shadow-hover: 0 18px 40px -20px rgba(71,31,163,.28), 0 2px 6px rgba(21,18,31,.04);
+  --shadow-glow: 0 0 80px -20px rgba(120,54,226,.45);
+  --hero: "Clash", "Poppins", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Poppins", system-ui, sans-serif; background: var(--bg-section); color: var(--text-primary); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+.contenedor { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+.tabular { font-variant-numeric: tabular-nums; }
+svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* ───────── Portada ───────── */
+.portada { position: relative; background: var(--bg-deep); color: #fff; overflow: hidden; padding-bottom: 150px; }
+.portada .ondas { position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(60% 70% at 78% 40%, rgba(120,54,226,.42), transparent 70%),
+    radial-gradient(45% 60% at 10% 100%, rgba(71,31,163,.55), transparent 70%),
+    radial-gradient(30% 40% at 55% 0%, rgba(201,143,255,.18), transparent 70%); }
+.portada .ondas::after { content: ""; position: absolute; inset: -20%;
+  background: repeating-radial-gradient(ellipse at 70% 120%, transparent 0 38px, rgba(255,255,255,.035) 39px 40px);
+  animation: deriva 18s ease-in-out infinite alternate; }
+@keyframes deriva { to { transform: translate3d(-3%, 2%, 0) rotate(2deg); } }
+.portada .velo { position: absolute; left: 0; right: 0; bottom: 0; height: 160px; background: linear-gradient(to bottom, transparent, rgba(0,0,0,.5)); }
+
+.barra { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 28px 0; }
+.marca { display: flex; align-items: center; gap: 12px; font-family: var(--hero); font-size: 22px; letter-spacing: .01em; }
+.marca img { height: 46px; width: auto; display: block; }
+.acciones-barra { display: flex; gap: 10px; }
+.boton-oscuro { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.05); padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 500; color: rgba(255,255,255,.85); backdrop-filter: blur(6px); transition: all .2s; }
+.boton-oscuro:hover { border-color: rgba(255,255,255,.25); background: rgba(255,255,255,.1); color: #fff; }
+
+.heroe { position: relative; display: grid; grid-template-columns: 1fr 660px; gap: 48px; align-items: center; padding-top: 72px; }
+.rotulo { font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+.heroe h1 { margin-top: 18px; font-family: var(--hero); font-weight: 600; font-size: 72px; line-height: 1.02; letter-spacing: -.02em; }
+.heroe .apoyo { margin-top: 18px; max-width: 400px; font-size: 17px; line-height: 1.6; color: rgba(255,255,255,.7); }
+.metas { margin-top: 32px; display: flex; gap: 36px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.1); }
+.metas dt { font-size: 12px; color: rgba(255,255,255,.45); }
+.metas dd { margin-top: 4px; font-size: 15px; color: rgba(255,255,255,.9); }
+.ctas { margin-top: 36px; display: flex; gap: 12px; }
+.boton-primario { display: inline-flex; align-items: center; gap: 8px; background: var(--primary); color: #fff; padding: 14px 24px; border-radius: 999px; font-size: 14px; font-weight: 600; box-shadow: 0 10px 25px -5px rgba(120,54,226,.4); transition: all .2s; }
+.boton-primario:hover { background: var(--primary-hover); }
+.boton-primario:active { transform: scale(.98); }
+
+/* ───────── El billete ───────── */
+.escena { position: relative; perspective: 1400px; height: 400px; display: grid; place-items: center; }
+.escena .resplandor { position: absolute; width: 520px; height: 260px; border-radius: 50%; background: rgba(120,54,226,.45); filter: blur(80px); }
+.inclinacion { --rx: 0deg; --ry: 0deg; transform: rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d; will-change: transform; }
+.flotar { animation: flotar 6s ease-in-out infinite; transform-style: preserve-3d; }
+@keyframes flotar { 50% { transform: translateY(-8px); } }
+.billete { position: relative; width: 640px; height: 310px; transform-style: preserve-3d; transition: transform .95s cubic-bezier(.2,.8,.2,1); cursor: pointer; }
+.billete.volteado { transform: rotateY(180deg); }
+.cara { position: absolute; inset: 0; border-radius: 18px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background:
+    radial-gradient(120% 140% at 15% 50%, #3B1C8C 0%, #24145A 38%, #151127 75%);
+  box-shadow: 0 40px 80px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.12) inset, var(--shadow-glow); }
+.cara.reverso { transform: rotateY(180deg);
+  background: radial-gradient(120% 140% at 85% 50%, #3B1C8C 0%, #24145A 38%, #151127 75%); }
+.cara svg.papel { position: absolute; inset: 0; width: 100%; height: 100%; }
+.papel path.g { fill: none; stroke: rgba(201,163,255,.26); stroke-width: .55; }
+.papel path.g.f { stroke: rgba(201,163,255,.10); }
+.papel path.g.m { stroke: rgba(255,255,255,.22); stroke-width: .5; }
+.papel text { font-family: var(--mono); font-size: 5.2px; letter-spacing: .6px; fill: rgba(241,235,255,.38); }
+
+/* Holograma y brillo: siguen el cursor */
+.holo { position: absolute; top: 0; bottom: 0; left: 282px; width: 46px; overflow: hidden;
+  background: linear-gradient(var(--angulo, 160deg), #7836E2 0%, #7dd3fc 18%, #f0abfc 36%, #fde68a 52%, #a78bfa 68%, #67e8f9 84%, #7836E2 100%);
+  background-size: 100% 300%; background-position: 50% var(--hy, 50%);
+  opacity: .5; mix-blend-mode: screen; }
+.holo::before { content: ""; position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='18' viewBox='0 0 16 18'%3E%3Cpath d='M8 1l6.5 3.75v7.5L8 16 1.5 12.25v-7.5z' fill='none' stroke='white' stroke-opacity='.55' stroke-width='.8'/%3E%3C/svg%3E");
+  background-size: 16px 18px; mix-blend-mode: overlay; }
+.holo::after { content: "BR TECH · BR TECH · BR TECH · BR TECH · BR TECH"; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%) rotate(-90deg); white-space: nowrap; font: 600 7px/1 var(--mono); letter-spacing: 2px; color: rgba(21,17,39,.55); }
+.hilo { position: absolute; top: 0; bottom: 0; left: 352px; width: 3px; background: repeating-linear-gradient(to bottom, rgba(241,235,255,.55) 0 7px, transparent 7px 11px); opacity: .5; }
+.brillo { position: absolute; inset: 0; pointer-events: none; border-radius: 18px;
+  background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.16) 45%, rgba(255,255,255,.04) 52%, transparent 62%);
+  background-size: 250% 100%; background-position: var(--bx, 120%) 0; mix-blend-mode: screen; }
+
+.medallon { position: absolute; left: 44px; top: 50%; width: 220px; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.medallon img.letrero { width: 150px; height: auto; filter: none; }
+.medallon img { width: 104px; height: 104px; filter: drop-shadow(0 8px 24px rgba(120,54,226,.6)); position: relative; }
+.serie { position: absolute; font: 600 13px/1 var(--mono); letter-spacing: .18em; color: #E9D9FF; text-shadow: 0 0 12px rgba(201,143,255,.5); display: flex; }
+.serie.lado { left: 36px; bottom: 40px; transform-origin: left bottom; transform: rotate(-90deg) translate(0, 100%); font-size: 9px; color: rgba(233,217,255,.6); text-shadow: none; }
+.digito { display: inline-block; height: 1em; overflow: hidden; }
+.digito span { display: block; transition: transform 1s cubic-bezier(.2,.9,.25,1); }
+.emisor { position: absolute; top: 42px; left: 40px; font-size: 9px; font-weight: 600; letter-spacing: .32em; color: rgba(241,235,255,.6); }
+.zona { position: absolute; left: 378px; right: 38px; top: 96px; }
+.zona .etiqueta { font-size: 10px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: rgba(241,235,255,.62); }
+.denominacion { margin-top: 6px; font-family: var(--hero); font-size: 56px; line-height: 1; letter-spacing: -.02em; color: #fff; display: flex; align-items: flex-start; text-shadow: 0 2px 30px rgba(120,54,226,.6); }
+.denominacion .sig { font-size: 30px; margin-top: 5px; margin-right: 2px; color: #E9D9FF; }
+.denominacion .cent { font-size: 22px; margin-top: 6px; margin-left: 3px; color: #E9D9FF; }
+.letra { margin-top: 8px; font: 500 8.5px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: rgba(241,235,255,.55); }
+.estado { position: absolute; top: 36px; right: 38px; display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 600; background: rgba(245,158,11,.14); color: #FCD34D; border: 1px solid rgba(245,158,11,.3); }
+.estado .punto { width: 6px; height: 6px; border-radius: 50%; background: var(--warning); animation: latido 1.6s ease-in-out infinite; }
+@keyframes latido { 50% { opacity: .3; } }
+.pie-billete { position: absolute; left: 378px; right: 38px; bottom: 36px; display: flex; align-items: flex-end; justify-content: space-between; }
+.para { font-size: 10px; color: rgba(241,235,255,.55); line-height: 1.5; }
+.para b { display: block; font-size: 13px; font-weight: 600; color: #fff; }
+.qr { display: flex; align-items: center; gap: 8px; }
+.qr canvas { width: 50px; height: 50px; border-radius: 6px; background: #fff; padding: 3px; image-rendering: pixelated; }
+.qr span { font-size: 8px; line-height: 1.35; letter-spacing: .08em; text-transform: uppercase; color: rgba(241,235,255,.6); text-align: right; }
+
+/* Sello de pagado */
+.sello { position: absolute; right: 42px; top: 36px; transform: rotate(-10deg); padding: 6px 14px; border: 3px double var(--success); border-radius: 12px; font: 600 24px/1 var(--hero); letter-spacing: .04em; color: var(--success); background: rgba(16,185,129,.08); text-shadow: 0 0 18px rgba(16,185,129,.5); box-shadow: 0 0 30px -6px rgba(16,185,129,.5); opacity: 0; pointer-events: none; }
+body.pagado .sello { opacity: 1; }
+body.pagado .estado { display: none; }
+.chispa { position: absolute; left: 0; top: 0; pointer-events: none; }
+
+/* Reverso */
+.reverso .titulo-rev { position: absolute; top: 42px; left: 40px; font-size: 9px; font-weight: 600; letter-spacing: .32em; color: rgba(241,235,255,.6); }
+.pasos { position: absolute; left: 40px; top: 72px; width: 380px; display: grid; gap: 14px; }
+.paso { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start; }
+.paso .n { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); color: #E9D9FF; }
+.paso .n svg { width: 15px; height: 15px; }
+.paso h4 { font-size: 9px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #C9A3FF; }
+.paso p { margin-top: 3px; font-size: 12.5px; line-height: 1.4; color: rgba(255,255,255,.9); }
+.garantia { position: absolute; right: 56px; top: 40px; width: 170px; height: 170px; }
+.garantia .medalla { position: absolute; inset: 0; filter: drop-shadow(0 14px 24px rgba(0,0,0,.45)) drop-shadow(0 0 24px rgba(168,107,250,.45)); }
+.garantia .medalla text { font: 600 8.6px var(--mono); letter-spacing: 2.6px; fill: rgba(233,217,255,.85); }
+.garantia .giro { transform-origin: 85px 85px; animation: girar 40s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+.garantia .foil { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: overlay;
+  -webkit-mask: radial-gradient(circle at 50% 50%, transparent 0 63px, #000 64px 80px, transparent 81px); mask: radial-gradient(circle at 50% 50%, transparent 0 63px, #000 64px 80px, transparent 81px);
+  background: conic-gradient(from var(--angulo, 160deg), #fff, #C9A3FF, #fff, #7dd3fc, #fff, #f0abfc, #fff); opacity: .75; }
+.garantia .centro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.garantia .centro svg { width: 16px; height: 16px; color: #C9A3FF; margin-bottom: 2px; }
+.garantia .centro b { display: block; font: 600 46px/1 var(--hero); color: #fff; text-shadow: 0 0 20px rgba(168,107,250,.7); }
+.garantia .centro span { margin-top: 3px; font-size: 8.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: rgba(241,235,255,.8); max-width: 80px; line-height: 1.4; }
+.listones { position: absolute; left: 50%; top: 128px; width: 0; }
+.listones i { position: absolute; top: 0; width: 30px; height: 70px; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  background: linear-gradient(180deg, #7836E2, #471FA3); box-shadow: inset 0 0 0 1px rgba(255,255,255,.15); }
+.listones i::after { content: ""; position: absolute; inset: 0 11px; background: rgba(233,217,255,.35); }
+.listones i:first-child { left: -36px; transform: rotate(16deg); transform-origin: top center; }
+.listones i:last-child { left: 6px; transform: rotate(-16deg); transform-origin: top center; }
+
+.pista { margin-top: 26px; text-align: center; font-size: 12px; color: rgba(255,255,255,.45); position: absolute; bottom: -6px; left: 0; right: 0; }
+.pista kbd { font: inherit; color: rgba(255,255,255,.75); }
+
+/* Entrada del billete */
+.antes .billete-entrada { opacity: 0; transform: translateY(70px) rotateX(38deg) scale(.86); filter: blur(10px); }
+.billete-entrada { transition: opacity .9s ease, transform 1.2s cubic-bezier(.16,1,.3,1), filter .9s ease; transform-style: preserve-3d; }
+.antes .aparece { opacity: 0; transform: translateY(14px); }
+.aparece { transition: opacity .7s ease, transform .8s cubic-bezier(.16,1,.3,1); }
+
+/* ───────── Cuerpo claro ───────── */
+.cuerpo { position: relative; margin-top: -90px; padding-bottom: 96px; }
+.rejilla { display: grid; grid-template-columns: 1fr 380px; gap: 28px; align-items: start; }
+.tarjeta { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--shadow-card); }
+.eyebrow { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--primary); }
+.eyebrow .num { font-family: var(--mono); color: rgba(120,54,226,.5); }
+.desglose { padding: 36px; }
+.desglose h2 { margin-top: 12px; font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
+.linea-tiempo { margin-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; position: relative; }
+.linea-tiempo::before { content: ""; position: absolute; top: 22px; left: 40px; right: 40px; height: 2px; background: linear-gradient(90deg, var(--primary), rgba(120,54,226,.15)); }
+.hito { position: relative; }
+.hito .icono { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--bg-dark); color: #E9D9FF; box-shadow: 0 0 0 6px var(--surface); position: relative; }
+.hito h3 { margin-top: 16px; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--primary); }
+.hito p { margin-top: 6px; font-size: 14.5px; line-height: 1.55; color: var(--text-secondary); }
+.conceptos { margin-top: 36px; border-top: 1px solid var(--border); padding-top: 28px; }
+.conceptos h3 { font-size: 16px; font-weight: 600; }
+table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+th { text-align: left; font-size: 12px; font-weight: 500; color: var(--text-muted); padding: 10px 0; border-bottom: 1px solid var(--border); }
+td { padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+td.c, th.c { text-align: center; } td.d, th.d { text-align: right; }
+td small { display: block; font-size: 12px; color: var(--text-muted); }
+.totales { margin-top: 18px; margin-left: auto; width: 320px; border-radius: 16px; background: linear-gradient(135deg, var(--primary-light), #fff); border: 1px solid rgba(120,54,226,.15); padding: 18px 22px; }
+.totales .fila { display: flex; justify-content: space-between; font-size: 14px; color: var(--text-secondary); }
+.totales .fila.total { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(120,54,226,.15); align-items: baseline; color: var(--text-primary); font-weight: 600; }
+.totales .fila.total b { font-family: var(--hero); font-size: 30px; color: var(--primary); }
+.notas { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.nota { border-radius: 16px; padding: 18px 20px; border: 1px solid var(--border); background: var(--bg-section); }
+.nota h4 { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--primary); }
+.nota.ok { background: rgba(209,250,229,.45); border-color: rgba(16,185,129,.25); }
+.nota.ok h4 { color: var(--success); }
+.nota p { margin-top: 8px; font-size: 14px; line-height: 1.55; color: var(--text-secondary); }
+
+.lateral { position: sticky; top: 24px; display: grid; gap: 16px; }
+.pagar { padding: 28px; }
+.pagar h2 { margin-top: 12px; font-size: 22px; font-weight: 700; }
+.pagar .sub { margin-top: 4px; font-size: 14px; color: var(--text-muted); }
+.dato { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.dato dt { font-size: 12px; color: var(--text-muted); }
+.dato dd { margin-top: 2px; font-size: 15px; font-weight: 500; }
+.copiar { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--primary); background: var(--primary-light); transition: all .2s; }
+.copiar:hover { background: var(--primary); color: #fff; }
+.copiar.hecho { background: var(--success-light); color: var(--success); }
+.copiar svg { width: 14px; height: 14px; }
+.boton-wa { margin-top: 22px; width: 100%; justify-content: center; }
+.boton-wa svg { width: 18px; height: 18px; fill: currentColor; stroke: none; }
+.confirmado { padding: 28px; display: none; text-align: center; background: linear-gradient(160deg, #fff 40%, #E8FAF1); border-color: rgba(16,185,129,.25); }
+.confirmado .circulo { margin: 0 auto; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--success); color: #fff; box-shadow: 0 10px 25px -5px rgba(16,185,129,.35); }
+.confirmado .circulo svg { width: 30px; height: 30px; stroke-width: 2.5; }
+.confirmado h2 { margin-top: 16px; font-size: 22px; font-weight: 700; }
+.confirmado p { margin-top: 6px; font-size: 14px; color: var(--text-secondary); line-height: 1.55; }
+body.pagado .pagar { display: none; }
+body.pagado .confirmado { display: block; }
+.ayuda { padding: 18px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--text-secondary); }
+.ayuda a { font-weight: 600; color: var(--primary); display: inline-flex; align-items: center; gap: 6px; }
+
+/* ───────── Gancho hacia el sitio ───────── */
+.gancho { position: relative; margin-top: 56px; border-radius: 28px; overflow: hidden; background: var(--bg-dark); color: #fff; box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset; display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; padding: 64px; }
+.gancho::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 44px 44px; mask-image: radial-gradient(70% 80% at 30% 40%, #000, transparent); }
+.gancho .luz { position: absolute; width: 480px; height: 320px; left: -80px; top: -60px; border-radius: 50%; background: rgba(120,54,226,.35); filter: blur(90px); }
+.gancho > * { position: relative; }
+.gancho .rotulo-g { display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+.gancho .rotulo-g::before { content: ""; width: 28px; height: 1px; background: rgba(255,255,255,.3); }
+.gancho h2 { margin-top: 20px; font-family: var(--hero); font-weight: 600; font-size: 52px; line-height: 1.04; letter-spacing: -.02em; }
+.gancho h2 em { font-style: normal; color: #C9A3FF; }
+.gancho .texto { margin-top: 18px; font-size: 16px; line-height: 1.65; color: rgba(255,255,255,.7); max-width: 460px; }
+.gancho .ctas { margin-top: 36px; flex-wrap: wrap; }
+.gancho .ctas a { white-space: nowrap; justify-content: center; }
+.servicios { display: grid; gap: 14px; align-content: center; }
+.servicio { display: grid; grid-template-columns: 52px 1fr 20px; gap: 16px; align-items: center; padding: 20px; border-radius: 18px; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); transition: all .25s; }
+.servicio:hover { background: rgba(255,255,255,.06); border-color: rgba(201,163,255,.35); transform: translateX(4px); }
+.servicio .ic { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(135deg, var(--primary), var(--primary-hover)); box-shadow: 0 10px 24px -8px rgba(120,54,226,.6); }
+.servicio .ic svg { width: 24px; height: 24px; color: #fff; }
+.servicio small { font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: rgba(201,163,255,.8); }
+.servicio b { display: block; margin-top: 3px; font-size: 16px; font-weight: 600; }
+.servicio .flecha { color: rgba(255,255,255,.4); }
+.firma { margin-top: 40px; text-align: center; font-size: 13px; color: var(--text-muted); }
+.firma a { color: var(--primary); font-weight: 600; }
+
+/* ───────── Controles de la maqueta ───────── */
+.controles { position: fixed; left: 20px; bottom: 20px; z-index: 50; display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 999px; background: rgba(21,17,39,.92); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 12px 30px rgba(0,0,0,.35); color: #fff; font-size: 12px; }
+.controles span { padding: 0 8px 0 10px; color: rgba(255,255,255,.5); }
+.controles button { padding: 7px 14px; border-radius: 999px; color: rgba(255,255,255,.75); }
+.controles button.activo { background: var(--primary); color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body class="antes">
+
+<!-- ═════════ PORTADA ═════════ -->
+<header class="portada">
+  <div class="ondas"></div><div class="velo"></div>
+  <div class="contenedor">
+    <div class="heroe">
+      <div>
+        <p class="rotulo aparece" style="transition-delay:.15s" id="rotulo">Nota de servicio · BRT-000128</p>
+        <h1 class="aparece" style="transition-delay:.25s">Hola, Ana</h1>
+        <p class="apoyo aparece" style="transition-delay:.35s" id="apoyo">Tu equipo quedó listo. Esta es tu nota de servicio: el resumen de lo que hicimos y cómo liquidarla.</p>
+        <dl class="metas aparece" style="transition-delay:.45s">
+          <div><dt>Fecha del servicio</dt><dd>05 de noviembre de 2026</dd></div>
+          <div><dt>Equipo</dt><dd>Laptop · HP Pavilion 15</dd></div>
+        </dl>
+        <div class="ctas aparece" style="transition-delay:.55s">
+          <a class="boton-primario" href="#pagar" id="cta-principal">Ver cómo pagar <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="boton-oscuro" href="#desglose" id="cta-secundario">Ver el desglose</a>
+        </div>
+      </div>
+
+      <!-- El billete -->
+      <div class="escena" id="escena">
+        <div class="resplandor"></div>
+        <div class="billete-entrada">
+          <div class="flotar">
+            <div class="inclinacion" id="inclinacion">
+              <div class="billete" id="billete" title="Haz clic para ver el reverso">
+
+                <!-- Anverso -->
+                <div class="cara anverso">
+                  <svg class="papel" id="papel-frente" viewBox="0 0 640 310" aria-hidden="true"></svg>
+                  <div class="holo"></div>
+                  <div class="hilo"></div>
+                  <div class="emisor">NOTA DE SERVICIO</div>
+                  <div class="serie lado" id="serie2"></div>
+                  <div class="medallon"><img src="simbolo.png" alt=""><img class="letrero" src="letrero.png" alt="BR TECH Digital Systems"></div>
+                  <div class="zona">
+                    <div class="etiqueta" id="etiqueta-total">Total a pagar</div>
+                    <div class="denominacion tabular"><span class="sig">$</span><span id="monto">0</span><span class="cent">.00</span></div>
+                    <div class="letra" id="letra">Mil trescientos pesos 00/100 M.N.</div>
+                  </div>
+                  <div class="estado"><span class="punto"></span>Pendiente de pago</div>
+                  <div class="sello" id="sello">Pagado</div>
+                  <div class="pie-billete">
+                    <div class="para">Emitida para<b>Ana</b></div>
+                    <div class="qr"><span>Conoce<br>BR TECH</span><canvas id="qr" width="25" height="25"></canvas></div>
+                  </div>
+                  <div class="brillo"></div>
+                </div>
+
+                <!-- Reverso -->
+                <div class="cara reverso">
+                  <svg class="papel" id="papel-reverso" viewBox="0 0 640 310" aria-hidden="true"></svg>
+                  <div class="titulo-rev">TU SERVICIO · BRT-000128</div>
+                  <div class="pasos">
+                    <div class="paso"><div class="n"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></div><div><h4>Lo que reportaste</h4><p>Se apaga sola y hace mucho ruido.</p></div></div>
+                    <div class="paso"><div class="n"><svg class="i" viewBox="0 0 24 24"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg></div><div><h4>Lo que encontramos</h4><p>Ventilador saturado de polvo y pasta térmica seca.</p></div></div>
+                    <div class="paso"><div class="n"><svg class="i" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><div><h4>Lo que hicimos</h4><p>Limpieza interna, pasta térmica nueva y sistema reinstalado.</p></div></div>
+                  </div>
+                  <div class="garantia">
+                    <div class="listones"><i></i><i></i></div>
+                    <svg class="medalla" viewBox="0 0 170 170" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="g-medalla" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9D9FF"/><stop offset=".35" stop-color="#A86BFA"/><stop offset=".7" stop-color="#7836E2"/><stop offset="1" stop-color="#471FA3"/></linearGradient>
+                        <linearGradient id="g-centro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1670"/><stop offset="1" stop-color="#151127"/></linearGradient>
+                        <path id="anillo-txt" d="M85 85m-55 0a55 55 0 1 1 110 0a55 55 0 1 1-110 0"/>
+                      </defs>
+                      <path d="M85.00 5.00L92.16 12.35L100.61 6.54L106.19 15.14L115.61 11.09L119.41 20.62L129.45 18.48L131.31 28.57L141.57 28.43L141.43 38.69L151.52 40.55L149.38 50.59L158.91 54.39L154.86 63.81L163.46 69.39L157.65 77.84L165.00 85.00L157.65 92.16L163.46 100.61L154.86 106.19L158.91 115.61L149.38 119.41L151.52 129.45L141.43 131.31L141.57 141.57L131.31 141.43L129.45 151.52L119.41 149.38L115.61 158.91L106.19 154.86L100.61 163.46L92.16 157.65L85.00 165.00L77.84 157.65L69.39 163.46L63.81 154.86L54.39 158.91L50.59 149.38L40.55 151.52L38.69 141.43L28.43 141.57L28.57 131.31L18.48 129.45L20.62 119.41L11.09 115.61L15.14 106.19L6.54 100.61L12.35 92.16L5.00 85.00L12.35 77.84L6.54 69.39L15.14 63.81L11.09 54.39L20.62 50.59L18.48 40.55L28.57 38.69L28.43 28.43L38.69 28.57L40.55 18.48L50.59 20.62L54.39 11.09L63.81 15.14L69.39 6.54L77.84 12.35Z" fill="url(#g-medalla)"/>
+                      <circle cx="85" cy="85" r="68" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1"/>
+                      <circle cx="85" cy="85" r="64" fill="url(#g-centro)"/>
+                      <circle cx="85" cy="85" r="46" fill="none" stroke="rgba(233,217,255,.35)" stroke-dasharray="1.5 3"/>
+                      <g class="giro"><text><textPath href="#anillo-txt">GARANTÍA BR TECH · SERVICIO RESPALDADO · </textPath></text></g>
+                    </svg>
+                    <div class="foil"></div>
+                    <div class="centro">
+                      <svg class="i" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+                      <b>30</b><span>días de garantía</span>
+                    </div>
+                  </div>
+                  <div class="brillo"></div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="pista aparece" style="transition-delay:1.6s">Mueve el cursor sobre la nota · <kbd>Haz clic</kbd> para ver el reverso</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═════════ CUERPO ═════════ -->
+<main class="cuerpo">
+  <div class="contenedor">
+    <div class="rejilla">
+
+      <section class="tarjeta desglose" id="desglose">
+        <p class="eyebrow"><span class="num">01</span> Desglose del servicio</p>
+        <h2>Lo que le hicimos a tu equipo</h2>
+        <div class="linea-tiempo">
+          <div class="hito"><div class="icono"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></div><h3>Problema reportado</h3><p>Se apaga sola y hace mucho ruido.</p></div>
+          <div class="hito"><div class="icono"><svg class="i" viewBox="0 0 24 24"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg></div><h3>Diagnóstico</h3><p>Ventilador saturado de polvo y pasta térmica seca.</p></div>
+          <div class="hito"><div class="icono"><svg class="i" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><h3>Trabajo realizado</h3><p>Limpieza interna, cambio de pasta térmica y reinstalación del sistema.</p></div>
+        </div>
+
+        <div class="conceptos">
+          <h3>Conceptos</h3>
+          <table class="tabular">
+            <thead><tr><th>Concepto</th><th class="c">Cant.</th><th class="d">Precio</th><th class="d">Importe</th></tr></thead>
+            <tbody>
+              <tr><td>Limpieza interna</td><td class="c">1</td><td class="d">$450.00</td><td class="d">$450.00</td></tr>
+              <tr><td>Cambio de pasta térmica</td><td class="c">1</td><td class="d">$250.00</td><td class="d">$250.00</td></tr>
+              <tr><td>Reinstalación del sistema</td><td class="c">1</td><td class="d">$600.00</td><td class="d">$600.00</td></tr>
+            </tbody>
+          </table>
+          <div class="totales tabular">
+            <div class="fila"><span>Subtotal</span><span>$1,300.00</span></div>
+            <div class="fila total"><span>Total</span><b>$1,300.00</b></div>
+          </div>
+        </div>
+
+        <div class="notas">
+          <div class="nota"><h4><svg class="i" viewBox="0 0 24 24" style="width:15px;height:15px"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/></svg>Recomendaciones</h4><p>Limpieza preventiva cada 6 meses y usarla sobre superficies firmes para que respire.</p></div>
+          <div class="nota ok"><h4><svg class="i" viewBox="0 0 24 24" style="width:15px;height:15px"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Garantía</h4><p>30 días sobre el trabajo realizado, a partir de la fecha del servicio.</p></div>
+        </div>
+      </section>
+
+      <aside class="lateral">
+        <section class="tarjeta pagar" id="pagar">
+          <p class="eyebrow"><span class="num">02</span> Cómo pagar</p>
+          <h2>Transferencia bancaria</h2>
+          <p class="sub">Copia cada dato con un clic.</p>
+          <dl style="margin-top:10px">
+            <div class="dato"><div><dt>Banco</dt><dd>Banco de prueba</dd></div></div>
+            <div class="dato"><div><dt>Titular</dt><dd>BR TECH Digital Systems</dd></div></div>
+            <div class="dato"><div><dt>CLABE</dt><dd class="tabular" style="font-family:var(--mono);letter-spacing:.04em">012 180 00123456789 9</dd></div><button class="copiar" data-copiar="012180001234567899"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Copiar</button></div>
+            <div class="dato"><div><dt>Monto</dt><dd class="tabular">$1,300.00</dd></div><button class="copiar" data-copiar="1300.00"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Copiar</button></div>
+            <div class="dato" style="border:0"><div><dt>Concepto</dt><dd>BRT-000128</dd></div><button class="copiar" data-copiar="BRT-000128"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Copiar</button></div>
+          </dl>
+          <a class="boton-primario boton-wa" href="#" onclick="return false">Ya pagué, enviar comprobante <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+        </section>
+
+        <section class="tarjeta confirmado">
+          <div class="circulo"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <h2>Pago confirmado</h2>
+          <p>Recibimos tu pago de <b class="tabular">$1,300.00</b>. Gracias por confiar en BR TECH; tu garantía ya corre.</p>
+        </section>
+
+        <div class="tarjeta ayuda">¿Dudas con tu servicio?<a href="#" onclick="return false">Escríbenos <svg class="i" viewBox="0 0 24 24" style="width:15px;height:15px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </aside>
+    </div>
+
+    <!-- Gancho hacia el sitio -->
+    <section class="gancho">
+      <div class="luz"></div>
+      <div>
+        <p class="rotulo-g">Hecho por BR TECH</p>
+        <h2>¿Quieres que tus clientes reciban algo <em>así</em>?</h2>
+        <div class="ctas">
+          <a class="boton-primario" href="https://www.brtechds.com">Dame más información <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="boton-oscuro" href="#" onclick="return false">Platícanos de tu negocio</a>
+        </div>
+      </div>
+      <div class="servicios">
+        <a class="servicio" href="https://www.brtechds.com/servicios#sistema-pos-para-restaurantes"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="m16 2-2.3 2.3a3 3 0 0 0 0 4.2l1.8 1.8a3 3 0 0 0 4.2 0L22 8"/><path d="M15 15 3.3 3.3a4.2 4.2 0 0 0 0 6l7.3 7.3c.7.7 2 .7 2.8 0L15 15Zm0 0 7 7"/><path d="m2.1 21.8 6.4-6.3"/><path d="m19 5-7 7"/></svg></span><div><small>Restaurantes y negocios</small><b>Software para restaurantes multisucursal</b></div><svg class="i flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="servicio" href="https://www.brtechds.com/servicios#control-de-inventarios"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></span><div><small>Control de inventarios</small><b>Sabe qué tienes, dónde está y cuánto te deja</b></div><svg class="i flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="servicio" href="https://www.brtechds.com/servicios#tu-negocio-digital"><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg></span><div><small>Presencia digital</small><b>Una página que convierte visitas en clientes</b></div><svg class="i flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </section>
+
+    <p class="firma">Nota generada con el sistema de BR TECH Digital Systems · <a href="https://www.brtechds.com">brtechds.com</a></p>
+  </div>
+</main>
+
+<!-- Solo para revisar la maqueta -->
+<div class="controles" role="group" aria-label="Controles de la maqueta">
+  <span>Maqueta</span>
+  <button id="b-pend" class="activo">Pendiente</button>
+  <button id="b-paga">Pagado</button>
+  <button id="b-rep">↻ Repetir</button>
+</div>
+
+<script>
+const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches
+const NS = "http://www.w3.org/2000/svg"
+const TOTAL = 1300
+const FOLIO = "BRT000128"
+
+/* ── Guilloché: rosetas y ondas generadas como en un billete ── */
+function trazo(svg, d, clase) { const p = document.createElementNS(NS, "path"); p.setAttribute("d", d); p.setAttribute("class", "g " + (clase || "")); svg.appendChild(p); return p }
+function roseta(cx, cy, a, b, k, fase, pasos = 720) {
+  let d = ""
+  for (let i = 0; i <= pasos; i++) {
+    const t = (i / pasos) * Math.PI * 2
+    const r = a + b * Math.cos(k * t + fase)
+    d += (i ? "L" : "M") + (cx + r * Math.cos(t)).toFixed(2) + " " + (cy + r * Math.sin(t)).toFixed(2)
+  }
+  return d + "Z"
+}
+function onda(y0, amp, lam, fase, ancho = 640) {
+  let d = ""
+  for (let x = 0; x <= ancho; x += 4) d += (x ? "L" : "M") + x + " " + (y0 + amp * Math.sin((x / lam) * Math.PI * 2 + fase)).toFixed(2)
+  return d
+}
+function pintarPapel(svg, cx, conRosetas = true) {
+  const lineas = []
+  // fondo de ondas finas arriba y abajo
+  for (let i = 0; i < 26; i++) lineas.push(trazo(svg, onda(18 + i * 1.6, 6, 120, i * .28), "f"))
+  for (let i = 0; i < 26; i++) lineas.push(trazo(svg, onda(252 + i * 1.6, 6, 120, -i * .28), "f"))
+  // medallón: rosetas tejidas (solo en el reverso)
+  if (conRosetas) {
+  for (let j = 0; j < 7; j++) lineas.push(trazo(svg, roseta(cx, 155, 70 + j * 4.5, 9, 24, j * .45)))
+  for (let j = 0; j < 4; j++) lineas.push(trazo(svg, roseta(cx, 155, 52 + j * 3, 5, 36, j * .8), "m"))
+  for (let j = 0; j < 3; j++) lineas.push(trazo(svg, roseta(cx, 155, 104 + j * 4, 4, 48, j), "f"))
+  }
+  lineas.push(trazo(svg, "M24 22H616Q618 22 618 24V286Q618 288 616 288H24Q22 288 22 286V24Q22 22 24 22Z", "m"))
+  return lineas
+}
+const lineasFrente = pintarPapel(document.getElementById("papel-frente"), 144, false)
+const lineasReverso = pintarPapel(document.getElementById("papel-reverso"), 520, false)
+
+function dibujarLineas(lineas, retraso) {
+  if (reducido) return
+  lineas.forEach((p, i) => {
+    const L = p.getTotalLength()
+    p.animate([{ strokeDasharray: L, strokeDashoffset: L }, { strokeDasharray: L, strokeDashoffset: 0 }],
+      { duration: 1400 + (i % 7) * 120, delay: retraso + i * 12, easing: "cubic-bezier(.4,0,.2,1)", fill: "backwards" })
+  })
+}
+
+/* ── Serie tipo odómetro ── */
+function armarSerie(el) {
+  el.innerHTML = ""
+  for (const c of FOLIO) {
+    const caja = document.createElement("span"); caja.className = "digito"
+    const col = document.createElement("span")
+    if (/\d/.test(c)) { col.innerHTML = "0123456789".split("").map(n => `<span>${n}</span>`).join(""); caja.dataset.v = c }
+    else col.innerHTML = `<span>${c}</span>`
+    caja.appendChild(col); el.appendChild(caja)
+    if (c === "T") el.appendChild(Object.assign(document.createElement("span"), { innerHTML: "&nbsp;" }))
+  }
+}
+function girarSerie(el, retraso) {
+  el.querySelectorAll(".digito[data-v]").forEach((caja, i) => {
+    const col = caja.firstChild, v = +caja.dataset.v
+    col.style.transition = "none"; col.style.transform = "translateY(0)"
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      col.style.transition = ""; col.style.transitionDelay = (retraso + i * 70) + "ms"
+      col.style.transform = `translateY(${-v}em)`
+    }))
+  })
+}
+const serie2 = document.getElementById("serie2")
+armarSerie(serie2)
+
+/* ── Monto que sube ── */
+const montoEl = document.getElementById("monto")
+const fmt = n => n.toLocaleString("es-MX")
+function contar(retraso) {
+  if (reducido) { montoEl.textContent = fmt(TOTAL); return }
+  montoEl.textContent = "0"
+  setTimeout(() => {
+    const t0 = performance.now(), dur = 1100
+    const paso = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4); montoEl.textContent = fmt(Math.round(TOTAL * e)); if (k < 1) requestAnimationFrame(paso) }
+    requestAnimationFrame(paso)
+  }, retraso)
+}
+
+/* ── QR decorativo (en producción será un QR real a brtechds.com) ── */
+;(function () {
+  const c = document.getElementById("qr").getContext("2d"), n = 25
+  c.fillStyle = "#fff"; c.fillRect(0, 0, n, n); c.fillStyle = "#151127"
+  let s = 7; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (r() > .52) c.fillRect(x, y, 1, 1)
+  const ojo = (x, y) => { c.fillStyle = "#151127"; c.fillRect(x, y, 7, 7); c.fillStyle = "#fff"; c.fillRect(x + 1, y + 1, 5, 5); c.fillStyle = "#151127"; c.fillRect(x + 2, y + 2, 3, 3); c.fillStyle = "#fff"; c.fillRect(x + 7 === n ? x - 1 : x + 7, y, 1, 8) }
+  c.fillStyle = "#fff"; c.fillRect(0, 0, 8, 8); c.fillRect(n - 8, 0, 8, 8); c.fillRect(0, n - 8, 8, 8)
+  ojo(0, 0); ojo(n - 7, 0); ojo(0, n - 7)
+})()
+
+/* ── Inclinación 3D, holograma y brillo con el cursor ── */
+const escena = document.getElementById("escena"), incl = document.getElementById("inclinacion"), billete = document.getElementById("billete")
+let obj = { x: 0, y: 0 }, act = { x: 0, y: 0 }, sobre = false
+document.querySelector(".portada").addEventListener("pointermove", e => {
+  const r = escena.getBoundingClientRect()
+  obj.x = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 1.4)))
+  obj.y = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 1.2)))
+  sobre = true
+})
+document.querySelector(".portada").addEventListener("pointerleave", () => { obj = { x: 0, y: 0 }; sobre = false })
+function bucle(t) {
+  // sin cursor, un vaivén muy leve para que el holograma respire
+  const ox = sobre ? obj.x : Math.sin(t / 2600) * .35, oy = sobre ? obj.y : Math.cos(t / 3100) * .25
+  act.x += (ox - act.x) * .08; act.y += (oy - act.y) * .08
+  incl.style.setProperty("--ry", (act.x * 16).toFixed(2) + "deg")
+  incl.style.setProperty("--rx", (-act.y * 11).toFixed(2) + "deg")
+  billete.style.setProperty("--hy", (50 + act.x * 45 + act.y * 20).toFixed(1) + "%")
+  billete.style.setProperty("--angulo", (160 + act.x * 40) + "deg")
+  billete.style.setProperty("--bx", (60 - act.x * 60).toFixed(1) + "%")
+  requestAnimationFrame(bucle)
+}
+if (!reducido) requestAnimationFrame(bucle)
+billete.addEventListener("click", () => billete.classList.toggle("volteado"))
+
+/* ── Barrido de luz al terminar de imprimirse ── */
+function barrido(retraso) {
+  if (reducido) return
+  document.querySelectorAll(".anverso .brillo").forEach(b => b.animate(
+    [{ backgroundPosition: "130% 0", opacity: 1 }, { backgroundPosition: "-30% 0", opacity: 1 }],
+    { duration: 1100, delay: retraso, easing: "cubic-bezier(.4,0,.2,1)" }))
+}
+
+/* ── Sello de pagado con chispas ── */
+function celebrar(retraso) {
+  const sello = document.getElementById("sello")
+  if (reducido) return
+  sello.animate([
+    { transform: "rotate(-12deg) scale(2.6)", opacity: 0 },
+    { transform: "rotate(-12deg) scale(.92)", opacity: 1, offset: .7 },
+    { transform: "rotate(-12deg) scale(1)", opacity: 1 }
+  ], { duration: 560, delay: retraso, easing: "cubic-bezier(.2,1.5,.4,1)", fill: "backwards" })
+  billete.animate([{ transform: "translateY(0)" }, { transform: "translateY(5px)" }, { transform: "translateY(0)" }],
+    { duration: 260, delay: retraso + 380, easing: "ease-out" })
+  setTimeout(() => {
+    const cara = document.querySelector(".anverso"), cx = 555, cy = 36
+    for (let i = 0; i < 20; i++) {
+      const s = document.createElement("span"), estrella = i < 6
+      s.className = "chispa"
+      const tam = estrella ? 12 : 4 + Math.random() * 3
+      s.style.cssText = `width:${tam}px;height:${tam}px;margin:${-tam / 2}px;`
+      s.innerHTML = estrella ? `<svg viewBox="0 0 24 24" width="${tam}" height="${tam}"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff"/></svg>`
+        : `<i style="display:block;width:100%;height:100%;border-radius:50%;background:${i % 2 ? "#C9A3FF" : "#fff"}"></i>`
+      cara.appendChild(s)
+      const ang = Math.random() * Math.PI * 2, dist = 50 + Math.random() * 90
+      s.animate([
+        { transform: `translate(${cx}px,${cy}px) scale(.4)`, opacity: 1 },
+        { transform: `translate(${cx + Math.cos(ang) * dist}px,${cy + Math.sin(ang) * dist * .7}px) scale(1) rotate(${estrella ? 180 : 0}deg)`, opacity: 0 }
+      ], { duration: 700 + Math.random() * 300, easing: "cubic-bezier(.2,.8,.3,1)" }).onfinish = () => s.remove()
+    }
+  }, retraso + 300)
+}
+
+/* ── Estados de la maqueta ── */
+function ponerEstado(pagado) {
+  document.body.classList.toggle("pagado", pagado)
+  document.getElementById("b-pend").classList.toggle("activo", !pagado)
+  document.getElementById("b-paga").classList.toggle("activo", pagado)
+  document.getElementById("rotulo").textContent = (pagado ? "Recibo de pago" : "Nota de servicio") + " · BRT-000128"
+  document.getElementById("etiqueta-total").textContent = pagado ? "Total pagado" : "Total a pagar"
+  document.getElementById("apoyo").textContent = pagado
+    ? "Tu pago está confirmado. Aquí tienes el recibo de tu servicio; guárdalo, es tu comprobante y tu garantía."
+    : "Tu equipo quedó listo. Esta es tu nota de servicio: el resumen de lo que hicimos y cómo liquidarla."
+  const cta = document.getElementById("cta-principal")
+  cta.firstChild.textContent = pagado ? "Ver el desglose " : "Ver cómo pagar "
+  cta.href = pagado ? "#desglose" : "#pagar"
+  const sec = document.getElementById("cta-secundario")
+  sec.textContent = pagado ? "Guardar comprobante" : "Ver el desglose"
+  sec.href = pagado ? "javascript:window.print()" : "#desglose"
+}
+
+function reproducir() {
+  billete.classList.remove("volteado")
+  document.body.classList.add("antes")
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    document.body.classList.remove("antes")
+    dibujarLineas(lineasFrente, 250)
+    girarSerie(serie2, 600)
+    contar(700)
+    barrido(1900)
+    if (document.body.classList.contains("pagado")) celebrar(2300)
+  }))
+}
+
+document.getElementById("b-pend").onclick = () => { ponerEstado(false); reproducir() }
+document.getElementById("b-paga").onclick = () => { ponerEstado(true); reproducir() }
+document.getElementById("b-rep").onclick = reproducir
+
+document.querySelectorAll(".copiar").forEach(b => b.addEventListener("click", () => {
+  navigator.clipboard?.writeText(b.dataset.copiar).catch(() => {})
+  const antes = b.innerHTML
+  b.classList.add("hecho"); b.innerHTML = '<svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Copiado'
+  setTimeout(() => { b.classList.remove("hecho"); b.innerHTML = antes }, 1600)
+}))
+
+if (location.hash === "#pagado") ponerEstado(true)
+reproducir()
+</script>
+</body>
+</html>
