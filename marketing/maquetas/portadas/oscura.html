@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="es" class="oscura">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BR TECH · Portada (maqueta)</title>
+<style>
+  /* ---------- Tokens ---------- */
+  :root {
+    --violeta: #7836e2;
+    --violeta-hondo: #471fa3;
+    --fondo: #ffffff;
+    --lienzo: #f7f6fa;
+    --tarjeta: #ffffff;
+    --texto: #15121f;
+    --texto-2: #6f6a82;
+    --linea: #eae7f1;
+    --nav: rgba(255, 255, 255, 0.72);
+    --sombra: 0 1px 2px rgba(21, 18, 31, 0.04), 0 8px 24px rgba(21, 18, 31, 0.06);
+    --sombra-alta: 0 2px 4px rgba(21, 18, 31, 0.05), 0 24px 48px rgba(21, 18, 31, 0.10);
+    --boton-sec: rgba(21, 18, 31, 0.06);
+    --curva: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  html.oscura {
+    --fondo: #08070d;
+    --lienzo: #08070d;
+    --tarjeta: #13111b;
+    --texto: #f5f3fa;
+    --texto-2: #8a85a0;
+    --linea: rgba(255, 255, 255, 0.07);
+    --nav: rgba(8, 7, 13, 0.7);
+    --sombra: 0 0 0 1px rgba(255, 255, 255, 0.06);
+    --sombra-alta: 0 0 0 1px rgba(255, 255, 255, 0.10), 0 30px 60px rgba(0, 0, 0, 0.5);
+    --boton-sec: rgba(255, 255, 255, 0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.01em;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  /* Títulos: Helvetica Neue (como Apple en sus tarjetas). Texto: SF Pro Text vía -apple-system */
+  :root { --titulos: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .titular { font-family: var(--titulos); font-weight: 700; letter-spacing: -0.015em; }
+  .gris { color: var(--texto-2); }
+
+  /* ---------- Marca: el hexágono recortado del PNG ---------- */
+  .marca {
+    --w: 32px;
+    width: var(--w);
+    height: calc(var(--w) * 172 / 156);
+    background: url("../../../public/LOGO-EMPRESA/logo-brtech-new.png") no-repeat;
+    background-size: calc(var(--w) * 669 / 156) auto;
+    background-position: calc(var(--w) * -62 / 156) calc(var(--w) * -100 / 156);
+    flex: none; position: relative;
+  }
+  /* El centro del PNG es translúcido: se le pone el fondo oscuro del logo */
+  .marca::before {
+    content: ""; position: absolute; inset: 30%; z-index: -1;
+    background: #151127; clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%);
+  }
+  .marca { isolation: isolate; }
+  /* El símbolo </> se dibuja encima: en el PNG es translúcido y se pierde */
+  .marca::after {
+    content: "</>"; position: absolute; inset: 0; display: grid; place-items: center;
+    font: 600 calc(var(--w) * 0.2)/1 -apple-system, sans-serif; letter-spacing: -0.04em;
+    color: #fff; text-shadow: 0 0 calc(var(--w) * 0.08) rgba(178, 123, 255, .9);
+  }
+  .logotipo { display: flex; align-items: center; gap: 10px; }
+  .logotipo b { font-family: var(--titulos); font-weight: 700; font-size: 16px; letter-spacing: 0.06em; }
+
+  /* ---------- Navegación ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--nav);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--linea);
+  }
+  nav .dentro {
+    max-width: 1120px; margin: 0 auto; height: 56px; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  nav ul { display: flex; gap: 32px; list-style: none; font-size: 13px; color: var(--texto-2); }
+  nav ul a:hover { color: var(--texto); }
+  .pildora {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 32px; padding: 0 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 500;
+    background: var(--texto); color: var(--fondo);
+    transition: transform .3s var(--curva), opacity .3s;
+  }
+  .pildora:hover { opacity: .88; }
+
+  /* ---------- Portada ---------- */
+  .portada { text-align: center; padding: 120px 24px 72px; position: relative; overflow: hidden; }
+  .portada .marca { --w: 92px; margin: 0 auto 40px; animation: ensamble 1.4s var(--curva) both; }
+  html.oscura .portada::before {
+    /* La única luz de la página: un halo detrás del hexágono */
+    content: ""; position: absolute; left: 50%; top: 40px; width: 720px; height: 520px;
+    transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(120, 54, 226, 0.35), rgba(120, 54, 226, 0) 70%);
+    animation: respira 6s ease-in-out 1.4s infinite;
+    pointer-events: none;
+  }
+  .portada h1 { font-size: clamp(40px, 5.4vw, 76px); line-height: 1.04; position: relative; }
+  .portada h1 span { display: block; animation: sube 1.1s var(--curva) both; }
+  .portada h1 span + span { animation-delay: .12s; }
+  .portada p {
+    font-size: 21px; line-height: 1.45; color: var(--texto-2);
+    max-width: 640px; margin: 28px auto 0; position: relative;
+    animation: sube 1.1s var(--curva) .24s both;
+  }
+  .acciones {
+    margin-top: 40px; display: flex; gap: 28px; justify-content: center; align-items: center;
+    animation: sube 1.1s var(--curva) .36s both; position: relative;
+  }
+  .boton {
+    height: 48px; padding: 0 26px; border-radius: 999px;
+    display: inline-flex; align-items: center; font-size: 16px; font-weight: 500;
+    background: var(--violeta); color: #fff;
+    transition: background .3s, transform .3s var(--curva);
+  }
+  .boton:hover { background: var(--violeta-hondo); transform: translateY(-1px); }
+  .enlace { color: var(--violeta); font-size: 16px; font-weight: 500; }
+  html.oscura .enlace { color: #b27bff; }
+  .enlace::after { content: " ›"; display: inline-block; transition: transform .3s var(--curva); }
+  .enlace:hover::after { transform: translateX(3px); }
+
+  @keyframes ensamble {
+    from { opacity: 0; transform: scale(.82) rotate(-24deg); filter: blur(8px); }
+    to { opacity: 1; transform: none; filter: none; }
+  }
+  @keyframes sube {
+    from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
+    to { opacity: 1; transform: none; filter: none; }
+  }
+  @keyframes respira { 50% { opacity: .55; transform: translateX(-50%) scale(1.06); } }
+
+  /* ---------- Escenario del producto ---------- */
+  .escenario { padding: 24px 24px 140px; perspective: 1600px; }
+  .escenario .marco {
+    max-width: 1100px; margin: 0 auto; position: relative;
+    transform-origin: 50% 0;
+    will-change: transform;
+  }
+  .escenario .web { filter: drop-shadow(0 40px 60px rgba(21, 18, 31, .14)); }
+  html.oscura .escenario .web { filter: drop-shadow(0 40px 80px rgba(120, 54, 226, .18)); }
+  .escenario .movil {
+    position: absolute; right: -2%; bottom: -12%; width: 23%;
+    filter: drop-shadow(0 30px 40px rgba(21, 18, 31, .22));
+    will-change: transform;
+  }
+  .pie-escenario { text-align: center; margin-top: 72px; font-size: 14px; color: var(--texto-2); }
+
+  /* ---------- Secciones ---------- */
+  section.bloque { background: var(--lienzo); padding: 110px 0 120px; }
+  html.oscura section.bloque { border-top: 1px solid var(--linea); }
+  .cabeza { max-width: 1120px; margin: 0 auto 44px; padding: 0 24px; }
+  .cabeza h2 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; }
+
+  /* Tarjetas tipo vitrina */
+  .vitrina {
+    display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 8px max(24px, calc((100vw - 1120px) / 2 + 24px)) 40px;
+    scrollbar-width: none;
+  }
+  .vitrina::-webkit-scrollbar { display: none; }
+  .tarjeta {
+    flex: none; width: 400px; height: 560px; border-radius: 28px;
+    background: var(--tarjeta); box-shadow: var(--sombra);
+    scroll-snap-align: start;
+    display: flex; flex-direction: column; padding: 30px 32px 28px;
+    transition: transform .5s var(--curva), box-shadow .5s var(--curva);
+    cursor: pointer; position: relative;
+  }
+  .tarjeta:hover { transform: translateY(-6px); box-shadow: var(--sombra-alta); }
+  .tarjeta .foto { flex: 1; position: relative; min-height: 0; margin: 8px 0 22px; }
+  .tarjeta .foto img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+    transition: transform .7s var(--curva);
+  }
+  .tarjeta:hover .foto img { transform: scale(1.04); }
+  .tarjeta .ancha img { border-radius: 10px; }
+  .tarjeta small { font-size: 12px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: var(--texto-2); }
+  html.oscura .tarjeta small { color: var(--texto-2); }
+  .tarjeta h3 { font-family: var(--titulos); font-size: 24px; font-weight: 700; letter-spacing: -0.012em; margin-top: 8px; line-height: 1.17; }
+  .tarjeta p { font-size: 15px; color: var(--texto-2); margin-top: 8px; line-height: 1.4; padding-right: 48px; }
+  .tarjeta .ir {
+    position: absolute; right: 24px; bottom: 24px; width: 40px; height: 40px; border-radius: 50%;
+    background: var(--boton-sec); display: grid; place-items: center;
+    transition: background .3s, transform .4s var(--curva);
+  }
+  .tarjeta:hover .ir { background: var(--violeta); color: #fff; transform: translateX(2px); }
+  .flechas { max-width: 1120px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: flex-end; gap: 12px; }
+  .flechas button {
+    width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer;
+    background: var(--boton-sec); color: var(--texto); font-size: 18px;
+  }
+
+  /* Lo que hacemos: tres piezas tipográficas */
+  .rejilla {
+    max-width: 1120px; margin: 0 auto; padding: 0 24px;
+    display: grid; grid-template-columns: 1.25fr 1fr; grid-template-rows: auto auto; gap: 22px;
+  }
+  .pieza {
+    border-radius: 28px; padding: 44px; background: var(--tarjeta); box-shadow: var(--sombra);
+    display: flex; flex-direction: column; justify-content: space-between; min-height: 300px;
+    transition: transform .5s var(--curva), box-shadow .5s var(--curva);
+  }
+  .pieza:hover { transform: translateY(-4px); box-shadow: var(--sombra-alta); }
+  .pieza.grande { grid-row: span 2; background: #151127; color: #f5f3fa; overflow: hidden; position: relative; }
+  .pieza.grande .gris { color: #9e98b5; }
+  .pieza.grande img { position: absolute; right: 36px; bottom: -150px; width: 40%; transition: transform .7s var(--curva); }
+  .pieza.grande:hover img { transform: translateY(-10px); }
+  .pieza.grande > div { max-width: 52%; }
+  .pieza h3 { font-family: var(--titulos); font-weight: 700; font-size: 32px; line-height: 1.12; letter-spacing: -0.015em; max-width: 420px; position: relative; }
+  .pieza p { font-size: 16px; line-height: 1.5; margin-top: 14px; max-width: 380px; position: relative; }
+  .pieza .enlace { margin-top: 28px; display: inline-block; position: relative; }
+  .pieza.grande .enlace { color: #b27bff; }
+
+  /* Cierre */
+  .cierre { text-align: center; padding: 150px 24px 160px; background: var(--fondo); }
+  .cierre .marca { --w: 48px; margin: 0 auto 32px; }
+  .cierre h2 { font-size: clamp(40px, 5vw, 64px); line-height: 1.05; }
+  .cierre .acciones { animation: none; }
+  footer {
+    border-top: 1px solid var(--linea); background: var(--fondo);
+    font-size: 12px; color: var(--texto-2);
+  }
+  footer .dentro { max-width: 1120px; margin: 0 auto; padding: 28px 24px; display: flex; justify-content: space-between; }
+
+  /* Aparición al hacer scroll */
+  .revela { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--curva), transform 1s var(--curva); }
+  .revela.visible { opacity: 1; transform: none; }
+
+  /* Selector de versión (solo para comparar) */
+  .version {
+    position: fixed; left: 20px; bottom: 20px; z-index: 20;
+    font-size: 12px; padding: 8px 14px; border-radius: 999px;
+    background: var(--texto); color: var(--fondo); opacity: .85;
+  }
+
+  @media (max-width: 760px) {
+    nav ul { display: none; }
+    .portada { padding-top: 80px; }
+    .portada p { font-size: 18px; }
+    .acciones { flex-direction: column; gap: 18px; }
+    .tarjeta { width: 82vw; height: 500px; }
+    .rejilla { grid-template-columns: 1fr; }
+    .pieza.grande { grid-row: auto; min-height: 440px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before { animation: none !important; transition: none !important; }
+    .revela { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="dentro">
+    <a class="logotipo" href="#"><span class="marca" aria-hidden="true"></span><b>BR TECH</b></a>
+    <ul>
+      <li><a href="#trabajo">Trabajo</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#">Método</a></li>
+      <li><a href="#">Contacto</a></li>
+    </ul>
+    <a class="pildora" href="#">Agendar consulta</a>
+  </div>
+</nav>
+
+<header class="portada">
+  <div class="marca" role="img" aria-label="BR TECH Digital Systems"></div>
+  <h1 class="titular">
+    <span>Tu negocio es diferente.</span>
+    <span class="gris">Tu software también debería serlo.</span>
+  </h1>
+  <p>Diseñamos software que se adapta a ti, a tu operación y a tu entorno.</p>
+  <div class="acciones">
+    <a class="boton" href="#">Agendar consulta</a>
+    <a class="enlace" href="#trabajo">Ver el trabajo</a>
+  </div>
+</header>
+
+<div class="escenario">
+  <div class="marco" id="marco">
+    <img class="web" src="../../../public/propuestas/tio-beto-web-ventas.webp" alt="Panel de ventas y finanzas de TioBetoSoft" />
+    <img class="movil" id="movil" src="../../../public/propuestas/tio-beto-app-venta.webp" alt="App de venta en ruta de TioBetoSoft" />
+  </div>
+  <p class="pie-escenario">TioBetoSoft · Panel de administración y app de ruta</p>
+</div>
+
+<section class="bloque" id="trabajo">
+  <div class="cabeza revela">
+    <h2 class="titular">Trabajo reciente. <span class="gris">A la medida de quien lo usa.</span></h2>
+  </div>
+  <div class="vitrina" id="vitrina">
+    <article class="tarjeta revela">
+      <div class="foto"><img src="../../../public/propuestas/tio-beto-app-venta.webp" alt="" /></div>
+      <small>Propuesta</small>
+      <h3>TioBetoSoft · Venta en ruta</h3>
+      <p>Venta, caducados y cobro desde el celular del repartidor.</p>
+      <span class="ir">›</span>
+    </article>
+    <article class="tarjeta revela">
+      <div class="foto ancha"><img src="../../../public/propuestas/tio-beto-web-camionetas.webp" alt="" /></div>
+      <small>Propuesta</small>
+      <h3>TioBetoSoft · Administración</h3>
+      <p>Cada camioneta, su ruta y su cierre en una sola vista.</p>
+      <span class="ir">›</span>
+    </article>
+    <article class="tarjeta revela">
+      <div class="foto"><img src="../../../public/clientes/parrilla-nortena/galeria-app-movil.webp" alt="" /></div>
+      <small>En operación</small>
+      <h3>Parrilla Norteña</h3>
+      <p>Punto de venta y app para las sucursales del restaurante.</p>
+      <span class="ir">›</span>
+    </article>
+    <article class="tarjeta revela">
+      <div class="foto"><img src="../../../public/propuestas/tio-beto-app-ruta.webp" alt="" /></div>
+      <small>Propuesta</small>
+      <h3>TioBetoSoft · Ruta del día</h3>
+      <p>Paradas, pendientes y avance de la ruta en tiempo real.</p>
+      <span class="ir">›</span>
+    </article>
+  </div>
+  <div class="flechas">
+    <button aria-label="Anterior" onclick="vitrina.scrollBy({left:-420,behavior:'smooth'})">‹</button>
+    <button aria-label="Siguiente" onclick="vitrina.scrollBy({left:420,behavior:'smooth'})">›</button>
+  </div>
+</section>
+
+<section class="bloque" id="servicios">
+  <div class="cabeza revela">
+    <h2 class="titular">Lo que hacemos. <span class="gris">Tres cosas, muy bien hechas.</span></h2>
+  </div>
+  <div class="rejilla">
+    <article class="pieza grande revela">
+      <div>
+        <h3>Software para restaurantes y negocios con sucursales</h3>
+        <p class="gris">De la orden en la mesa al corte de caja, todas tus sucursales operando como una sola.</p>
+        <a class="enlace" href="#">Conocer más</a>
+      </div>
+      <img src="../../../public/propuestas/tio-beto-app-ticket.webp" alt="" />
+    </article>
+    <article class="pieza revela">
+      <div>
+        <h3>Inventarios y operación</h3>
+        <p class="gris">Sabe qué tienes, dónde está y cuánto te deja.</p>
+      </div>
+      <a class="enlace" href="#">Conocer más</a>
+    </article>
+    <article class="pieza revela">
+      <div>
+        <h3>Presencia digital</h3>
+        <p class="gris">Una página que convierte visitas en clientes.</p>
+      </div>
+      <a class="enlace" href="#">Conocer más</a>
+    </article>
+  </div>
+</section>
+
+<section class="cierre">
+  <div class="marca revela" aria-hidden="true"></div>
+  <h2 class="titular revela">Platiquemos de tu operación.</h2>
+  <div class="acciones revela">
+    <a class="boton" href="#">Agendar consulta</a>
+    <a class="enlace" href="#">Escribir por WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  <div class="dentro">
+    <span>© 2026 BR TECH Digital Systems</span>
+    <span>Aviso de privacidad</span>
+  </div>
+</footer>
+
+<a class="version" id="version" href="#"></a>
+
+<script>
+  // Selector para comparar ambas versiones
+  const oscura = document.documentElement.classList.contains("oscura")
+  const v = document.getElementById("version")
+  v.textContent = oscura ? "Ver versión clara" : "Ver versión oscura"
+  v.href = oscura ? "clara.html" : "oscura.html"
+
+  // Aparición al entrar en pantalla, escalonada por hermanos
+  const io = new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => {
+      if (!e.isIntersecting) return
+      const hermanos = [...e.target.parentElement.querySelectorAll(":scope > .revela")]
+      e.target.style.transitionDelay = Math.max(0, hermanos.indexOf(e.target)) * 90 + "ms"
+      e.target.classList.add("visible")
+      io.unobserve(e.target)
+    })
+  }, { threshold: 0.15 })
+  document.querySelectorAll(".revela").forEach((el) => io.observe(el))
+
+  // Microwow del escenario: el panel se endereza y el celular sube al hacer scroll
+  const marco = document.getElementById("marco")
+  const movil = document.getElementById("movil")
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches
+  function escena() {
+    const r = marco.getBoundingClientRect()
+    const p = Math.min(1, Math.max(0, 1 - (r.top - innerHeight * 0.18) / (innerHeight * 0.7)))
+    const s = 1 - p // 1 al inicio, 0 al asentarse
+    marco.style.transform = `rotateX(${s * 22}deg) scale(${0.9 + p * 0.1}) translateY(${s * 40}px)`
+    movil.style.transform = `translateY(${s * 120}px)`
+    movil.style.opacity = 0.2 + p * 0.8
+  }
+  if (!quieto) {
+    addEventListener("scroll", () => requestAnimationFrame(escena), { passive: true })
+    escena()
+  }
+</script>
+</body>
+</html>

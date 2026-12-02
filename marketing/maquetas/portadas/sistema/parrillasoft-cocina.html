@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>ParrillaSoft · Cocina y mesa (vista conceptual, sin marca de cliente)</title>
+<!-- Pantallas sin marco para componer dentro de fotos de equipos. ?p=cocina (1440×900) o ?p=mesa (390×844). -->
+<style>
+  :root {
+    --naranja: #f97316; --naranja-hondo: #ea580c; --naranja-suave: #fff1e6;
+    --brasa: #2a0f06; --brasa-2: #4a1a08;
+    --tinta: #1c1007; --gris: #6b6258; --linea: #ece7e1; --lienzo: #f7f4f0; --campo: #f3f1ee;
+    --verde: #16a34a; --verde-suave: #e7f6ec;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #000; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; -webkit-font-smoothing: antialiased; color: var(--tinta); }
+  .pant { display: none; } .pant.on { display: flex; }
+  svg.ic { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+  /* ---------- Cocina (escritorio) ---------- */
+  .cocina { width: 1440px; height: 900px; background: var(--lienzo); }
+  .lado { width: 240px; background: radial-gradient(140% 60% at 30% 0%, var(--brasa-2), var(--brasa) 70%); color: #fff; padding: 28px 18px; display: flex; flex-direction: column; gap: 6px; }
+  .logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; margin: 0 8px 26px; }
+  .logo svg { width: 22px; height: 22px; stroke: var(--naranja); }
+  .nav a { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 12px; font-size: 15px; color: rgba(255,255,255,.7); }
+  .nav a.act { background: rgba(249,115,22,.16); color: #ffb37a; font-weight: 600; }
+  .suc-sel { margin-top: auto; background: rgba(255,255,255,.07); border-radius: 14px; padding: 12px 14px; font-size: 13px; color: rgba(255,255,255,.6); }
+  .suc-sel b { display: block; color: #fff; font-size: 15px; margin-top: 2px; }
+  .main { flex: 1; padding: 30px 34px; display: flex; flex-direction: column; gap: 22px; }
+  .top { display: flex; align-items: flex-end; justify-content: space-between; }
+  .top h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.025em; }
+  .top p { color: var(--gris); font-size: 14px; margin-top: 4px; }
+  .pastillas { display: flex; gap: 10px; }
+  .pastilla { display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 999px; padding: 9px 14px; font-size: 14px; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+  .pastilla i { width: 8px; height: 8px; border-radius: 50%; background: var(--naranja); }
+  .pastilla i.v { background: var(--verde); }
+  .tablero { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: auto auto; align-content: start; gap: 16px; min-height: 0; }
+  .comanda { background: #fff; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 24px rgba(42,15,6,.06); }
+  .comanda.urge { box-shadow: 0 0 0 2px var(--naranja), 0 10px 24px rgba(249,115,22,.16); }
+  .comanda header { display: flex; justify-content: space-between; align-items: flex-start; }
+  .comanda h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+  .comanda header p { font-size: 13px; color: var(--gris); margin-top: 2px; }
+  .reloj { font-size: 13px; font-weight: 700; padding: 5px 9px; border-radius: 999px; background: var(--campo); color: var(--gris); }
+  .urge .reloj { background: var(--naranja-suave); color: var(--naranja-hondo); }
+  .platos { list-style: none; margin-top: 16px; display: grid; gap: 10px; }
+  .platos li { display: flex; gap: 10px; font-size: 15.5px; font-weight: 600; }
+  .platos li b { width: 26px; height: 26px; border-radius: 8px; background: var(--campo); display: grid; place-items: center; font-size: 13px; flex: none; }
+  .platos li small { display: block; font-weight: 500; color: var(--gris); font-size: 13px; margin-top: 1px; }
+  .platos li.hecho { color: #a39b92; text-decoration: line-through; }
+  .comanda .accion { margin-top: 18px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 15px; background: var(--naranja); color: #fff; }
+  .comanda .accion.lista { background: var(--verde-suave); color: var(--verde); }
+
+  /* ---------- Mesa (celular) ---------- */
+  .mesa { width: 390px; height: 844px; flex-direction: column; background: radial-gradient(120% 60% at 50% 0%, var(--brasa-2), var(--brasa) 60%, #170703); }
+  .estado { height: 54px; flex: none; background: var(--naranja); display: flex; align-items: center; justify-content: space-between; padding: 4px 30px 0 40px; font-weight: 600; font-size: 17px; }
+  .estado .bat { width: 25px; height: 12px; border-radius: 3.5px; background: var(--tinta); }
+  .cab { color: #fff; padding: 22px 22px 18px; display: flex; align-items: center; gap: 12px; }
+  .cab .atras { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.12); display: grid; place-items: center; }
+  .cab h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+  .cab p { font-size: 13px; color: rgba(255,255,255,.62); margin-top: 2px; }
+  .hoja { flex: 1; background: #fff; border-radius: 30px 30px 0 0; padding: 22px 20px; display: flex; flex-direction: column; }
+  .hoja .eti { font-size: 13px; font-weight: 600; color: var(--gris); }
+  .lineas { list-style: none; margin-top: 12px; display: grid; gap: 10px; }
+  .lineas li { display: flex; align-items: center; gap: 12px; background: var(--campo); border-radius: 16px; padding: 12px 14px; }
+  .lineas .cant { width: 32px; height: 32px; border-radius: 10px; background: #fff; display: grid; place-items: center; font-weight: 800; color: var(--naranja-hondo); }
+  .lineas .nom { flex: 1; font-weight: 700; font-size: 15.5px; } .lineas .nom small { display: block; font-weight: 500; color: var(--gris); font-size: 12.5px; margin-top: 2px; }
+  .lineas .pre { font-weight: 800; font-size: 15px; }
+  .totales { margin-top: auto; border-top: 1px dashed var(--linea); padding-top: 14px; display: grid; gap: 6px; font-size: 14px; color: var(--gris); }
+  .totales div { display: flex; justify-content: space-between; }
+  .totales .gran { color: var(--tinta); font-size: 22px; font-weight: 800; margin-top: 4px; }
+  .enviar { margin-top: 16px; height: 54px; border-radius: 16px; background: var(--naranja); color: #fff; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 700; font-size: 17px; box-shadow: 0 14px 24px -12px rgba(249,115,22,.7); }
+  .home { height: 30px; display: grid; place-items: center; background: #fff; } .home i { width: 134px; height: 5px; border-radius: 3px; background: var(--tinta); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="flama" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="caja" viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="10" rx="2"/><path d="M7 10V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v4M7 15h.01M12 15h.01M17 15h.01"/></symbol>
+  <symbol id="chef" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 9.18 0A4 4 0 0 1 18 13.87V21H6Z"/><path d="M6 17h12"/></symbol>
+  <symbol id="mesas" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="cierre" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+  <symbol id="graf" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
+  <symbol id="atras" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="ok" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="enviar" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+</svg>
+
+<section class="pant cocina" id="cocina">
+  <aside class="lado">
+    <div class="logo"><svg class="ic"><use href="#flama"/></svg>ParrillaSoft</div>
+    <nav class="nav">
+      <a><svg class="ic"><use href="#caja"/></svg>Caja</a>
+      <a><svg class="ic"><use href="#mesas"/></svg>Mesas</a>
+      <a class="act"><svg class="ic"><use href="#chef"/></svg>Cocina</a>
+      <a><svg class="ic"><use href="#cierre"/></svg>Cierre del día</a>
+      <a><svg class="ic"><use href="#graf"/></svg>Sucursales</a>
+    </nav>
+    <div class="suc-sel">Sucursal<b>Centro</b></div>
+  </aside>
+  <div class="main">
+    <div class="top">
+      <div><h1>Comandas en cocina</h1><p>Martes 1 de diciembre · 8:42 p. m.</p></div>
+      <div class="pastillas"><span class="pastilla"><i></i>5 en preparación</span><span class="pastilla"><i class="v"></i>12 entregadas hoy</span></div>
+    </div>
+    <div class="tablero">
+      <article class="comanda urge">
+        <header><div><h2>Mesa 4</h2><p>Mesero: Andrea</p></div><span class="reloj">14 min</span></header>
+        <ul class="platos">
+          <li><b>2</b><div>Arrachera<small>Término medio</small></div></li>
+          <li><b>1</b><div>Queso fundido<small>Con chorizo</small></div></li>
+          <li class="hecho"><b>2</b><div>Frijoles charros</div></li>
+        </ul>
+        <span class="accion"><svg class="ic"><use href="#ok"/></svg>Marcar lista</span>
+      </article>
+      <article class="comanda">
+        <header><div><h2>Mesa 7</h2><p>Mesero: Luis</p></div><span class="reloj">6 min</span></header>
+        <ul class="platos">
+          <li><b>3</b><div>Tacos de costilla</div></li>
+          <li><b>1</b><div>Cebollitas asadas</div></li>
+          <li><b>2</b><div>Agua de horchata</div></li>
+        </ul>
+        <span class="accion"><svg class="ic"><use href="#ok"/></svg>Marcar lista</span>
+      </article>
+      <article class="comanda">
+        <header><div><h2>Para llevar 12</h2><p>Recoge 9:00 p. m.</p></div><span class="reloj">3 min</span></header>
+        <ul class="platos">
+          <li><b>1</b><div>Parrillada para dos<small>Sin cebolla</small></div></li>
+          <li><b>1</b><div>Guacamole</div></li>
+        </ul>
+        <span class="accion"><svg class="ic"><use href="#ok"/></svg>Marcar lista</span>
+      </article>
+      <article class="comanda">
+        <header><div><h2>Mesa 2</h2><p>Mesero: Andrea</p></div><span class="reloj">Lista</span></header>
+        <ul class="platos">
+          <li class="hecho"><b>1</b><div>Rib eye</div></li>
+          <li class="hecho"><b>1</b><div>Papa al carbón</div></li>
+        </ul>
+        <span class="accion lista"><svg class="ic"><use href="#ok"/></svg>Lista para servir</span>
+      </article>
+      <article class="comanda">
+        <header><div><h2>Mesa 9</h2><p>Mesero: Luis</p></div><span class="reloj">2 min</span></header>
+        <ul class="platos">
+          <li><b>2</b><div>Costilla de res<small>Bien cocida</small></div></li>
+          <li><b>2</b><div>Limonada mineral</div></li>
+        </ul>
+        <span class="accion"><svg class="ic"><use href="#ok"/></svg>Marcar lista</span>
+      </article>
+      <article class="comanda">
+        <header><div><h2>Mesa 11</h2><p>Mesero: Andrea</p></div><span class="reloj">1 min</span></header>
+        <ul class="platos">
+          <li><b>1</b><div>Arrachera</div></li>
+          <li><b>1</b><div>Chistorra</div></li>
+        </ul>
+        <span class="accion"><svg class="ic"><use href="#ok"/></svg>Marcar lista</span>
+      </article>
+      <article class="comanda">
+        <header><div><h2>Para llevar 13</h2><p>Recoge 9:15 p. m.</p></div><span class="reloj">Nueva</span></header>
+        <ul class="platos">
+          <li><b>4</b><div>Tacos de arrachera</div></li>
+          <li><b>1</b><div>Salsa de molcajete</div></li>
+        </ul>
+        <span class="accion"><svg class="ic"><use href="#ok"/></svg>Marcar lista</span>
+      </article>
+      <article class="comanda">
+        <header><div><h2>Mesa 5</h2><p>Mesero: Luis</p></div><span class="reloj">Lista</span></header>
+        <ul class="platos">
+          <li class="hecho"><b>2</b><div>Queso fundido</div></li>
+          <li class="hecho"><b>1</b><div>Frijoles charros</div></li>
+        </ul>
+        <span class="accion lista"><svg class="ic"><use href="#ok"/></svg>Lista para servir</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="pant mesa" id="mesa">
+  <div class="estado"><span>9:41</span><span class="bat"></span></div>
+  <div class="cab"><span class="atras"><svg class="ic"><use href="#atras"/></svg></span><div><h1>Mesa 7</h1><p>4 personas · Mesero: Luis</p></div></div>
+  <div class="hoja">
+    <p class="eti">Comanda</p>
+    <ul class="lineas">
+      <li><span class="cant">3</span><span class="nom">Tacos de costilla<small>Tortilla de maíz</small></span><span class="pre">$285</span></li>
+      <li><span class="cant">1</span><span class="nom">Cebollitas asadas</span><span class="pre">$65</span></li>
+      <li><span class="cant">2</span><span class="nom">Agua de horchata<small>Litro</small></span><span class="pre">$110</span></li>
+      <li><span class="cant">1</span><span class="nom">Arrachera<small>Término medio</small></span><span class="pre">$320</span></li>
+    </ul>
+    <div class="totales"><div><span>Subtotal</span><span>$780.00</span></div><div class="gran"><span>Total</span><span>$780.00</span></div></div>
+    <div class="enviar"><svg class="ic"><use href="#enviar"/></svg>Enviar a cocina</div>
+  </div>
+  <div class="home"><i></i></div>
+</section>
+
+<script>
+  const p = new URLSearchParams(location.search).get("p") || "cocina"
+  document.getElementById(p).classList.add("on")
+</script>
+</body>
+</html>

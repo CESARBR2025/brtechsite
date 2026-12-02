@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="es" class="clara">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BR TECH · Portada (maqueta)</title>
+<style>
+  /* ---------- Tokens ---------- */
+  :root {
+    --violeta: #7836e2;
+    --violeta-hondo: #471fa3;
+    --fondo: #ffffff;
+    --lienzo: #f7f6fa;
+    --tarjeta: #ffffff;
+    --texto: #15121f;
+    --texto-2: #6f6a82;
+    --linea: #eae7f1;
+    --nav: rgba(255, 255, 255, 0.72);
+    --sombra: 0 1px 2px rgba(21, 18, 31, 0.04), 0 8px 24px rgba(21, 18, 31, 0.06);
+    --sombra-alta: 0 2px 4px rgba(21, 18, 31, 0.05), 0 24px 48px rgba(21, 18, 31, 0.10);
+    --boton-sec: rgba(21, 18, 31, 0.06);
+    --curva: cubic-bezier(0.22, 1, 0.36, 1);
+    /* Ancho de página (contenido + 24 px de margen por lado), como la tienda de Apple */
+    --ancho: 1240px;
+  }
+  html.oscura {
+    --fondo: #08070d;
+    --lienzo: #08070d;
+    --tarjeta: #13111b;
+    --texto: #f5f3fa;
+    --texto-2: #8a85a0;
+    --linea: rgba(255, 255, 255, 0.07);
+    --nav: rgba(8, 7, 13, 0.7);
+    --sombra: 0 0 0 1px rgba(255, 255, 255, 0.06);
+    --sombra-alta: 0 0 0 1px rgba(255, 255, 255, 0.10), 0 30px 60px rgba(0, 0, 0, 0.5);
+    --boton-sec: rgba(255, 255, 255, 0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.01em;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  /* Títulos: Helvetica Neue (como Apple en sus tarjetas). Texto: SF Pro Text vía -apple-system */
+  :root { --titulos: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .titular { font-family: var(--titulos); font-weight: 700; letter-spacing: -0.015em; }
+  .gris { color: var(--texto-2); }
+
+  /* ---------- Marca: el hexágono recortado del PNG ---------- */
+  .marca {
+    --w: 32px;
+    width: var(--w);
+    height: calc(var(--w) * 172 / 156);
+    background: url("../../../public/LOGO-EMPRESA/logo-brtech-new.png") no-repeat;
+    background-size: calc(var(--w) * 669 / 156) auto;
+    background-position: calc(var(--w) * -62 / 156) calc(var(--w) * -100 / 156);
+    flex: none; position: relative;
+  }
+  /* El centro del PNG es translúcido: se le pone el fondo oscuro del logo */
+  .marca::before {
+    content: ""; position: absolute; inset: 30%; z-index: -1;
+    background: #151127; clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%);
+  }
+  .marca { isolation: isolate; }
+  /* El símbolo </> se dibuja encima: en el PNG es translúcido y se pierde */
+  .marca::after {
+    content: "</>"; position: absolute; inset: 0; display: grid; place-items: center;
+    font: 600 calc(var(--w) * 0.2)/1 -apple-system, sans-serif; letter-spacing: -0.04em;
+    color: #fff; text-shadow: 0 0 calc(var(--w) * 0.08) rgba(178, 123, 255, .9);
+  }
+  .logotipo { display: flex; align-items: center; gap: 10px; }
+  .logotipo b { font-family: var(--titulos); font-weight: 700; font-size: 16px; letter-spacing: 0.06em; }
+
+  /* ---------- Navegación ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--nav);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--linea);
+  }
+  nav .dentro {
+    max-width: 1120px; margin: 0 auto; height: 56px; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  nav ul { display: flex; gap: 32px; list-style: none; font-size: 13px; color: var(--texto-2); }
+  nav ul a:hover { color: var(--texto); }
+  .pildora {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 32px; padding: 0 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 500;
+    background: var(--texto); color: var(--fondo);
+    transition: transform .3s var(--curva), opacity .3s;
+  }
+  .pildora:hover { opacity: .88; }
+
+  /* ---------- Portada ---------- */
+  /* La portada ocupa toda la pantalla: logo, eslogan y botones al centro */
+  .portada {
+    text-align: center; position: relative; overflow: hidden;
+    min-height: calc(100svh - 57px); padding: 0 24px 10vh;
+    /* Logo, eslogan y botones son un solo bloque, centrado ópticamente (un poco arriba del centro) */
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  /* Eslogan y botones van juntos en una sección: se mueven como bloque con --bajo-x / --bajo-y */
+  .portada .bajo {
+    --bajo-x: 20px; --bajo-y: 0px;
+    display: flex; flex-direction: column; align-items: center;
+    position: relative; left: var(--bajo-x); top: var(--bajo-y);
+  }
+  .desliza {
+    position: absolute; left: 50%; bottom: 32px; transform: translateX(-50%);
+    width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+    color: var(--texto-2); animation: aparece 1.4s var(--curva) .8s both;
+  }
+  .desliza svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; animation: flota 2.4s ease-in-out 2.2s infinite; }
+  @keyframes flota { 50% { transform: translateY(5px); } }
+  .portada .marca { --w: 72px; margin: 0 auto 32px; animation: ensamble 1.4s var(--curva) both; }
+  html.oscura .portada::before {
+    /* La única luz de la página: un halo detrás del hexágono */
+    content: ""; position: absolute; left: 50%; top: 40px; width: 720px; height: 520px;
+    transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(120, 54, 226, 0.35), rgba(120, 54, 226, 0) 70%);
+    animation: respira 6s ease-in-out 1.4s infinite;
+    pointer-events: none;
+  }
+  /* Portada: el logo completo es el protagonista, como en el wallpaper */
+  .logo-portada { margin: 0 auto; width: min(430px, 76vw); position: relative; animation: aparece 1.4s var(--curva) both; }
+  .logo-portada img { width: 100%; height: auto; }
+  .eslogan {
+    /* Acompaña al logo sin competir: dos renglones cortos, más angostos que el logo, ligeros y en gris */
+    font-weight: 400; letter-spacing: -0.012em;
+    font-size: clamp(18px, 1.6vw, 23px) !important; line-height: 1.35 !important; white-space: nowrap;
+    color: var(--texto-2) !important; max-width: none !important; margin-top: 44px !important;
+  }
+  @media (max-width: 640px) { .eslogan { white-space: normal; } }
+  .eslogan .fuerte { color: var(--texto); font-weight: 500; }
+  .portada .acciones { margin-top: 30px; gap: 26px; }
+  .portada .boton { height: 40px; padding: 0 20px; font-size: 15px; font-weight: 400; }
+  .portada .enlace { font-size: 16px; font-weight: 400; }
+  .portada .enlace::after { margin-left: 4px; }
+  @keyframes aparece {
+    from { opacity: 0; transform: scale(.96); filter: blur(10px); }
+    to { opacity: 1; transform: none; filter: none; }
+  }
+  .portada h1 span + span { animation-delay: .12s; }
+  .portada p {
+    font-size: 19px; line-height: 1.45; color: var(--texto-2);
+    max-width: 600px; margin: 20px auto 0; position: relative;
+    animation: sube 1.1s var(--curva) .24s both;
+  }
+  .acciones {
+    margin-top: 34px; display: flex; gap: 14px; justify-content: center; align-items: center;
+    animation: sube 1.1s var(--curva) .36s both; position: relative;
+  }
+  .boton {
+    height: 44px; padding: 0 22px; border-radius: 999px;
+    display: inline-flex; align-items: center; font-size: 15px; font-weight: 500;
+    background: var(--texto); color: #fff; border: 1px solid var(--texto);
+    transition: background .3s, color .3s, transform .3s var(--curva);
+  }
+  .boton:hover { background: #2b2738; transform: translateY(-1px); }
+  .boton.secundario { background: transparent; color: var(--texto); }
+  .boton.secundario:hover { background: var(--texto); color: #fff; }
+  .enlace { color: var(--violeta); font-size: 15px; font-weight: 500; }
+  html.oscura .enlace { color: #b27bff; }
+  .enlace::after { content: " ›"; display: inline-block; transition: transform .3s var(--curva); }
+  .enlace:hover::after { transform: translateX(3px); }
+
+  @keyframes ensamble {
+    from { opacity: 0; transform: scale(.82) rotate(-24deg); filter: blur(8px); }
+    to { opacity: 1; transform: none; filter: none; }
+  }
+  @keyframes sube {
+    from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
+    to { opacity: 1; transform: none; filter: none; }
+  }
+  @keyframes respira { 50% { opacity: .55; transform: translateX(-50%) scale(1.06); } }
+  /* ---------- Secciones ---------- */
+  section.bloque { background: var(--lienzo); padding: 88px 0 96px; }
+  html.oscura section.bloque { border-top: 1px solid var(--linea); }
+  .cabeza { max-width: var(--ancho); margin: 0 auto 28px; padding: 0 24px; }
+  .cabeza h2 { font-size: clamp(24px, 2.3vw, 30px); line-height: 1.15; }
+
+  .cabeza h2 .acento { color: #810831; } /* vino, como los títulos de la tienda de Apple */
+
+  /* ---------- Tarjetas (gramática de Apple) ---------- */
+  .carta {
+    position: relative; overflow: hidden; isolation: isolate;
+    border-radius: 18px; padding: 30px 30px 0;
+    box-shadow: var(--sombra); cursor: pointer;
+    transition: transform .5s var(--curva), box-shadow .5s var(--curva);
+  }
+  .carta:hover { transform: translateY(-6px); box-shadow: var(--sombra-alta); }
+  .carta .eti { font-size: 12px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; opacity: .7; position: relative; z-index: 1; }
+  .carta h3 {
+    font-family: var(--titulos); font-weight: 700; letter-spacing: -0.015em;
+    line-height: 1.12; margin-top: 10px; position: relative; z-index: 1;
+  }
+  .carta .dato { font-size: 17px; line-height: 1.38; margin-top: 8px; opacity: .78; position: relative; z-index: 1; max-width: 360px; }
+  .carta .img { position: absolute; z-index: 0; max-width: none; transition: transform .9s var(--curva); }
+  .carta:hover .img { transform: translateY(-12px); }
+  .carta .ir {
+    position: absolute; right: 18px; bottom: 18px; z-index: 2;
+    width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(21, 18, 31, .84); color: #fff;
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    transition: transform .4s var(--curva), background .3s;
+  }
+  .carta .ir.claro { background: rgba(255, 255, 255, .92); color: #15121f; }
+  .carta:hover .ir { transform: scale(1.08); }
+  .ir svg, .icono { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .ir svg { width: 16px; height: 16px; }
+  .sombra-img { filter: drop-shadow(0 30px 40px rgba(21, 18, 31, .25)); }
+
+  .blanco { background: #fff; color: var(--texto); }
+  .noche { background: #151127; color: #f5f3fa; }
+  .lila { background: #f1ebff; color: #2a1660; }
+  .violeta { background: #7836e2; color: #fff; }
+  .hondo { background: #471fa3; color: #fff; }
+
+  /* Lo que hacemos: paneles a todo lo ancho, como la portada de apple.com */
+  .paneles { background: var(--fondo); padding: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .panel {
+    position: relative; overflow: hidden; isolation: isolate;
+    grid-column: span 2; height: 720px; border-radius: 18px;
+    text-align: center; padding: 64px 24px 0;
+  }
+  .panel.media { grid-column: span 1; height: 620px; padding-top: 52px; }
+  .panel .eti { font-size: 14px; font-weight: 600; letter-spacing: .02em; color: var(--texto-2); position: relative; z-index: 2; }
+  .panel h2 {
+    font-family: var(--titulos); font-weight: 700; letter-spacing: -0.02em; line-height: 1.06;
+    font-size: clamp(32px, 4vw, 52px); margin: 8px auto 0; max-width: 980px; text-wrap: balance; position: relative; z-index: 2;
+  }
+  .panel.media h2 { font-size: clamp(28px, 2.8vw, 40px); max-width: 480px; }
+  .panel .sub { text-wrap: balance; font-size: clamp(17px, 1.6vw, 22px); line-height: 1.35; color: var(--texto-2); margin: 12px auto 0; max-width: 620px; position: relative; z-index: 2; }
+  .panel.media .sub { font-size: 18px; max-width: 420px; }
+  .panel .acciones { margin-top: 22px; gap: 22px; animation: none; z-index: 2; }
+  .panel .boton { height: 38px; padding: 0 18px; font-size: 15px; font-weight: 400; }
+  .panel .enlace { font-size: 16px; font-weight: 400; }
+  /* El producto entra subiendo y se enfoca; sangra por abajo del panel */
+  .panel .escena {
+    position: absolute; left: 50%; bottom: var(--sangra, 0px); z-index: 1;
+    transform: translate(-50%, 70px) scale(.96); opacity: 0; filter: blur(6px);
+    transition: transform 1.4s var(--curva) .15s, opacity 1.2s var(--curva) .15s, filter 1.2s var(--curva) .15s;
+  }
+  .panel.visible .escena { transform: translate(-50%, 0); opacity: 1; filter: none; }
+
+  .panel.ruta { background: var(--lienzo); }
+  .ruta .escena { width: min(960px, 86%); height: 420px; }
+  .ruta .web { width: 100%; filter: drop-shadow(0 30px 50px rgba(21, 18, 31, .16)); }
+  .ruta .movil {
+    position: absolute; right: -4%; top: 90px; width: 23%;
+    filter: drop-shadow(0 24px 36px rgba(21, 18, 31, .26));
+    transform: translateY(60px); transition: transform 1.6s var(--curva) .45s;
+  }
+  .panel.visible .ruta .movil, .ruta.visible .movil { transform: none; }
+
+  .panel.sucursal { background: #0b0a10; color: #f5f3fa; }
+  .sucursal .foto { position: absolute; inset: 0; z-index: 0; }
+  .sucursal .foto img {
+    width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%;
+    opacity: .5; filter: blur(3px) saturate(1.15);
+    transform: scale(1.12); transition: transform 2.4s var(--curva);
+  }
+  .sucursal.visible .foto img { transform: none; }
+  .sucursal .foto::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, #0b0a10 0%, rgba(11, 10, 16, .88) 26%, rgba(11, 10, 16, 0) 62%);
+  }
+  .sucursal .escena { width: 300px; --sangra: -250px; }
+  .sucursal .escena img { width: 100%; filter: drop-shadow(0 30px 60px rgba(255, 120, 40, .28)); }
+  .sucursal .eti { color: rgba(245, 243, 250, .6); }
+  .sucursal .sub { color: rgba(245, 243, 250, .72); }
+  .sucursal .boton { background: #f5f3fa; color: #15121f; border-color: #f5f3fa; }
+  .sucursal .boton:hover { background: #fff; }
+  .sucursal .enlace { color: #c9a6ff; }
+  .sucursal .credito { position: absolute; right: 28px; bottom: 22px; z-index: 2; font-size: 12px; color: rgba(245, 243, 250, .6); }
+
+  .panel.presencia { background: #e3eefa; color: #0d2a4d; }
+  .presencia .eti { color: rgba(13, 42, 77, .6); }
+  .presencia .sub { color: rgba(13, 42, 77, .68); }
+  .presencia .escena { width: 84%; --sangra: -100px; }
+  .presencia .navegador { position: relative; right: auto; top: auto; width: 100%; transition: none; }
+
+  .panel.cliente { background: #f1ebff; color: #2a1660; }
+  .cliente .eti { color: rgba(42, 22, 96, .6); }
+  .cliente .sub { color: rgba(42, 22, 96, .66); }
+  .cliente .escena { width: 320px; --sangra: -300px; }
+  .cliente .escena img { width: 100%; filter: drop-shadow(0 24px 36px rgba(42, 22, 96, .22)); }
+  .navegador {
+    position: absolute; z-index: 0; right: -30px; top: 52px; width: 58%;
+    border-radius: 14px 14px 0 0; overflow: hidden; background: #fff;
+    box-shadow: 0 30px 60px rgba(13, 42, 77, .18), 0 0 0 1px rgba(13, 42, 77, .06);
+    transition: transform .9s var(--curva);
+  }
+  .carta:hover .navegador { transform: translateY(-12px); }
+  .navegador .barra { height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #f4f2f8; }
+  .navegador .barra i { width: 10px; height: 10px; border-radius: 50%; background: #dcd7e6; }
+
+  /* Trabajo reciente: color pleno del cliente y el producto que sangra */
+  .vitrina {
+    display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 8px max(24px, calc((100vw - var(--ancho)) / 2 + 24px)) 40px;
+    scrollbar-width: none;
+    scroll-padding-inline: max(24px, calc((100vw - var(--ancho)) / 2 + 24px));
+  }
+  .vitrina::-webkit-scrollbar { display: none; }
+  .vitrina .carta { flex: none; width: 400px; height: 500px; scroll-snap-align: start; }
+  .vitrina .carta h3 { font-size: 28px; }
+  .vitrina .telefono { width: 72%; left: 14%; top: 160px; }
+  .vitrina .laptop { width: 165%; left: 12%; top: 180px; }
+  .verde-noche { background: #163a26; color: #fff; }
+  .crema { background: #f2eee3; color: #1d2a20; }
+  .brasa { background: #5e220b; color: #fff; }
+  .verde-claro { background: #dcefe1; color: #14301f; }
+  .flechas { max-width: var(--ancho); margin: 0 auto; padding: 0 24px; display: flex; justify-content: flex-end; gap: 18px; }
+  /* Flechas del carrusel, como las de la tienda de Apple */
+  .flechas button {
+    width: 36px; height: 36px; border-radius: 50%; border: 0; cursor: pointer;
+    display: grid; place-items: center;
+    background: rgba(210, 210, 215, .64); color: rgba(0, 0, 0, .56);
+    transition: background .2s, color .2s, opacity .2s;
+  }
+  .flechas button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .flechas button:hover:not(:disabled) { background: rgba(223, 223, 227, .7); color: rgba(0, 0, 0, .64); }
+  .flechas button:disabled { cursor: default; background: rgba(210, 210, 215, .32); color: rgba(0, 0, 0, .24); }
+
+  /* Así trabajamos: mosaico en carrusel, colores libres, voz humana */
+  .mosaico {
+    display: grid; grid-auto-flow: column; gap: 20px;
+    grid-template-rows: 240px 240px;
+    grid-template-columns: 400px 313px 313px 400px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    padding: 8px max(24px, calc((100vw - var(--ancho)) / 2 + 24px)) 40px;
+    scroll-padding-inline: max(24px, calc((100vw - var(--ancho)) / 2 + 24px));
+  }
+  .mosaico::-webkit-scrollbar { display: none; }
+  .mosaico .carta { padding: 30px; scroll-snap-align: start; }
+  .mosaico .alta { grid-row: span 2; }
+  .mosaico .alta h3 { font-size: 28px; }
+  .mosaico .alta .dato { font-size: 17px; max-width: 320px; opacity: .85; }
+  .mosaico .chica h3 { font-size: 22px; line-height: 1.2; margin-top: 0; max-width: 250px; }
+  .mosaico .grande-txt h3 { font-size: 30px; line-height: 1.12; margin-top: 8px; max-width: 330px; }
+  .icono { width: 40px; height: 40px; stroke-width: 1.6; margin-bottom: 18px; position: relative; z-index: 1; }
+  .mosaico .ir { background: rgba(255, 255, 255, .94); color: #15121f; }
+  .mosaico .telefono { width: 66%; left: 17%; top: 222px; }
+  /* Imagen generada: el teléfono ocupa todo el lienzo, por eso va más ancho */
+  .mosaico .regalo { width: 89%; left: 5.5%; top: 210px; }
+  /* Recomposición de la imagen generada: se tapa la pantalla y el contenido (logo + sobre) se reduce al 82 %
+     y se sube pegado a la isla, como los AirPods de la referencia de Apple */
+  .regalo-v2 { aspect-ratio: 1024 / 1536; }
+  .regalo-v2 img { width: 100%; display: block; }
+  .regalo-v2 .tapa { position: absolute; left: 12.5%; right: 12.5%; top: 13.3%; bottom: 3%; background: #fdfcfd; }
+  .regalo-v2 .contenido {
+    position: absolute; left: 20.2%; top: 15.4%; width: 59.6%; height: 53.9%;
+    background: url("img/primera-platica-v2.png") no-repeat 50% 85.4% / 137.7% auto;
+  }
+  .mosaico .laptop { width: 150%; left: 8%; top: 230px; }
+  /* La libreta trae su propio fondo amarillo: se ancla abajo y sangra */
+  .carta .escena-baja { width: 100%; left: 0; bottom: 0; }
+  /* iPhone en CSS para la tarjeta amarilla: marco de acero, bisel negro, pantalla blanca, se corta por abajo */
+  .mosaico .sello { width: 74%; left: 13%; top: 238px; }
+  .iphone {
+    width: 100%; aspect-ratio: 9 / 19; border-radius: 52px; padding: 5px;
+    background: linear-gradient(90deg, #8e8d93, #e9e8ec 6%, #c5c4ca 14%, #f4f3f6 50%, #c5c4ca 86%, #e9e8ec 94%, #8e8d93);
+    box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 30px 50px -20px rgba(74, 42, 16, .35);
+    position: relative;
+  }
+  .iphone::before, .iphone::after { content: ""; position: absolute; left: -3px; width: 4px; border-radius: 2px; background: #b9b8be; }
+  .iphone::before { top: 120px; height: 34px; } .iphone::after { top: 168px; height: 52px; }
+  .iphone .pantalla { position: relative; height: 100%; border-radius: 47px; overflow: hidden; background: #fff; border: 6px solid #0b0b0d; }
+  .iphone .isla { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 92px; height: 27px; border-radius: 16px; background: #000; z-index: 2; }
+  .iphone .cerrar { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%; z-index: 2; display: grid; place-items: center; background: rgba(255,255,255,.9); box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 2px 6px rgba(0,0,0,.08); }
+  .iphone .cerrar svg { width: 15px; height: 15px; fill: none; stroke: #1d1d1f; stroke-width: 2; stroke-linecap: round; }
+  .iphone .pantalla img { position: absolute; left: 5%; width: 90%; top: 14px; max-width: none; }
+  .carta:hover .img.escena-baja { transform: translateY(-8px); }
+  /* Equipos reales (foto con pantalla croma + capturas del sistema): sangran por la orilla, como en la tienda de Apple */
+  .carta .equipo { filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .18)); }
+  .vitrina .monitor { width: 150%; left: 9%; top: 196px; }
+  .vitrina .macbook { width: 158%; left: -3%; top: 196px; }
+  .mosaico .ipad { width: 150%; left: -52%; top: 214px; }
+  .carta:hover .img.libreta { transform: translateY(-8px); }
+
+  /* Paleta de juego: colores libres, el violeta no aparece aquí */
+  /* Paleta de "Sólo en Apple. El paquete completo." (fondo y texto tomados de la tienda) */
+  .mantequilla { background: #ffe699; color: #612302; }
+  .ciruela { background: #551164; color: #dbc7f9; }
+  .salvia { background: #a8d5b8; color: #195a4a; }
+  .lavanda { background: #cfc5ef; color: #440d56; }
+  .marino { background: #13478b; color: #c4dbf7; }
+  .cielo { background: #82d7ff; color: #002659; }
+  .hielo { background: #e3eefa; color: #0d2a4d; }
+
+  /* Cierre */
+  .cierre { text-align: center; padding: 120px 24px 130px; background: var(--fondo); }
+  .cierre .marca { --w: 48px; margin: 0 auto 32px; }
+  .cierre h2 { font-size: clamp(32px, 3.6vw, 48px); line-height: 1.08; }
+  .cierre .acciones { animation: none; }
+  footer {
+    border-top: 1px solid var(--linea); background: var(--fondo);
+    font-size: 12px; color: var(--texto-2);
+  }
+  footer .dentro { max-width: var(--ancho); margin: 0 auto; padding: 28px 24px; display: flex; justify-content: space-between; }
+
+  /* ---------- Segunda parte: lo que vende ---------- */
+  .cabeza .bajada { font-size: 17px; line-height: 1.4; color: var(--texto-2); margin-top: 8px; }
+  html { scroll-padding-top: 64px; }
+
+  /* Trabajo reciente: la última tarjeta es la del visitante */
+  .vitrina .siguiente { background: #fff; color: var(--texto); display: block; }
+  .siguiente .eti { color: var(--texto-2); opacity: 1; }
+  .siguiente .dato { color: var(--texto-2); opacity: 1; }
+  .siguiente .hueco {
+    position: absolute; left: 14%; width: 72%; top: 214px; bottom: 0;
+    border: 2px dashed rgba(21, 18, 31, .16); border-bottom: 0; border-radius: 44px 44px 0 0;
+    display: flex; flex-direction: column; padding-top: 52px;
+    transition: transform .9s var(--curva), border-color .4s;
+  }
+  .siguiente .hueco span { height: 12px; border-radius: 6px; background: rgba(21, 18, 31, .06); margin: 0 30px 12px; }
+  .siguiente .hueco span:nth-child(2) { margin-right: 80px; }
+  .siguiente .hueco span:nth-child(3) { margin-right: 120px; }
+  .siguiente .hueco svg {
+    width: 60px; height: 60px; padding: 17px; margin: 36px auto 0; border-radius: 50%;
+    background: var(--texto); color: #fff; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round;
+    box-shadow: 0 12px 30px rgba(21, 18, 31, .25);
+  }
+  .siguiente:hover .hueco { transform: translateY(-12px); border-color: rgba(21, 18, 31, .3); }
+
+  /* ¿Te suena? Tarjetas blancas que se marcan */
+  .dolores {
+    max-width: var(--ancho); margin: 0 auto; padding: 8px 24px 0;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  }
+  .dolor {
+    all: unset; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; box-sizing: border-box; position: relative; cursor: pointer;
+    background: #fff; border-radius: 18px; padding: 28px 28px 72px; min-height: 236px;
+    box-shadow: var(--sombra); color: var(--texto);
+    transition: transform .5s var(--curva), box-shadow .5s var(--curva), background .3s;
+  }
+  .dolor:hover, .dolor.visible:hover { transform: translateY(-4px); box-shadow: var(--sombra-alta); }
+  .dolor:focus-visible { outline: 2px solid var(--violeta); outline-offset: 3px; }
+  .dolor .icono { width: 30px; height: 30px; color: var(--texto); margin-bottom: 18px; }
+  .dolor strong { display: block; font-family: var(--titulos); font-weight: 700; font-size: 21px; line-height: 1.2; letter-spacing: -0.015em; max-width: 300px; }
+  .dolor > span { display: block; font-size: 16px; line-height: 1.4; color: var(--texto-2); margin-top: 8px; max-width: 300px; }
+  .marca-check {
+    position: absolute; right: 18px; bottom: 18px; width: 36px; height: 36px; border-radius: 50%;
+    display: grid; place-items: center; background: rgba(21, 18, 31, .06); color: var(--texto);
+    transition: background .3s, color .3s, transform .4s var(--curva);
+  }
+  .marca-check svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .marca-check .palomita { display: none; }
+  .dolor[aria-pressed="true"] { background: #fbf9ff; box-shadow: 0 0 0 2px var(--violeta), var(--sombra-alta); }
+  .dolor[aria-pressed="true"] .marca-check { background: var(--violeta); color: #fff; transform: scale(1.08); }
+  .dolor[aria-pressed="true"] .mas { display: none; }
+  .dolor[aria-pressed="true"] .palomita { display: inline; }
+  .veredicto {
+    max-width: calc(var(--ancho) - 48px); margin: 28px auto 0; padding: 20px 20px 20px 28px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    background: #fff; border-radius: 18px; box-shadow: var(--sombra);
+  }
+  .veredicto p { font-size: 17px; line-height: 1.4; color: var(--texto-2); }
+  .veredicto p b { color: var(--texto); font-weight: 600; }
+  .veredicto .boton { flex: none; height: 40px; font-weight: 400; }
+  .veredicto .boton[aria-disabled="true"] { opacity: .32; pointer-events: none; }
+  /* La acción que vende: único botón morado de la página */
+  .veredicto .boton[aria-disabled="false"] { background: var(--violeta); border-color: var(--violeta); }
+  .veredicto .boton[aria-disabled="false"]:hover { background: var(--violeta-hondo); border-color: var(--violeta-hondo); }
+
+  /* Lo dicen ellos */
+  .cita {
+    position: relative; overflow: hidden; isolation: isolate; border-radius: 18px;
+    background: #0b0a10; color: #f5f3fa; padding: 64px 64px 56px; min-height: 460px;
+  }
+  .cita .foto { position: absolute; inset: 0; z-index: -1; }
+  .cita .foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; opacity: .9; filter: saturate(1.1); }
+  .cita .foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0b0a10 0%, rgba(11, 10, 16, .86) 42%, rgba(11, 10, 16, .05) 100%); }
+  .cita .eti { font-size: 12px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: #ff9b5c; }
+  .cita blockquote {
+    font-family: var(--titulos); font-weight: 700; font-size: clamp(26px, 2.8vw, 36px); line-height: 1.16;
+    letter-spacing: -0.02em; max-width: 640px; margin-top: 18px; text-wrap: balance;
+  }
+  .pendiente {
+    display: table; margin-bottom: 14px; padding: 4px 10px; border-radius: 999px;
+    border: 1px dashed rgba(255, 184, 107, .7); color: #ffb86b;
+    font: 600 11px/1.4 -apple-system, sans-serif; letter-spacing: .06em; text-transform: uppercase;
+  }
+  .cita figcaption { display: flex; align-items: center; gap: 14px; margin-top: 32px; font-size: 14px; line-height: 1.4; color: rgba(245, 243, 250, .66); }
+  .cita figcaption b { color: #fff; font-weight: 600; }
+  /* Logo de cliente: sello blanco, el logo trae fondo claro */
+  .logo-cliente { display: inline-flex; align-items: center; justify-content: center; background: #fff; border-radius: 12px; padding: 6px 10px; box-shadow: 0 6px 18px rgba(0, 0, 0, .18); flex: none; }
+  .logo-cliente img { height: 40px; width: auto; display: block; }
+  .carta-logo { position: absolute; top: 26px; right: 26px; z-index: 2; padding: 5px 8px; border-radius: 10px; }
+  .carta-logo img { height: 36px; }
+  .sello-cliente {
+    position: absolute; left: 24px; top: 24px; z-index: 3; display: flex; align-items: center; gap: 12px; text-align: left;
+    padding: 10px 16px 10px 10px; border-radius: 18px; background: rgba(11, 10, 16, .55);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 0 0 1px rgba(255, 255, 255, .08);
+    font-size: 13px; line-height: 1.35; color: rgba(245, 243, 250, .7);
+  }
+  .sello-cliente b { color: #fff; font-weight: 600; font-size: 14px; }
+  /* Sello sobre panel claro y logo con forma propia (óvalo de Tío Beto: sin caja blanca) */
+  .sello-cliente.claro { background: rgba(255, 255, 255, .72); color: var(--texto-2); box-shadow: 0 0 0 1px rgba(21, 18, 31, .06), 0 8px 24px rgba(21, 18, 31, .08); }
+  .sello-cliente.claro b { color: var(--texto); }
+  .logo-cliente.ovalo { background: none; box-shadow: none; padding: 0; }
+  .logo-cliente.ovalo img { filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .18)); }
+  .sello-cliente .logo-cliente.ovalo img { height: 52px; }
+  .carta-logo.ovalo { top: 20px; right: 20px; }
+  .carta-logo.ovalo img { height: 40px; }
+  .sello-cliente .logo-cliente img { height: 46px; }
+  .iniciales { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #2a2536; color: #fff; font-weight: 600; font-size: 14px; }
+  .cita .enlace { display: inline-block; margin-top: 28px; color: #c9a6ff; font-weight: 400; }
+
+  /* Preguntas */
+  .preguntas .lista { background: #fff; border-radius: 18px; box-shadow: var(--sombra); overflow: hidden; }
+  .preguntas details + details { border-top: 1px solid var(--linea); }
+  .preguntas summary {
+    list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    padding: 24px 28px; font-size: 19px; font-weight: 600; letter-spacing: -0.012em;
+  }
+  .preguntas summary::-webkit-details-marker { display: none; }
+  .preguntas summary i {
+    flex: none; position: relative; width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(21, 18, 31, .06); transition: transform .4s var(--curva), background .3s;
+  }
+  .preguntas summary i::before, .preguntas summary i::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; border-radius: 1px;
+    background: var(--texto); transform: translate(-50%, -50%);
+  }
+  .preguntas summary i::after { transform: translate(-50%, -50%) rotate(90deg); }
+  .preguntas details[open] summary i { transform: rotate(45deg); background: rgba(21, 18, 31, .1); }
+  .preguntas details p { padding: 0 28px 26px; max-width: 760px; font-size: 17px; line-height: 1.5; color: var(--texto-2); }
+
+  /* Cierre: tres caminos del mismo peso */
+  .cierre .bajada { font-size: 19px; line-height: 1.4; color: var(--texto-2); margin: 14px auto 0; }
+  .caminos { max-width: 1000px; margin: 44px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: left; }
+  .camino {
+    display: flex; flex-direction: column; min-height: 230px; padding: 28px; border-radius: 18px;
+    background: var(--lienzo); transition: transform .5s var(--curva), box-shadow .5s var(--curva);
+  }
+  .camino:hover, .camino.visible:hover { transform: translateY(-4px); box-shadow: var(--sombra-alta); }
+  .camino .icono { width: 34px; height: 34px; color: var(--texto); margin-bottom: 20px; }
+  .camino .icono.lleno { fill: currentColor; stroke: none; }
+  .camino .eti { font-size: 12px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; opacity: .6; }
+  .camino h3 { font-family: var(--titulos); font-weight: 700; font-size: 22px; line-height: 1.2; letter-spacing: -0.015em; margin-top: 6px; }
+  .camino .enlace { margin-top: auto; padding-top: 18px; font-weight: 400; }
+  .camino.whatsapp { background: #e6f7ec; color: #0b3d22; }
+  .camino.whatsapp .icono { color: #1fa855; }
+  .camino.whatsapp .enlace { color: #0f7a3d; }
+  .cierre .horario { margin-top: 32px; font-size: 13px; color: var(--texto-2); }
+
+  footer .dentro { display: block; }
+  footer .notas { padding-bottom: 16px; line-height: 1.5; max-width: 760px; }
+  footer .pie { display: flex; justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--linea); }
+  .chica h3 sup { font-size: .5em; margin-left: 2px; }
+
+  /* Habla con César: siempre a un toque */
+  .especialista { position: fixed; right: 24px; bottom: 24px; z-index: 30; display: flex; align-items: center; gap: 12px; }
+  .especialista .cara {
+    position: relative; width: 60px; height: 60px; border-radius: 50%;
+    box-shadow: 0 0 0 3px #fff, 0 10px 30px rgba(21, 18, 31, .22);
+    transition: transform .4s var(--curva);
+  }
+  .especialista .cara img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+  .especialista .cara i { position: absolute; right: 1px; bottom: 1px; width: 14px; height: 14px; border-radius: 50%; background: #25d366; box-shadow: 0 0 0 2.5px #fff; }
+  .especialista .globo {
+    padding: 10px 16px; border-radius: 999px; background: rgba(255, 255, 255, .94); white-space: nowrap;
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    font-size: 14px; color: var(--texto-2); box-shadow: 0 8px 24px rgba(21, 18, 31, .14);
+    opacity: 0; transform: translateX(10px); pointer-events: none;
+    transition: opacity .4s var(--curva), transform .5s var(--curva);
+  }
+  .especialista .globo b { color: var(--texto); font-weight: 600; }
+  .especialista:hover .globo, .especialista:focus-visible .globo, .especialista.asoma .globo { opacity: 1; transform: none; }
+  .especialista:hover .cara { transform: scale(1.06); }
+
+  /* Aparición al hacer scroll */
+  .revela { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--curva), transform 1s var(--curva); }
+  .revela.visible { opacity: 1; transform: none; }
+
+  /* Selector de versión (solo para comparar) */
+  .version {
+    position: fixed; left: 20px; bottom: 20px; z-index: 20;
+    font-size: 12px; padding: 8px 14px; border-radius: 999px;
+    background: var(--texto); color: var(--fondo); opacity: .85;
+  }
+
+  @media (max-width: 760px) {
+    nav ul { display: none; }
+    .portada { padding-top: 80px; }
+    .portada p { font-size: 18px; }
+    .acciones { flex-direction: column; gap: 18px; }
+    .paneles { grid-template-columns: 1fr; padding: 10px; gap: 10px; }
+    .panel, .panel.media { grid-column: auto; height: 600px; padding-top: 48px; }
+    .ruta .escena { width: 118%; height: 300px; }
+    .ruta .movil { top: 40px; right: 6%; width: 30%; }
+    .presencia .escena { width: 96%; --sangra: 0px; }
+    .cliente .escena { width: 230px; --sangra: -150px; }
+    .sucursal .escena { width: 220px; --sangra: -215px; }
+    .sucursal .credito { right: 0; left: 0; bottom: auto; top: 18px; }
+    .sello-cliente { left: 14px; right: 14px; top: 14px; padding: 8px 12px 8px 8px; }
+    .sello-cliente .logo-cliente img, .sello-cliente .logo-cliente.ovalo img { height: 40px; }
+    .panel:has(.sello-cliente) { padding-top: 104px; height: 660px; }
+    .mosaico { grid-template-columns: 84vw 80vw 80vw 84vw; }
+    .navegador { top: auto; bottom: 0; width: 92%; }
+    .vitrina .carta { width: 82vw; height: 540px; }
+    .dolores { grid-template-columns: 1fr; gap: 12px; }
+    .dolor { min-height: 0; padding-bottom: 64px; }
+    .veredicto { flex-direction: column; align-items: stretch; margin-inline: 24px; padding: 20px; }
+    .veredicto .boton { justify-content: center; }
+    .cita { padding: 40px 24px 36px; min-height: 0; }
+    .cita .foto::after { background: linear-gradient(180deg, rgba(11, 10, 16, .92) 0%, rgba(11, 10, 16, .82) 100%); }
+    .preguntas summary { padding: 20px; font-size: 17px; }
+    .preguntas details p { padding: 0 20px 22px; font-size: 16px; }
+    .caminos { grid-template-columns: 1fr; gap: 12px; }
+    .camino { min-height: 0; }
+    .especialista { right: 16px; bottom: 16px; }
+    .especialista .cara { width: 54px; height: 54px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before { animation: none !important; transition: none !important; }
+    .revela { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="dentro">
+    <a class="logotipo" href="#"><img src="img/brtech-horizontal-oscuro.svg" alt="BR TECH Digital Systems" style="height:30px;width:auto" /></a>
+    <ul>
+      <li><a href="#trabajo">Trabajo</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#metodo">Método</a></li>
+      <li><a href="#preguntas">Preguntas</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a class="pildora" href="#contacto">Agendar consulta</a>
+  </div>
+</nav>
+
+<header class="portada">
+  <h1 class="logo-portada"><img src="img/brtech-horizontal-oscuro.svg" alt="BR TECH Digital Systems" /></h1>
+  <section class="bajo" aria-label="Eslogan y acciones">
+    <p class="eslogan"><span class="fuerte">Tu negocio es diferente.</span> Tu software también debería serlo.</p>
+    <div class="acciones">
+      <a class="boton" href="#">Contáctanos</a>
+      <a class="enlace" href="#servicios">Lo que hacemos</a>
+    </div>
+  </section>
+  <a class="desliza" href="#servicios" aria-label="Seguir bajando"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></a>
+</header>
+
+<section class="paneles" id="servicios" aria-label="Lo que hacemos">
+  <article class="panel ruta">
+    <p class="eti">Operación en ruta e inventarios</p>
+    <h2>Tu operación, a la vista.</h2>
+    <p class="sub">Tu repartidor cobra en la tienda y tú ves la venta al instante, estés donde estés.</p>
+    <div class="acciones">
+      <a class="boton" href="#">Más información</a>
+      <a class="enlace" href="#trabajo">Ver el caso</a>
+    </div>
+    <div class="escena">
+      <img class="web" src="img/sistema/web-8.webp" alt="Panel de ventas y finanzas de Cesmar Soft" />
+      <img class="movil" src="img/sistema/app-3.webp" alt="App de venta en ruta de Cesmar Soft" />
+    </div>
+    <!-- Cliente con autorización para mostrar su logo (2026-12-02) -->
+    <div class="sello-cliente claro">
+      <span class="logo-cliente ovalo"><img src="img/clientes/tio-beto.webp" alt="Tío Beto, productos de maíz" /></span>
+      <span><b>Tío Beto</b><br />su distribuidora estrena Cesmar Soft muy pronto</span>
+    </div>
+  </article>
+
+  <article class="panel sucursal">
+    <div class="foto"><img src="../../../public/clientes/parrilla-nortena/sistema-en-piso.webp" alt="ParrillaSoft en el piso de Parrilla Norteña" /></div>
+    <p class="eti">Restaurantes y sucursales</p>
+    <h2>Todas tus sucursales, una sola operación.</h2>
+    <p class="sub">Cobra en la caja, manda el pedido a cocina y revisa el cierre de cada sucursal desde tu celular.</p>
+    <div class="acciones">
+      <a class="boton" href="#">Más información</a>
+      <a class="enlace" href="#trabajo">Ver el caso</a>
+    </div>
+    <div class="escena"><img src="img/sistema/parrillasoft.webp" alt="Resumen de sucursales en ParrillaSoft" /></div>
+    <!-- Cliente con autorización para mostrar su logo (2026-12-02) -->
+    <div class="sello-cliente">
+      <span class="logo-cliente"><img src="../../../public/clientes/parrilla-nortena/logo-arracheras.png" alt="Parrilla Norteña" /></span>
+      <span><b>Parrilla Norteña</b><br />opera sus sucursales con ParrillaSoft</span>
+    </div>
+  </article>
+
+  <article class="panel media presencia">
+    <p class="eti">Presencia digital</p>
+    <h2>Tu negocio, abierto las 24 horas.</h2>
+    <p class="sub">Te encuentran en Google, conocen lo que haces y te escriben por WhatsApp con un toque.</p>
+    <div class="acciones">
+      <a class="enlace" href="#">Más información</a>
+    </div>
+    <div class="escena"><div class="navegador"><div class="barra"><i></i><i></i><i></i></div><img src="img/sitio-portada.png" alt="Portada de un sitio hecho por BR TECH" /></div></div>
+  </article>
+
+  <article class="panel media cliente">
+    <p class="eti">Experiencia del cliente</p>
+    <h2>Tu cliente se lleva tu marca.</h2>
+    <p class="sub">Recibe su ticket en el celular, paga desde su banco y vuelve a escribirte cuando te necesite.</p>
+    <div class="acciones">
+      <a class="enlace" href="#">Más información</a>
+    </div>
+    <div class="escena"><img src="img/sistema/app-4.webp" alt="Ticket digital en el celular" /></div>
+  </article>
+</section>
+
+<section class="bloque" id="trabajo">
+  <div class="cabeza revela">
+    <h2 class="titular"><span class="acento">Trabajo reciente.</span> <span class="gris">Hecho a la medida de quien lo usa.</span></h2>
+  </div>
+  <div class="vitrina" id="vitrina">
+    <article class="carta verde-noche revela">
+      <span class="logo-cliente carta-logo ovalo"><img src="img/clientes/tio-beto.webp" alt="Tío Beto" /></span>
+      <p class="eti">Próximamente · Cesmar Soft</p>
+      <h3>Ruta del día</h3>
+      <p class="dato">Cada parada en orden, y el repartidor sabe qué sigue.</p>
+      <img class="img telefono" src="img/sistema/app-1.webp" alt="" />
+      <span class="ir claro"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span>
+    </article>
+    <article class="carta crema revela">
+      <span class="logo-cliente carta-logo ovalo"><img src="img/clientes/tio-beto.webp" alt="Tío Beto" /></span>
+      <p class="eti">Próximamente · Cesmar Soft</p>
+      <h3>Camionetas en tiempo real</h3>
+      <p class="dato">Dónde va cada unidad y cuánto lleva vendido.</p>
+      <img class="img equipo monitor" src="img/dispositivos/monitor-camionetas.webp" alt="" />
+      <span class="ir"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span>
+    </article>
+    <article class="carta brasa revela">
+      <span class="logo-cliente carta-logo"><img src="../../../public/clientes/parrilla-nortena/logo-arracheras.png" alt="Parrilla Norteña" /></span>
+      <p class="eti">En operación · ParrillaSoft</p>
+      <h3>Parrilla Norteña</h3>
+      <p class="dato">Caja, cocina y cierre de sus sucursales.</p>
+      <img class="img equipo macbook" src="img/dispositivos/macbook-cocina.webp" alt="" />
+      <span class="ir claro"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span>
+    </article>
+    <article class="carta verde-claro revela">
+      <span class="logo-cliente carta-logo ovalo"><img src="img/clientes/tio-beto.webp" alt="Tío Beto" /></span>
+      <p class="eti">Próximamente · Cesmar Soft</p>
+      <h3>Llegada al comercio</h3>
+      <p class="dato">Escanea el código de la tienda y la visita queda confirmada.</p>
+      <img class="img telefono" src="img/sistema/app-2.webp" alt="" />
+      <span class="ir"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span>
+    </article>
+    <!-- Cierre del carrusel: la siguiente tarjeta es la del visitante -->
+    <a class="carta siguiente revela" href="#contacto">
+      <p class="eti">Tu proyecto</p>
+      <h3>¿Tu negocio es el siguiente?</h3>
+      <p class="dato">Cuéntanos qué te quita tiempo hoy. La primera plática no tiene costo.</p>
+      <div class="hueco" aria-hidden="true">
+        <span></span><span></span><span></span>
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </div>
+      <span class="ir"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span>
+    </a>
+  </div>
+  <div class="flechas" data-carrusel="vitrina">
+    <button aria-label="Anterior" data-dir="-1"><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button>
+    <button aria-label="Siguiente" data-dir="1"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button>
+  </div>
+</section>
+
+<!-- ¿Te suena? Autodiagnóstico: el visitante marca lo que vive y el WhatsApp sale ya redactado -->
+<section class="bloque suena" id="suena">
+  <div class="cabeza revela">
+    <h2 class="titular"><span class="acento">¿Te suena?</span> <span class="gris">Lo que más nos cuentan.</span></h2>
+    <p class="bajada">Toca lo que te pasa hoy y te decimos por dónde empezar.</p>
+  </div>
+  <div class="dolores" id="dolores">
+    <button class="dolor revela" type="button" aria-pressed="false" data-mensaje="el corte de caja no cuadra">
+      <svg class="icono" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h4"/></svg>
+      <strong>El corte de caja no cuadra.</strong>
+      <span>Cada venta queda registrada y el corte sale solo al cerrar el día.</span>
+      <i class="marca-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="mas" d="M12 5v14M5 12h14"/><path class="palomita" d="m5 12.5 4.5 4.5L19 7.5"/></svg></i>
+    </button>
+    <button class="dolor revela" type="button" aria-pressed="false" data-mensaje="me entero tarde de que se acabó un producto">
+      <svg class="icono" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>
+      <strong>Me entero de que se acabó algo cuando el cliente lo pide.</strong>
+      <span>El sistema te avisa antes de que se acabe.</span>
+      <i class="marca-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="mas" d="M12 5v14M5 12h14"/><path class="palomita" d="m5 12.5 4.5 4.5L19 7.5"/></svg></i>
+    </button>
+    <button class="dolor revela" type="button" aria-pressed="false" data-mensaje="mi operación vive en WhatsApp, Excel y libretas">
+      <svg class="icono" viewBox="0 0 24 24"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2Z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg>
+      <strong>Mi operación vive en WhatsApp, Excel y libretas.</strong>
+      <span>Todo en un solo lugar, y lo consultas desde tu celular.</span>
+      <i class="marca-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="mas" d="M12 5v14M5 12h14"/><path class="palomita" d="m5 12.5 4.5 4.5L19 7.5"/></svg></i>
+    </button>
+    <button class="dolor revela" type="button" aria-pressed="false" data-mensaje="si yo no estoy, el negocio no avanza">
+      <svg class="icono" viewBox="0 0 24 24"><circle cx="10" cy="8" r="5"/><path d="M2 21a8 8 0 0 1 12.9-6.3M17 17l5 5M22 17l-5 5"/></svg>
+      <strong>Si yo no estoy, el negocio no avanza.</strong>
+      <span>Tu equipo sabe qué sigue y tú lo ves desde donde estés.</span>
+      <i class="marca-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="mas" d="M12 5v14M5 12h14"/><path class="palomita" d="m5 12.5 4.5 4.5L19 7.5"/></svg></i>
+    </button>
+    <button class="dolor revela" type="button" aria-pressed="false" data-mensaje="se pierde producto y nadie responde por él">
+      <svg class="icono" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m9.5 10.5 5 5M14.5 10.5l-5 5"/></svg>
+      <strong>Se pierde producto y nadie responde por él.</strong>
+      <span>Cada movimiento queda con nombre, fecha y hora.</span>
+      <i class="marca-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="mas" d="M12 5v14M5 12h14"/><path class="palomita" d="m5 12.5 4.5 4.5L19 7.5"/></svg></i>
+    </button>
+    <button class="dolor revela" type="button" aria-pressed="false" data-mensaje="no sé cuánto gano realmente">
+      <svg class="icono" viewBox="0 0 24 24"><path d="m22 17-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/></svg>
+      <strong>Vendo, pero no sé cuánto gano realmente.</strong>
+      <span>Ventas, gastos y ganancia, a la vista cada día.</span>
+      <i class="marca-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="mas" d="M12 5v14M5 12h14"/><path class="palomita" d="m5 12.5 4.5 4.5L19 7.5"/></svg></i>
+    </button>
+  </div>
+  <div class="veredicto" id="veredicto" aria-live="polite">
+    <p id="veredicto-texto">Marca lo que te pase. No hay respuestas incorrectas.</p>
+    <a class="boton" id="veredicto-boton" href="#" target="_blank" rel="noopener">Cuéntanoslo por WhatsApp</a>
+  </div>
+</section>
+
+<section class="bloque" id="metodo">
+  <div class="cabeza revela">
+    <h2 class="titular"><span class="acento">Solo en BR TECH.</span> <span class="gris">Sin sorpresas, de principio a fin.</span></h2>
+  </div>
+  <div class="mosaico" id="mosaico">
+    <article class="carta mantequilla alta revela">
+      <p class="eti">Primera plática · Sin costo</p>
+      <h3>Cuéntanos cómo trabajas.</h3>
+      <p class="dato">Nos metemos en tu negocio para entender quién hace qué, dónde se atora y qué te está costando. Sin compromiso.</p>
+      <!-- Como "Ponle tu sello." de Apple: iPhone dibujado en CSS y el logo 3D saliendo de un sobre de regalo -->
+      <div class="img sello" aria-hidden="true">
+        <div class="iphone"><div class="pantalla">
+          <span class="isla"></span>
+          <span class="cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+          <img src="img/sello/sello.webp" alt="" />
+        </div></div>
+      </div>
+      <span class="ir"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+    </article>
+    <article class="carta ciruela chica revela">
+      <svg class="icono" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      <h3>Antes de construir, te mostramos cómo se verá.</h3>
+      <span class="ir"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+    </article>
+    <article class="carta lavanda chica revela">
+      <svg class="icono" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <h3>Capacitamos a tu equipo en tu propio negocio.</h3>
+      <span class="ir"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+    </article>
+    <article class="carta salvia chica revela">
+      <svg class="icono" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>
+      <h3>Pagas por etapas, conforme lo ves funcionando.</h3>
+      <span class="ir"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+    </article>
+    <article class="carta marino chica revela">
+      <svg class="icono" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <h3>Seis meses de soporte incluidos, a un mensaje de distancia.<sup>1</sup></h3>
+      <span class="ir"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+    </article>
+    <article class="carta cielo alta grande-txt revela">
+      <h3>Tu sistema, trabajando en tu negocio real desde el primer día.</h3>
+      <img class="img equipo ipad" src="img/dispositivos/ipad-cierre.webp" alt="" />
+      <span class="ir"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+    </article>
+  </div>
+  <div class="flechas" data-carrusel="mosaico">
+    <button aria-label="Anterior" data-dir="-1"><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button>
+    <button aria-label="Siguiente" data-dir="1"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button>
+  </div>
+</section>
+
+<!-- Lo dicen ellos: solo con la cita real del cliente (no inventamos palabras) -->
+<section class="bloque testimonio" id="testimonio">
+  <div class="cabeza revela">
+    <h2 class="titular"><span class="acento">Lo dicen ellos.</span> <span class="gris">Quien ya trabaja con nosotros.</span></h2>
+  </div>
+  <div class="cabeza">
+    <figure class="cita revela">
+      <div class="foto"><img src="../../../public/clientes/parrilla-nortena/galeria-caja-sucursal.webp" alt="" /></div>
+      <p class="eti">Parrilla Norteña · Sucursal Club Punta Nogal</p>
+      <blockquote>
+        <span class="pendiente">Pendiente</span>
+        “Aquí va, palabra por palabra, lo que nos diga el encargado de la sucursal.”
+      </blockquote>
+      <figcaption>
+        <span class="logo-cliente"><img src="../../../public/clientes/parrilla-nortena/logo-arracheras.png" alt="Parrilla Norteña" /></span>
+        <span><b>Nombre del encargado</b><br />Parrilla Norteña · Club Punta Nogal</span>
+      </figcaption>
+      <a class="enlace" href="https://maps.google.com/?cid=3807320804895732616" target="_blank" rel="noopener">Ver nuestras reseñas en Google</a>
+    </figure>
+  </div>
+</section>
+
+<!-- Preguntas: las mismas del sitio actual, en acordeón con + -->
+<section class="bloque preguntas" id="preguntas">
+  <div class="cabeza revela">
+    <h2 class="titular"><span class="acento">Preguntas.</span> <span class="gris">Todo claro antes de empezar.</span></h2>
+  </div>
+  <div class="cabeza">
+    <div class="lista revela">
+      <details open>
+        <summary>¿Cuánto cuesta un proyecto?<i aria-hidden="true"></i></summary>
+        <p>Depende de cómo opera tu negocio: cada sistema se cotiza a la medida. La cotización es gratuita y sin compromiso, y te la mandamos en 48 horas.</p>
+      </details>
+      <details>
+        <summary>¿Cuánto tiempo toma?<i aria-hidden="true"></i></summary>
+        <p>Entre 30 y 60 días en la mayoría de los proyectos. El plazo exacto depende del alcance y de qué tan rápido tu equipo valide cada avance.</p>
+      </details>
+      <details>
+        <summary>¿Necesito saber de tecnología?<i aria-hidden="true"></i></summary>
+        <p>No. Nosotros nos encargamos de toda la parte técnica y capacitamos a tu equipo para que use el sistema con confianza desde el primer día.</p>
+      </details>
+      <details>
+        <summary>¿Qué pasa cuando terminan?<i aria-hidden="true"></i></summary>
+        <p>Cada proyecto incluye 6 meses de soporte. Después puedes contratar un plan de soporte continuo o seguir con tu propio equipo.</p>
+      </details>
+      <details>
+        <summary>¿Garantizan los resultados?<i aria-hidden="true"></i></summary>
+        <p>Garantizamos un sistema que funciona como se acordó y que resuelve el problema que definimos juntos. Los resultados de negocio se construyen en conjunto: te acompañamos para que el sistema se aproveche a fondo.</p>
+      </details>
+      <details>
+        <summary>¿En qué horario me atienden?<i aria-hidden="true"></i></summary>
+        <p>De lunes a viernes, de 9:00 a 18:00. Para operaciones críticas hay un plan con atención a emergencias.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="cierre" id="contacto">
+  <div class="marca revela" aria-hidden="true"></div>
+  <h2 class="titular revela">Platiquemos de tu operación.</h2>
+  <p class="bajada revela">Elige cómo prefieres empezar. Te respondemos en menos de 24 horas.</p>
+  <div class="caminos">
+    <a class="camino whatsapp revela" href="https://wa.me/524272011625?text=Hola%2C%20me%20interesa%20una%20consulta%20para%20mi%20negocio." target="_blank" rel="noopener">
+      <svg class="icono lleno" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      <p class="eti">Lo más rápido</p>
+      <h3>Escríbenos por WhatsApp.</h3>
+      <span class="enlace">427 201 1625</span>
+    </a>
+    <a class="camino revela" href="#">
+      <svg class="icono" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+      <p class="eti">Sin costo</p>
+      <h3>Agenda una consulta.</h3>
+      <span class="enlace">Elige el día</span>
+    </a>
+    <a class="camino revela" href="#trabajo">
+      <svg class="icono" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      <p class="eti">Sin prisa</p>
+      <h3>Mira el trabajo reciente.</h3>
+      <span class="enlace">Ver los casos</span>
+    </a>
+  </div>
+  <p class="horario revela">Lunes a viernes, 9:00 a 18:00 · San Juan del Río, Querétaro</p>
+</section>
+
+<footer>
+  <div class="dentro">
+    <p class="notas">1. El soporte incluido cubre 6 meses a partir de la entrega, en horario comercial. Las operaciones críticas pueden contratar atención a emergencias.</p>
+    <div class="pie">
+      <span>© 2026 BR TECH Digital Systems</span>
+      <span>Aviso de privacidad</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Habla con César: una persona real a un toque, como la especialista de la tienda de Apple -->
+<a class="especialista" href="https://wa.me/524272011625?text=Hola%20C%C3%A9sar%2C%20vi%20su%20sitio%20y%20me%20gustar%C3%ADa%20platicar%20sobre%20mi%20negocio." target="_blank" rel="noopener" aria-label="Habla con César por WhatsApp">
+  <span class="globo"><b>¿Platicamos?</b> Habla con César</span>
+  <span class="cara"><img src="img/cesar.png" alt="" /><i></i></span>
+</a>
+
+<a class="version" id="version" href="#"></a>
+
+<script>
+  // Selector para comparar ambas versiones
+  const oscura = document.documentElement.classList.contains("oscura")
+  const v = document.getElementById("version")
+  v.textContent = oscura ? "Ver versión clara" : "Ver versión oscura"
+  v.href = oscura ? "clara.html" : "oscura.html"
+
+  // Modo captura (?captura): todo visible y sin animaciones, para tomar capturas
+  if (location.search.includes("captura")) {
+    const st = document.createElement("style")
+    st.textContent = "*,*::before,*::after{animation:none!important;transition:none!important}.revela{opacity:1!important;transform:none!important}.panel .escena{opacity:1!important;filter:none!important;transform:translate(-50%,0)!important}.panel .movil,.panel .foto img{transform:none!important}"
+    document.head.appendChild(st)
+    // La portada mide lo de una pantalla de 900 px aunque la ventana de captura sea más alta
+    st.textContent += ".portada{min-height:843px!important}"
+  }
+
+  // Flechas: avanzan una tarjeta y se apagan en los extremos
+  document.querySelectorAll(".flechas").forEach((f) => {
+    const c = document.getElementById(f.dataset.carrusel)
+    const [ant, sig] = f.querySelectorAll("button")
+    const paso = () => (c.querySelector(".carta")?.offsetWidth || 400) + 20
+    const estado = () => {
+      ant.disabled = c.scrollLeft <= 2
+      sig.disabled = c.scrollLeft + c.clientWidth >= c.scrollWidth - 2
+    }
+    f.querySelectorAll("button").forEach((b) =>
+      b.addEventListener("click", () => c.scrollBy({ left: paso() * b.dataset.dir, behavior: "smooth" })))
+    c.addEventListener("scroll", estado, { passive: true })
+    addEventListener("resize", estado)
+    estado()
+  })
+
+  // ¿Te suena?: el visitante marca lo que vive; el veredicto y el WhatsApp cambian con lo que eligió
+  const WA = "https://wa.me/524272011625?text="
+  const dolores = [...document.querySelectorAll(".dolor")]
+  const vTexto = document.getElementById("veredicto-texto")
+  const vBoton = document.getElementById("veredicto-boton")
+  const lista = (xs) => xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " y " + xs.at(-1)
+  const veredicto = () => {
+    const marcados = dolores.filter((d) => d.getAttribute("aria-pressed") === "true").map((d) => d.dataset.mensaje)
+    const n = marcados.length
+    vBoton.setAttribute("aria-disabled", n ? "false" : "true")
+    if (!n) { vTexto.textContent = "Marca lo que te pase. No hay respuestas incorrectas."; vBoton.href = "#"; return }
+    const lectura = n === 1 ? "Ya es una fuga que vale la pena atender antes de que crezca."
+      : n < 4 ? "Tu operación está perdiendo margen en varios frentes a la vez."
+      : "Es momento de ordenar tu operación. No es normal, y tiene solución."
+    vTexto.innerHTML = `<b>Marcaste ${n}.</b> ${lectura}`
+    vBoton.href = WA + encodeURIComponent(`Hola, vi su sitio y me gustaría platicar sobre mi negocio. Hoy ${lista(marcados)}.`)
+  }
+  dolores.forEach((d) => d.addEventListener("click", () => {
+    d.setAttribute("aria-pressed", d.getAttribute("aria-pressed") === "true" ? "false" : "true")
+    veredicto()
+  }))
+  veredicto()
+
+  // Habla con César: el globo se asoma una vez, cuando el visitante ya vio el trabajo
+  const esp = document.querySelector(".especialista")
+  const trabajo = document.getElementById("trabajo")
+  new IntersectionObserver(([e], o) => {
+    if (!e.isIntersecting) return
+    o.disconnect()
+    esp.classList.add("asoma")
+    setTimeout(() => esp.classList.remove("asoma"), 6000)
+  }, { threshold: 0.4 }).observe(trabajo)
+
+  // Aparición al entrar en pantalla, escalonada por hermanos
+  const io = new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => {
+      if (!e.isIntersecting) return
+      const hermanos = [...e.target.parentElement.querySelectorAll(":scope > .revela")]
+      e.target.style.transitionDelay = Math.max(0, hermanos.indexOf(e.target)) * 90 + "ms"
+      e.target.classList.add("visible")
+      // Ya apareció: el retraso escalonado no debe frenar el hover
+      setTimeout(() => (e.target.style.transitionDelay = ""), 1400)
+      io.unobserve(e.target)
+    })
+  }, { threshold: 0.15 })
+  document.querySelectorAll(".revela, .panel").forEach((el) => io.observe(el))
+</script>
+</body>
+</html>
