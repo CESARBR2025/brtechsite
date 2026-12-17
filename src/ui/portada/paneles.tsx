@@ -26,7 +26,7 @@ export function Paneles() {
       </article>
 
       <article className={`${estilos.panel} ${estilos.sucursal}`}>
-        <div className={estilos.foto}><Image src="/clientes/parrilla-nortena/sistema-en-piso.webp" alt="ParrillaSoft en el piso de Parrilla Norteña" sizes="100vw" fill /></div>
+        <div className={estilos.foto}><Image src="/clientes/parrilla-nortena/sistema-en-piso.webp" alt="Parrilla Soft en el piso de Parrilla Norteña" sizes="100vw" fill /></div>
         <p className={estilos.eti}>{PANELES[1].etiqueta}</p>
         <h2>{PANELES[1].titulo}</h2>
         <p className={estilos.sub}>{PANELES[1].descripcion}</p>
@@ -34,11 +34,11 @@ export function Paneles() {
           <Link className={estilos.boton} href="/servicios#restaurantes">Más información</Link>
           <Link className={estilos.enlace} href="/proyectos/parrilla-nortena">Ver el caso</Link>
         </div>
-        <div className={estilos.escena}><Image src="/portada/sistema/parrillasoft.webp" alt="Resumen de sucursales en ParrillaSoft" width={980} height={1888} sizes="(max-width: 760px) 220px, 300px" /></div>
+        <div className={estilos.escena}><Image src="/portada/sistema/parrillasoft.webp" alt="Resumen de sucursales en Parrilla Soft" width={980} height={1888} sizes="(max-width: 760px) 220px, 300px" /></div>
 
         <div className={estilos["sello-cliente"]}>
           <span className={estilos["logo-cliente"]}><Image src="/clientes/parrilla-nortena/logo-arracheras.png" alt="Parrilla Norteña" width={659} height={379} sizes="100px" /></span>
-          <span><b>Parrilla Norteña</b><br />opera sus sucursales con ParrillaSoft</span>
+          <span><b>Parrilla Norteña</b><br />opera sus sucursales con Parrilla Soft</span>
         </div>
       </article>
 

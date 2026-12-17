@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" class="clara">
+<html lang="es">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -22,18 +22,6 @@
     --curva: cubic-bezier(0.22, 1, 0.36, 1);
     /* Ancho de página (contenido + 24 px de margen por lado), como la tienda de Apple */
     --ancho: 1240px;
-  }
-  html.oscura {
-    --fondo: #08070d;
-    --lienzo: #08070d;
-    --tarjeta: #13111b;
-    --texto: #f5f3fa;
-    --texto-2: #8a85a0;
-    --linea: rgba(255, 255, 255, 0.07);
-    --nav: rgba(8, 7, 13, 0.7);
-    --sombra: 0 0 0 1px rgba(255, 255, 255, 0.06);
-    --sombra-alta: 0 0 0 1px rgba(255, 255, 255, 0.10), 0 30px 60px rgba(0, 0, 0, 0.5);
-    --boton-sec: rgba(255, 255, 255, 0.08);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -122,14 +110,6 @@
   .desliza svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; animation: flota 2.4s ease-in-out 2.2s infinite; }
   @keyframes flota { 50% { transform: translateY(5px); } }
   .portada .marca { --w: 72px; margin: 0 auto 32px; animation: ensamble 1.4s var(--curva) both; }
-  html.oscura .portada::before {
-    /* La única luz de la página: un halo detrás del hexágono */
-    content: ""; position: absolute; left: 50%; top: 40px; width: 720px; height: 520px;
-    transform: translateX(-50%);
-    background: radial-gradient(closest-side, rgba(120, 54, 226, 0.35), rgba(120, 54, 226, 0) 70%);
-    animation: respira 6s ease-in-out 1.4s infinite;
-    pointer-events: none;
-  }
   /* Portada: el logo completo es el protagonista, como en el wallpaper */
   .logo-portada { margin: 0 auto; width: min(430px, 76vw); position: relative; animation: aparece 1.4s var(--curva) both; }
   .logo-portada img { width: 100%; height: auto; }
@@ -169,7 +149,6 @@
   .boton.secundario { background: transparent; color: var(--texto); }
   .boton.secundario:hover { background: var(--texto); color: #fff; }
   .enlace { color: var(--violeta); font-size: 15px; font-weight: 500; }
-  html.oscura .enlace { color: #b27bff; }
   .enlace::after { content: " ›"; display: inline-block; transition: transform .3s var(--curva); }
   .enlace:hover::after { transform: translateX(3px); }
 
@@ -184,7 +163,6 @@
   @keyframes respira { 50% { opacity: .55; transform: translateX(-50%) scale(1.06); } }
   /* ---------- Secciones ---------- */
   section.bloque { background: var(--lienzo); padding: 88px 0 96px; }
-  html.oscura section.bloque { border-top: 1px solid var(--linea); }
   .cabeza { max-width: var(--ancho); margin: 0 auto 28px; padding: 0 24px; }
   .cabeza h2 { font-size: clamp(24px, 2.3vw, 30px); line-height: 1.15; }
 
@@ -678,7 +656,7 @@
   </article>
 
   <article class="panel sucursal">
-    <div class="foto"><img src="../../../public/clientes/parrilla-nortena/sistema-en-piso.webp" alt="ParrillaSoft en el piso de Parrilla Norteña" /></div>
+    <div class="foto"><img src="../../../public/clientes/parrilla-nortena/sistema-en-piso.webp" alt="Parrilla Soft en el piso de Parrilla Norteña" /></div>
     <p class="eti">Restaurantes y sucursales</p>
     <h2>Todas tus sucursales, una sola operación.</h2>
     <p class="sub">Cobra en la caja, manda el pedido a cocina y revisa el cierre de cada sucursal desde tu celular.</p>
@@ -686,11 +664,11 @@
       <a class="boton" href="#">Más información</a>
       <a class="enlace" href="#trabajo">Ver el caso</a>
     </div>
-    <div class="escena"><img src="img/sistema/parrillasoft.webp" alt="Resumen de sucursales en ParrillaSoft" /></div>
+    <div class="escena"><img src="img/sistema/parrillasoft.webp" alt="Resumen de sucursales en Parrilla Soft" /></div>
     <!-- Cliente con autorización para mostrar su logo (2026-12-02) -->
     <div class="sello-cliente">
       <span class="logo-cliente"><img src="../../../public/clientes/parrilla-nortena/logo-arracheras.png" alt="Parrilla Norteña" /></span>
-      <span><b>Parrilla Norteña</b><br />opera sus sucursales con ParrillaSoft</span>
+      <span><b>Parrilla Norteña</b><br />opera sus sucursales con Parrilla Soft</span>
     </div>
   </article>
 
@@ -738,7 +716,7 @@
     </article>
     <article class="carta brasa revela">
       <span class="logo-cliente carta-logo"><img src="../../../public/clientes/parrilla-nortena/logo-arracheras.png" alt="Parrilla Norteña" /></span>
-      <p class="eti">En operación · ParrillaSoft</p>
+      <p class="eti">En operación · Parrilla Soft</p>
       <h3>Parrilla Norteña</h3>
       <p class="dato">Caja, cocina y cierre de sus sucursales.</p>
       <img class="img equipo macbook" src="img/dispositivos/macbook-cocina.webp" alt="" />
@@ -971,15 +949,9 @@
   <span class="cara"><img src="img/cesar.png" alt="" /><i></i></span>
 </a>
 
-<a class="version" id="version" href="#"></a>
+<a class="version" href="clara-ligera.html">Ver versión ligera</a>
 
 <script>
-  // Selector para comparar ambas versiones
-  const oscura = document.documentElement.classList.contains("oscura")
-  const v = document.getElementById("version")
-  v.textContent = oscura ? "Ver versión clara" : "Ver versión oscura"
-  v.href = oscura ? "clara.html" : "oscura.html"
-
   // Modo captura (?captura): todo visible y sin animaciones, para tomar capturas
   if (location.search.includes("captura")) {
     const st = document.createElement("style")

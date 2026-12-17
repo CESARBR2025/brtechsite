@@ -34,7 +34,7 @@ export const TARJETAS=[
   },
   {
     titulo: "Parrilla Norteña",
-    etiqueta: "En operación · ParrillaSoft",
+    etiqueta: "En operación · Parrilla Soft",
     descripcion: "Caja, cocina y cierre de sus sucursales."
   },
   {
