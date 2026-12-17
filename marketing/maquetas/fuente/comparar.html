@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BR TECH · Base para nuestra fuente (maqueta)</title>
+<!-- Cinco fuentes con licencia SIL OFL: se pueden modificar, renombrar y usar en web, Android y PDF sin pagar.
+     Todas tienen la «a» de dos pisos y el corte geométrico de Axiforma; cambian en ancho, redondez y altura de la x -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Sora:wght@400;600;700&family=Lexend:wght@400;600;700&family=Manrope:wght@400;600;700&family=Figtree:wght@400;600;700&display=swap" />
+<style>
+  @font-face { font-family: "BR Sans"; font-weight: 400; src: url("../portadas/fuentes/BRSans-Regular.woff2") format("woff2"); }
+  @font-face { font-family: "BR Sans"; font-weight: 600; src: url("../portadas/fuentes/BRSans-SemiBold.woff2") format("woff2"); }
+  @font-face { font-family: "BR Sans"; font-weight: 700; src: url("../portadas/fuentes/BRSans-Bold.woff2") format("woff2"); }
+  :root { --violeta: #7836e2; --violeta-hondo: #471fa3; --violeta-claro: #f1ebff; --texto: #15121f; --texto-2: #6f6a82; --linea: #eae7f1; --lienzo: #f7f6fa; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: var(--lienzo); color: var(--texto); -webkit-font-smoothing: antialiased; padding: 48px 24px 80px; }
+  .dentro { max-width: 1240px; margin: 0 auto; }
+  header h1 { font-size: 34px; letter-spacing: -0.02em; }
+  header p { margin-top: 10px; font-size: 17px; line-height: 1.5; color: var(--texto-2); max-width: 760px; }
+  header p b { color: var(--texto); }
+  .controles { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; color: var(--texto-2); }
+  .controles button { all: unset; cursor: pointer; height: 36px; padding: 0 14px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px #dcd8e6; color: var(--texto); }
+  .controles button[aria-pressed="true"] { background: var(--violeta-claro); box-shadow: inset 0 0 0 2px var(--violeta); color: var(--violeta-hondo); font-weight: 600; }
+  .controles input { height: 36px; width: min(520px, 100%); padding: 0 14px; border-radius: 999px; border: 0; box-shadow: inset 0 0 0 1px #dcd8e6; font: inherit; }
+  .muestras { margin-top: 32px; display: grid; gap: 20px; }
+  .muestra { background: #fff; border-radius: 22px; padding: 32px 36px; box-shadow: 0 1px 2px rgba(21,18,31,.04), 0 8px 24px rgba(21,18,31,.06); }
+  .muestra .cabeza { font-family: -apple-system, sans-serif; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .muestra .cabeza b { font-size: 15px; }
+  .muestra .cabeza span { font-size: 13px; color: var(--texto-2); }
+  .muestra .cabeza a { font-size: 14px; color: var(--violeta); }
+  .cuerpo { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; margin-top: 20px; align-items: start; }
+  .titulo { font-weight: 700; font-size: 50px; line-height: 1.1; letter-spacing: -0.02em; }
+  .titulo span { display: block; color: var(--texto-2); }
+  .parrafo { margin-top: 16px; font-size: 18px; line-height: 1.5; color: var(--texto-2); }
+  /* Mismo renglón, tamaño y color que la captura de AgendaPro (Axiforma), para comparar a ojo */
+  .renglon { margin-top: 24px; padding: 14px 18px; border-radius: 12px; background: #f3f3f3; color: #1d1a3a; font-size: 26px; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ui { background: var(--lienzo); border-radius: 18px; padding: 22px; }
+  .ui .eti { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--texto-2); }
+  .ui .fila { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--linea); font-size: 15px; }
+  .ui .fila:last-of-type { border-bottom: 0; }
+  .ui .fila b { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .ui .boton { display: flex; align-items: center; justify-content: center; height: 48px; margin-top: 14px; border-radius: 999px; background: var(--violeta); color: #fff; font-weight: 600; font-size: 16px; }
+  .ui .chico { margin-top: 10px; font-size: 13px; line-height: 1.45; color: var(--texto-2); }
+  .abc { margin-top: 22px; font-size: 26px; line-height: 1.35; letter-spacing: 0; word-break: break-all; }
+  .abc .delgada { font-weight: 400; }
+  @media (max-width: 860px) { .cuerpo { grid-template-columns: 1fr; } .titulo { font-size: 36px; } }
+</style>
+</head>
+<body>
+<div class="dentro">
+  <header>
+    <h1>¿Sobre cuál base hacemos nuestra fuente?</h1>
+    <p>Las cinco son <b>libres (licencia SIL OFL)</b>: podemos cambiarlas, ponerles nuestro nombre y usarlas en el sitio, las apps
+      y los PDF sin pagar licencia. Fíjate en el título, en los números del recuadro y en la letra chica: en los sistemas se lee
+      a 13–15 px. Con «Ver la portada» la abres en la maqueta.</p>
+    <div class="controles">
+      <span>Peso del título:</span>
+      <button type="button" data-peso="600" aria-pressed="false">Seminegra</button>
+      <button type="button" data-peso="700" aria-pressed="true">Negra</button>
+      <input id="texto" value="Tu negocio es diferente. Tu software también debería serlo." aria-label="Texto de prueba" />
+    </div>
+  </header>
+  <div class="muestras" id="muestras"></div>
+</div>
+<template id="plantilla">
+  <article class="muestra">
+    <div class="cabeza"><b class="nombre"></b><span class="nota"></span><a class="ver" href="#">Ver la portada con esta ›</a></div>
+    <div class="cuerpo">
+      <div>
+        <p class="titulo"></p>
+        <p class="parrafo">Agenda una revisión de 30 minutos con nuestro equipo. Revisamos cómo trabajas hoy y te decimos qué se puede resolver con un sistema.</p>
+      </div>
+      <div class="ui">
+        <p class="eti">Cierre del día · Ruta 3</p>
+        <div class="fila"><span>Ventas</span><b>$18,450.00</b></div>
+        <div class="fila"><span>Cobrado en tienda</span><b>$16,120.50</b></div>
+        <div class="fila"><span>Faltante</span><b>$2,329.50</b></div>
+        <span class="boton">Agendar mi revisión</span>
+        <p class="chico">Jueves 18 de diciembre · 17:00 · Videollamada. Te confirmamos por WhatsApp al 427 123 4567.</p>
+      </div>
+    </div>
+    <p class="renglon">Para Spas, Salones de belleza, Clínicas, Barberías, Centros de estética y más.</p>
+    <p class="abc">ABCDEFGHIJKLMNÑOPQRSTUVWXYZ<br /><span class="delgada">abcdefghijklmnñopqrstuvwxyz áéíóú ¿?¡! 0123456789 $%&amp;@</span></p>
+  </article>
+</template>
+<script>
+  const BASES = [
+    ["BR Sans", "La nuestra: Sora con el espacio entre letras de Axiforma. Es la que usa la portada."],
+    ["Plus Jakarta Sans", "La que usa la maqueta hoy. Geométrica y compacta; x alta."],
+    ["Sora", "La más ancha y redonda: la más cercana al aire de Axiforma."],
+    ["Lexend", "Ancha y hecha para leerse fácil; muy clara en letra chica."],
+    ["Manrope", "Más angosta y técnica; buena para tablas y números."],
+    ["Figtree", "Amable y limpia; la más neutra de las cinco."],
+  ]
+  const caja = document.getElementById("muestras"), tpl = document.getElementById("plantilla")
+  BASES.forEach(([nombre, nota]) => {
+    const n = tpl.content.cloneNode(true), art = n.querySelector(".muestra")
+    art.style.fontFamily = `"${nombre}", sans-serif`
+    n.querySelector(".nombre").textContent = nombre
+    n.querySelector(".nota").textContent = nota
+    n.querySelector(".ver").href = nombre === "BR Sans" ? "../portadas/clara-ligera.html" : "../portadas/clara-ligera.html?fuente=" + encodeURIComponent(nombre)
+    caja.appendChild(n)
+  })
+  const pinta = () => {
+    const [a, ...b] = document.getElementById("texto").value.split(". ")
+    document.querySelectorAll(".titulo").forEach((t) => {
+      t.textContent = a + (b.length ? "." : "")
+      if (b.length) { const s = document.createElement("span"); s.textContent = b.join(". "); t.appendChild(s) }
+    })
+  }
+  document.getElementById("texto").addEventListener("input", pinta)
+  document.querySelectorAll("[data-peso]").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("[data-peso]").forEach((o) => o.setAttribute("aria-pressed", String(o === b)))
+    document.querySelectorAll(".titulo").forEach((t) => (t.style.fontWeight = b.dataset.peso))
+  }))
+  pinta()
+</script>
+</body>
+</html>

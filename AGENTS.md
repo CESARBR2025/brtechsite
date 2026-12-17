@@ -159,6 +159,7 @@ src/app/           Solo routing y composición: la página llama a un caso de us
 6. **Tests** (`vitest`): dominio y casos de uso con dobles en memoria
    (`src/testing/dobles.ts`). Integración de adaptadores con `RUN_DB_TESTS=1`.
 7. Estilos: **`DESIGNS.md`** manda. No inventar tokens.
+   Fuente: **BR Sans** en todo (DESIGNS.md, «Tipografía → BR Sans»): sin `tracking` negativo, sin cursivas, `tabular-nums` en cifras.
 
 ### Módulos actuales
 

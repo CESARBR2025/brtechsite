@@ -6,9 +6,13 @@ No inventes colores, radios ni sombras fuera de esta tabla; si algo falta, se ag
 Base: `src/styles/globals.css` (`@theme` de Tailwind v4). **Si este documento y `globals.css` difieren,
 manda `globals.css`** y hay que corregir este archivo. Los valores de la paleta FinPay de `AGENTS.md` son
 el punto de partida histórico: los neutros vigentes son los de abajo, tintados de violeta.
-Fuentes (`src/app/layout.tsx`, vía `next/font`): **Poppins** para texto y títulos (`font-sans` / `font-display`) y
-**Clash Display Semibold**, autoalojada, solo para el título principal de los heros y del CTA final
-(`font-hero`). No declares `font-family` a mano.
+**Fuente oficial: BR Sans** (decisión de César, 2026-12-17). Es nuestra fuente, para **todo el sitio**: texto,
+títulos y heros, en la portada, las páginas internas, el panel, las propuestas y los recibos. Las apps Android y los
+PDF también la usan. Reglas en «Tipografía → BR Sans». No declares `font-family` a mano.
+
+> **En transición:** el código todavía carga **Poppins** y **Clash Display** (`src/app/layout.tsx`) e **Inter**
+> (`src/app/(portada)/layout.tsx`). Se reemplazan por BR Sans en una sola fase. Hasta entonces, lo nuevo se maqueta
+> con BR Sans y las clases `font-sans`, `font-display` y `font-hero` siguen funcionando.
 
 ---
 
@@ -66,6 +70,29 @@ esas landings de venta personalizadas. Ninguna otra feature usa acento distinto 
 | `shadow-glow` | resplandor violeta difuso de una tarjeta destacada sobre oscuro |
 
 ### Tipografía
+
+#### BR Sans (fuente oficial)
+
+- **Qué es:** nuestra fuente, hecha sobre Sora (SIL OFL 1.1) con el espacio entre letras medido contra Axiforma. La
+  licencia permite usarla, incrustarla y distribuirla en web, apps y PDF sin pagar. Detalle y créditos en
+  `marketing/fuente/LEEME.md`.
+- **Archivos:** `marketing/fuente/br-sans/woff2/` (web) y `marketing/fuente/br-sans/ttf/` (Android en `res/font/`,
+  escritorio y PDF). Se generan con `scripts/fuente/br-sans.py`; **no se editan a mano** ni se reemplazan por otra
+  fuente sin decisión de César.
+- **Pesos:** 400 texto · 500 botones y pastillas · 600 etiquetas, énfasis y botones principales · 700 títulos ·
+  800 solo en cifras grandes si hace falta. No uses pesos intermedios: no existen y el navegador los simularía.
+- **Espacio entre letras:** la fuente ya trae el suyo. **No apliques `tracking` negativo** (los `-0.02em`/`-0.03em`
+  eran para Poppins y Helvetica). Única excepción: el titular grande (≥ 48 px) con `-0.01em`. Las etiquetas en
+  versalitas sí llevan `0.04em`–`0.06em`.
+- **Sin cursivas:** la familia no tiene itálica. Las citas van en letra normal, y en el CSS base va
+  `font-synthesis: none` para que el navegador no invente cursivas ni negritas.
+- **Números:** en horas, fechas, montos y tablas, `tabular-nums` (Tailwind) o `font-variant-numeric: tabular-nums`.
+  En Compose, `fontFeatureSettings = "tnum"`.
+- **Cómo se carga:** en Next con `next/font/local` (los `.woff2` de arriba, `display: "swap"`) expuesta como la
+  variable de `font-sans`; en Android como familia de `res/font/` (`br_sans_regular.ttf`, …).
+- **Referencia visual:** `marketing/maquetas/portadas/clara-ligera.html` ya está escrita con estas reglas.
+
+#### Recetas vigentes del código (Poppins, hasta la migración)
 
 | Elemento | Clases |
 |---|---|
