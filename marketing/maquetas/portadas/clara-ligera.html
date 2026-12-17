@@ -1,0 +1,1024 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BR TECH · Portada ligera (maqueta)</title>
+<meta name="description" content="Software a la medida para restaurantes, puntos de venta y venta en ruta. BR TECH Digital Systems, San Juan del Río, Querétaro." />
+<!-- Datos del negocio para Google (en Next se arma desde EMPRESA y REDES de datos-contacto.ts) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "BR TECH Digital Systems",
+  "description": "Software a la medida para empresas: sistemas multisucursal para restaurantes, puntos de venta y páginas web.",
+  "url": "https://www.brtechds.com",
+  "telephone": "+524272011625",
+  "address": { "@type": "PostalAddress", "addressLocality": "San Juan del Río", "addressRegion": "Querétaro", "addressCountry": "MX" },
+  "hasMap": "https://maps.google.com/?cid=3807320804895732616",
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "16:30", "closes": "19:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "13:00" }
+  ]
+}
+</script>
+<style>
+  /* BR Sans, nuestra fuente (basada en Sora, SIL OFL), en toda la página. Se genera con scripts/fuente/br-sans.py */
+  @font-face { font-family: "BR Sans"; font-weight: 400; font-style: normal; font-display: swap; src: url("fuentes/BRSans-Regular.woff2") format("woff2"); }
+  @font-face { font-family: "BR Sans"; font-weight: 500; font-style: normal; font-display: swap; src: url("fuentes/BRSans-Medium.woff2") format("woff2"); }
+  @font-face { font-family: "BR Sans"; font-weight: 600; font-style: normal; font-display: swap; src: url("fuentes/BRSans-SemiBold.woff2") format("woff2"); }
+  @font-face { font-family: "BR Sans"; font-weight: 700; font-style: normal; font-display: swap; src: url("fuentes/BRSans-Bold.woff2") format("woff2"); }
+  @font-face { font-family: "BR Sans"; font-weight: 800; font-style: normal; font-display: swap; src: url("fuentes/BRSans-ExtraBold.woff2") format("woff2"); }
+  :root {
+    --violeta: #7836e2;
+    --violeta-hondo: #471fa3;
+    --violeta-claro: #f1ebff;
+    --fondo: #ffffff;
+    --lienzo: #f7f6fa;
+    --texto: #15121f;
+    --texto-2: #6f6a82;
+    --linea: #eae7f1;
+    --sombra: 0 1px 2px rgba(21, 18, 31, .04), 0 8px 24px rgba(21, 18, 31, .06);
+    --sombra-alta: 0 2px 4px rgba(21, 18, 31, .05), 0 24px 48px rgba(21, 18, 31, .10);
+    --curva: cubic-bezier(.22, 1, .36, 1);
+    --ancho: 1240px;
+    --fuente: "BR Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --titulos: var(--fuente);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body {
+    font-family: var(--fuente);
+    background: var(--fondo); color: var(--texto);
+    -webkit-font-smoothing: antialiased; letter-spacing: 0;
+    font-kerning: normal; font-synthesis: none; text-rendering: optimizeLegibility;
+  }
+  a { color: inherit; text-decoration: none; }
+  button, input, textarea, select { font-family: inherit; }
+  img { display: block; max-width: 100%; }
+  .titular { font-family: var(--titulos); font-weight: 700; }
+  .gris { color: var(--texto-2); }
+  .icono { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---------- Navegación ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255, 255, 255, .78);
+    backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--linea);
+  }
+  nav .dentro {
+    max-width: 1120px; margin: 0 auto; height: 56px; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  nav ul { display: flex; gap: 32px; list-style: none; font-size: 13px; color: var(--texto-2); }
+  nav ul a:hover { color: var(--texto); }
+  .pildora {
+    display: inline-flex; align-items: center; height: 32px; padding: 0 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 500; background: var(--violeta); color: #fff;
+    transition: background .3s;
+  }
+  .pildora:hover { background: var(--violeta-hondo); }
+
+  /* ---------- Botones y enlaces ---------- */
+  .acciones { display: flex; gap: 24px; justify-content: center; align-items: center; }
+  .boton {
+    height: 44px; padding: 0 22px; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 500;
+    background: var(--violeta); color: #fff;
+    transition: background .3s, transform .3s var(--curva);
+  }
+  .boton:hover { background: var(--violeta-hondo); transform: translateY(-1px); }
+  .enlace { color: var(--violeta); font-size: 16px; font-weight: 400; }
+  .enlace::after { content: " ›"; display: inline-block; transition: transform .3s var(--curva); }
+  .enlace:hover::after { transform: translateX(3px); }
+
+  /* ---------- 1. Portada: la página vende una cita, así que la agenda vive aquí ---------- */
+  /* A la izquierda, quiénes somos y la prueba; a la derecha, la tarjeta para agendar sin bajar */
+  .portada { position: relative; isolation: isolate; overflow: hidden; }
+  /* Un halo violeta muy tenue detrás de la tarjeta: la señala sin ensuciar el blanco */
+  .portada::before {
+    content: ""; position: absolute; z-index: -1; right: -8%; top: 4%; width: 900px; height: 760px;
+    background: radial-gradient(closest-side, rgba(120, 54, 226, .13), rgba(120, 54, 226, 0));
+  }
+  .portada-dentro {
+    max-width: var(--ancho); margin: 0 auto; padding: 72px 24px 96px;
+    display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); column-gap: 64px;
+    grid-template-areas: "texto cita" "prueba cita"; align-items: start;
+  }
+  .portada-texto { grid-area: texto; padding-top: 24px; }
+  .ceja { font-size: 15px; font-weight: 600; color: var(--violeta); animation: sube 1.1s var(--curva) both; }
+  .portada h1 {
+    font-family: var(--titulos); font-weight: 700; letter-spacing: -0.01em; line-height: 1.1;
+    font-size: clamp(36px, 4vw, 54px); text-wrap: balance; margin-top: 14px;
+    animation: sube 1.1s var(--curva) .06s both;
+  }
+  .portada h1 span { display: block; color: var(--texto-2); }
+  .portada .apoyo {
+    font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45; color: var(--texto-2);
+    max-width: 540px; margin-top: 24px; text-wrap: pretty;
+    animation: sube 1.1s var(--curva) .12s both;
+  }
+  .portada .apoyo b { color: var(--texto); font-weight: 600; }
+  .giros { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; animation: sube 1.1s var(--curva) .18s both; }
+  .giros li {
+    display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px 0 12px; border-radius: 999px;
+    background: #fff; box-shadow: 0 0 0 1px var(--linea); font-size: 15px; font-weight: 500;
+  }
+  .giros .icono { width: 18px; height: 18px; color: var(--violeta); }
+  .portada-prueba { grid-area: prueba; margin-top: 40px; animation: aparece 1.5s var(--curva) .4s both; }
+  .producto img { width: 100%; height: auto; filter: drop-shadow(0 30px 44px rgba(21, 18, 31, .16)); }
+  .prueba { display: flex; align-items: center; gap: 14px; margin-top: 20px; font-size: 15px; line-height: 1.4; color: var(--texto-2); }
+  .prueba b { color: var(--texto); font-weight: 600; }
+  .prueba img { height: 40px; width: auto; flex: none; border-radius: 10px; background: #fff; padding: 4px 7px; box-shadow: 0 0 0 1px var(--linea); }
+
+  /* ---------- La tarjeta de la cita: tres estados (elegir, tus datos, listo) ---------- */
+  .cita {
+    grid-area: cita; position: relative; background: #fff; border-radius: 28px; padding: 32px 32px 28px;
+    box-shadow: 0 0 0 1px rgba(120, 54, 226, .10), 0 2px 6px rgba(21, 18, 31, .04), 0 30px 80px rgba(120, 54, 226, .18);
+    animation: sube 1.1s var(--curva) .2s both; transition: box-shadow .5s var(--curva);
+  }
+  .cita.llamada { box-shadow: 0 0 0 3px var(--violeta), 0 30px 80px rgba(120, 54, 226, .28); }
+  .cita h2 { font-family: var(--titulos); font-weight: 700; font-size: 28px; line-height: 1.12; }
+  .cita .gancho { margin-top: 8px; font-size: 15px; font-weight: 600; color: var(--violeta-hondo); }
+  .cita .gancho span { color: var(--texto-2); font-weight: 400; }
+  .cita fieldset { border: 0; margin-top: 22px; min-width: 0; }
+  .cita legend, .cita label > span:first-child { display: block; font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+  .cita legend i, .cita label i { font-style: normal; font-weight: 400; color: var(--texto-2); }
+  .opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+  .op {
+    all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    height: 42px; padding: 0 14px; border-radius: 12px; font-size: 15px; color: var(--texto);
+    box-shadow: inset 0 0 0 1px #dcd8e6; transition: box-shadow .2s, background .2s, color .2s, transform .3s var(--curva);
+  }
+  .op:hover { box-shadow: inset 0 0 0 1px var(--violeta); }
+  .op:active { transform: scale(.97); }
+  .op:focus-visible { outline: 2px solid var(--violeta); outline-offset: 2px; }
+  .op[aria-pressed="true"] { background: var(--violeta-claro); box-shadow: inset 0 0 0 2px var(--violeta); color: var(--violeta-hondo); font-weight: 600; }
+  .op .icono { width: 18px; height: 18px; }
+  /* Los días se recorren de lado; cada uno dice día de la semana y número */
+  .dias { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -32px; padding: 2px 32px 4px; scroll-padding: 0 32px; }
+  .dias::-webkit-scrollbar { display: none; }
+  .dia { flex: none; flex-direction: column; gap: 2px; width: 64px; height: 64px; padding: 0; }
+  .dia small { font-size: 12px; color: var(--texto-2); text-transform: capitalize; }
+  .dia b { font: 700 20px/1 var(--titulos); font-variant-numeric: tabular-nums; }
+  .dia[aria-pressed="true"] small { color: var(--violeta-hondo); }
+  .horas { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+  .horas .op { padding: 0; font-variant-numeric: tabular-nums; }
+  .cita .boton { width: 100%; justify-content: center; height: 54px; margin-top: 24px; font-size: 17px; font-weight: 600;
+    background: linear-gradient(135deg, #8a4bf0, var(--violeta) 45%, var(--violeta-hondo)); }
+  .cita .boton:hover { transform: translateY(-1px); filter: brightness(1.06); }
+  .cita .boton svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .cita .boton[aria-disabled="true"] { background: #e6e2ef; color: #8b869c; cursor: not-allowed; transform: none; filter: none; }
+  .cita .ayuda { margin-top: 12px; text-align: center; font-size: 13px; line-height: 1.45; color: var(--texto-2); }
+  .cita .ayuda b { color: var(--texto); font-weight: 600; }
+  .resumen {
+    margin-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 14px 16px; border-radius: 14px; background: var(--lienzo); font-size: 15px;
+  }
+  .resumen b { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .resumen button { all: unset; cursor: pointer; color: var(--violeta); font-size: 15px; }
+  .cita label { display: block; margin-top: 18px; }
+  .cita input {
+    width: 100%; height: 48px; padding: 0 14px; border-radius: 12px; border: 0; font: inherit; font-size: 16px; color: var(--texto);
+    box-shadow: inset 0 0 0 1px #dcd8e6; background: #fff; transition: box-shadow .2s;
+  }
+  .cita input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--violeta); }
+  .cita label small { display: block; margin-top: 6px; font-size: 13px; color: var(--texto-2); }
+  .temas { margin-top: 18px; padding: 14px 16px; border-radius: 14px; background: #fbf9ff; box-shadow: inset 0 0 0 1px #e6dcfb; font-size: 14px; line-height: 1.45; color: var(--texto-2); }
+  .temas b { display: block; color: var(--violeta-hondo); font-weight: 600; margin-bottom: 4px; }
+  /* Momento que importa: espera con pasos y luego el sello */
+  .esperando { display: grid; place-items: center; text-align: center; padding: 56px 0 48px; }
+  .esperando .giro { width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--violeta-claro); border-top-color: var(--violeta); animation: gira .9s linear infinite; }
+  .esperando p { margin-top: 18px; font-size: 16px; color: var(--texto-2); }
+  .listo { text-align: center; padding: 12px 0 4px; }
+  .sello { width: 76px; height: 76px; margin: 0 auto; border-radius: 50%; background: var(--violeta); display: grid; place-items: center; animation: sella .7s var(--curva) both; box-shadow: 0 12px 30px rgba(120, 54, 226, .35); }
+  .sello svg { width: 38px; height: 38px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 30; stroke-dashoffset: 30; animation: traza .5s .35s ease-out forwards; }
+  .listo h2 { margin-top: 22px; text-wrap: balance; }
+  .listo p { margin-top: 10px; font-size: 16px; line-height: 1.45; color: var(--texto-2); text-wrap: balance; }
+  .listo .boton { margin-top: 24px; }
+  .listo .enlace { display: inline-block; margin-top: 16px; font-size: 15px; }
+
+  /* ---------- Secciones ---------- */
+  section.bloque { background: var(--lienzo); padding: 88px 0; }
+  section.bloque.blanco { background: var(--fondo); }
+  .cabeza { max-width: var(--ancho); margin: 0 auto 32px; padding: 0 24px; }
+  .cabeza h2 { font-size: clamp(26px, 2.5vw, 34px); line-height: 1.15; text-wrap: balance; }
+  .cabeza h2 .acento { color: var(--violeta-hondo); }
+  .cabeza .bajada { font-size: 17px; line-height: 1.45; color: var(--texto-2); margin-top: 10px; max-width: 620px; }
+  .dentro-ancho { max-width: var(--ancho); margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- 2. ¿Te suena? Tarjetas que se marcan ---------- */
+  .dolores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .dolor {
+    all: unset; box-sizing: border-box; position: relative; cursor: pointer;
+    display: grid; grid-template-columns: 28px 1fr; column-gap: 16px; align-items: start;
+    background: #fff; border-radius: 18px; padding: 24px 60px 24px 24px;
+    box-shadow: var(--sombra); color: var(--texto);
+    transition: transform .5s var(--curva), box-shadow .4s var(--curva), background .3s;
+  }
+  .dolor:hover { transform: translateY(-3px); box-shadow: var(--sombra-alta); }
+  .dolor:focus-visible { outline: 2px solid var(--violeta); outline-offset: 3px; }
+  .dolor .icono { width: 28px; height: 28px; grid-row: span 2; color: var(--texto-2); }
+  .dolor strong { font-family: var(--titulos); font-weight: 700; font-size: 18px; line-height: 1.25; }
+  .dolor .respuesta { font-size: 15px; line-height: 1.4; color: var(--texto-2); margin-top: 6px; }
+  /* Casilla redonda: se lee como "marcar", no como "abrir" */
+  .casilla {
+    position: absolute; right: 20px; top: 22px; width: 26px; height: 26px; border-radius: 50%;
+    border: 1.5px solid #cfcadb; display: grid; place-items: center; color: #fff;
+    transition: background .25s, border-color .25s, transform .4s var(--curva);
+  }
+  .casilla svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+  .dolor[aria-pressed="true"] { background: #fbf9ff; box-shadow: 0 0 0 2px var(--violeta), var(--sombra-alta); }
+  .dolor[aria-pressed="true"] .icono { color: var(--violeta); }
+  .dolor[aria-pressed="true"] .casilla { background: var(--violeta); border-color: var(--violeta); transform: scale(1.06); }
+  .dolor[aria-pressed="true"] .casilla svg { opacity: 1; }
+  .veredicto {
+    margin-top: 20px; padding: 18px 18px 18px 28px; border-radius: 18px; background: #fff; box-shadow: var(--sombra);
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  }
+  .veredicto p { font-size: 17px; line-height: 1.4; color: var(--texto-2); }
+  .veredicto p b { color: var(--texto); font-weight: 600; }
+  .veredicto .boton { flex: none; height: 42px; font-size: 15px; }
+  .veredicto .boton svg, .sigue .boton svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .veredicto .lado { flex: none; display: flex; align-items: center; gap: 20px; }
+  .veredicto .lado .enlace { font-size: 15px; color: #0f7a3d; }
+
+  /* ---------- 3. Trabajo: dos casos, sin repetir ---------- */
+  .casos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .caso {
+    position: relative; overflow: hidden; isolation: isolate; border-radius: 22px;
+    height: 600px; padding: 36px 36px 0; color: #fff;
+    transition: transform .6s var(--curva), box-shadow .6s var(--curva);
+  }
+  .caso:hover { transform: translateY(-4px); box-shadow: var(--sombra-alta); }
+  .caso.brasa { background: #5e220b; }
+  .caso.verde { background: #163a26; }
+  .caso .eti { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: rgba(255, 255, 255, .66); }
+  .caso .estado { display: inline-flex; align-items: center; gap: 6px; }
+  .caso .estado::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #4ade80; }
+  .caso.verde .estado::before { background: #fcd34d; }
+  .caso h3 { font-family: var(--titulos); font-weight: 700; font-size: clamp(26px, 2.4vw, 32px); line-height: 1.12; margin-top: 10px; max-width: 420px; }
+  .caso p.dato { font-size: 17px; line-height: 1.42; color: rgba(255, 255, 255, .76); margin-top: 10px; max-width: 400px; }
+  .logo-cliente { position: absolute; top: 28px; right: 28px; z-index: 2; display: inline-flex; background: #fff; border-radius: 12px; padding: 6px 9px; box-shadow: 0 6px 18px rgba(0, 0, 0, .2); }
+  .logo-cliente img { height: 40px; width: auto; }
+  .logo-cliente.ovalo { background: none; box-shadow: none; padding: 0; top: 24px; }
+  .logo-cliente.ovalo img { height: 48px; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .3)); }
+  .caso .escena { position: absolute; z-index: 0; transition: transform .9s var(--curva); }
+  .caso:hover .escena { transform: translateY(-10px); }
+  .brasa .escena { width: 132%; left: 3%; top: 226px; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .35)); }
+  .verde .escena { width: 112%; left: 8%; top: 236px; }
+  .verde .escena .web { width: 100%; border-radius: 12px 12px 0 0; box-shadow: 0 30px 60px rgba(0, 0, 0, .35); }
+  .verde .escena .movil { position: absolute; width: 26%; left: -6%; bottom: 6%; filter: drop-shadow(0 20px 30px rgba(0, 0, 0, .45)); }
+  /* Al final de cada bloque, la misma invitación: nunca estás lejos de agendar */
+  .sigue {
+    margin-top: 20px; padding: 18px 18px 18px 28px; border-radius: 18px; background: #fff; box-shadow: var(--sombra);
+    display: flex; align-items: center; justify-content: space-between; gap: 24px; font-size: 17px; line-height: 1.45; color: var(--texto-2);
+  }
+  .sigue b { color: var(--texto); font-weight: 600; }
+  .sigue .boton { flex: none; height: 42px; font-size: 15px; }
+  .bloque:not(.blanco) .sigue { background: #fff; }
+  .bloque.blanco .sigue { background: var(--lienzo); box-shadow: none; }
+
+  /* ---------- 4. Confianza: una opinión y tres cifras ---------- */
+  .confianza { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; }
+  .opinion { background: #fff; border-radius: 22px; padding: 40px 44px; box-shadow: var(--sombra); display: flex; flex-direction: column; }
+  .opinion h3 { font-family: var(--titulos); font-weight: 700; font-size: clamp(22px, 2vw, 26px); line-height: 1.2; text-wrap: balance; }
+  .opinion blockquote { margin-top: 14px; font-size: 17px; line-height: 1.55; color: var(--texto-2); }
+  .estrellas { display: flex; gap: 4px; margin-top: auto; padding-top: 24px; color: #f5b301; }
+  .estrellas svg { width: 20px; height: 20px; fill: currentColor; }
+  .opinion .autor { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
+  .opinion .autor img { height: 40px; width: auto; border-radius: 10px; box-shadow: 0 0 0 1px var(--linea); padding: 4px 7px; background: #fff; }
+  .opinion .autor p { font-size: 15px; line-height: 1.4; color: var(--texto-2); }
+  .opinion .autor b { display: block; color: var(--texto); font-weight: 600; }
+  .cifras { list-style: none; display: grid; gap: 12px; }
+  .cifras li { display: grid; grid-template-columns: 48px 1fr; column-gap: 18px; align-items: center; background: #fff; border-radius: 18px; padding: 22px 24px; box-shadow: var(--sombra); }
+  .cifras .marca-ok { width: 48px; height: 48px; border-radius: 50%; background: var(--violeta-claro); color: var(--violeta); display: grid; place-items: center; grid-row: span 2; }
+  .cifras .marca-ok svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .cifras b { font: 700 28px/1.1 var(--titulos); font-variant-numeric: tabular-nums; }
+  .cifras span { font-size: 15px; line-height: 1.4; color: var(--texto-2); }
+  .cifras .falta, .opinion .falta { color: #b26b12; }
+  .opinion .pendiente { align-self: flex-start; }
+  .resenas { margin-top: 12px; text-align: right; }
+  .resenas .enlace { font-size: 15px; }
+
+  /* ---------- 5. Tu revisión: con quién platicas y qué te llevas ---------- */
+  .revision { display: grid; grid-template-columns: 360px 1fr; gap: 20px; align-items: stretch; }
+  .revision-derecha { display: flex; flex-direction: column; }
+  .revision-derecha .pasos { flex: 1; }
+  .revision-derecha .sigue { margin-top: 16px; }
+  .pasos { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: paso; }
+  .paso { position: relative; background: #fff; border-radius: 18px; padding: 28px 26px 30px; box-shadow: var(--sombra); }
+  .paso::before {
+    counter-increment: paso; content: counter(paso);
+    display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+    background: var(--violeta-claro); color: var(--violeta-hondo); font: 700 15px/1 var(--titulos);
+  }
+  .bloque.blanco .paso { background: var(--lienzo); box-shadow: none; }
+  .paso h3 { font-family: var(--titulos); font-weight: 700; font-size: 20px; line-height: 1.2; margin-top: 20px; }
+  .paso p { font-size: 15px; line-height: 1.45; color: var(--texto-2); margin-top: 8px; }
+  .paso sup { font-size: .6em; }
+
+  /* Quién está detrás: la cita es con él */
+  .persona { background: var(--violeta); color: #fff; border-radius: 22px; padding: 32px 30px; display: flex; flex-direction: column; }
+  .persona .cara { width: 88px; height: 88px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 4px rgba(255, 255, 255, .22); }
+  .persona .cara img { width: 100%; height: 100%; object-fit: cover; }
+  .persona .insignia { width: 64px; height: 64px; display: grid; place-items: center; background: rgba(255, 255, 255, .16); box-shadow: none; }
+  .persona .insignia .icono { width: 32px; height: 32px; color: #fff; }
+  .persona .eti { margin-top: 22px; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: rgba(255, 255, 255, .66); }
+  .persona blockquote {
+    margin-top: 8px; font-family: var(--titulos); font-weight: 700; font-size: 23px; line-height: 1.22; text-wrap: balance;
+  }
+  .persona p { font-size: 15px; line-height: 1.5; color: rgba(255, 255, 255, .8); margin-top: 12px; }
+  .persona .firma { margin-top: auto; padding-top: 20px; font-size: 14px; color: rgba(255, 255, 255, .72); }
+  .persona .firma b { color: #fff; }
+  .persona .pendiente { align-self: flex-start; margin: 20px 0 0; border-color: #ffd29a; color: #ffe2bd; }
+  .pendiente {
+    display: inline-block; margin-bottom: 12px; padding: 3px 9px; border-radius: 999px;
+    border: 1px dashed #d98a2b; color: #b26b12; font: 600 11px/1.4 var(--fuente); letter-spacing: .06em; text-transform: uppercase;
+  }
+
+  /* ---------- 6. Preguntas ---------- */
+  .lista { background: #fff; border-radius: 18px; box-shadow: var(--sombra); overflow: hidden; }
+  .lista details + details { border-top: 1px solid var(--linea); }
+  .lista summary {
+    list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    padding: 22px 28px; font-size: 18px; font-weight: 600;
+  }
+  .lista summary::-webkit-details-marker { display: none; }
+  .lista summary i { flex: none; position: relative; width: 30px; height: 30px; border-radius: 50%; background: rgba(21, 18, 31, .06); transition: transform .4s var(--curva); }
+  .lista summary i::before, .lista summary i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; border-radius: 1px; background: var(--texto); transform: translate(-50%, -50%); }
+  .lista summary i::after { transform: translate(-50%, -50%) rotate(90deg); }
+  .lista details[open] summary i { transform: rotate(45deg); }
+  .lista details p { padding: 0 28px 24px; max-width: 760px; font-size: 16px; line-height: 1.55; color: var(--texto-2); }
+
+  /* ---------- 7. Contacto y dónde estamos ---------- */
+  .cierre { background: var(--fondo); padding: 104px 0 96px; }
+  .cierre .cabeza { text-align: center; }
+  .cierre .cabeza h2 { font-size: clamp(30px, 3.4vw, 46px); }
+  .cierre .cabeza .bajada { margin: 12px auto 0; font-size: 19px; }
+  .contacto { display: grid; grid-template-columns: 1.55fr 1fr; gap: 20px; }
+  .lugar {
+    position: relative; display: grid; grid-template-rows: 1fr auto; overflow: hidden;
+    border-radius: 22px; background: var(--lienzo); min-height: 460px;
+  }
+  .lugar .mapa { position: relative; background: #e9e6ef; min-height: 280px; }
+  .lugar iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: saturate(.35) contrast(1.02); }
+  .lugar .datos { padding: 26px 28px 28px; display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; align-items: end; }
+  .lugar .eti, .camino .eti { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--texto-2); }
+  .lugar h3 { font-family: var(--titulos); font-weight: 700; font-size: 26px; line-height: 1.15; margin-top: 6px; }
+  .lugar p { font-size: 16px; line-height: 1.5; color: var(--texto-2); margin-top: 8px; max-width: 460px; }
+  .caminos { display: grid; grid-template-rows: 1fr 1fr auto; gap: 20px; }
+  .camino {
+    display: flex; flex-direction: column; padding: 28px; border-radius: 22px; background: var(--lienzo);
+    transition: transform .5s var(--curva), box-shadow .5s var(--curva);
+  }
+  .camino:hover { transform: translateY(-3px); box-shadow: var(--sombra-alta); }
+  .camino .icono { width: 30px; height: 30px; margin-bottom: 16px; }
+  .camino h3 { font-family: var(--titulos); font-weight: 700; font-size: 22px; line-height: 1.2; margin-top: 4px; }
+  .camino .enlace { margin-top: auto; padding-top: 14px; }
+  .camino.whatsapp { background: #e6f7ec; color: #0b3d22; }
+  .camino.whatsapp .icono { color: #1fa855; fill: currentColor; stroke: none; }
+  .camino.whatsapp .eti { color: rgba(11, 61, 34, .6); }
+  .camino.whatsapp .enlace { color: #0f7a3d; }
+  /* La agenda es el camino principal: violeta lleno; WhatsApp queda para quien prefiere escribir */
+  .camino.agenda { background: var(--violeta); color: #fff; }
+  .camino.agenda .icono { color: #fff; }
+  .camino.agenda .eti { color: rgba(255, 255, 255, .7); }
+  .camino.agenda .enlace { color: #fff; font-weight: 600; }
+  .horario { padding: 4px 4px 0; font-size: 14px; line-height: 1.55; color: var(--texto-2); }
+  .horario b { color: var(--texto); font-weight: 600; }
+
+  /* ---------- Pie ---------- */
+  footer { border-top: 1px solid var(--linea); background: var(--fondo); font-size: 13px; color: var(--texto-2); }
+  footer .dentro { max-width: var(--ancho); margin: 0 auto; padding: 32px 24px 36px; }
+  footer .fila { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; }
+  footer .marca img { height: 26px; width: auto; }
+  footer .marca p { margin-top: 10px; line-height: 1.5; }
+  footer ul { list-style: none; display: grid; gap: 8px; text-align: right; }
+  footer ul a:hover { color: var(--texto); }
+  footer .notas { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--linea); font-size: 12px; line-height: 1.5; display: flex; justify-content: space-between; gap: 24px; }
+
+  /* ---------- Escríbenos: aparece después de la portada y se va en el contacto ---------- */
+  .especialista {
+    position: fixed; right: 24px; bottom: 24px; z-index: 30; display: flex; align-items: center; gap: 12px;
+    opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .4s var(--curva), transform .5s var(--curva);
+  }
+  .especialista.activa { opacity: 1; transform: none; pointer-events: auto; }
+  .especialista .cara { position: relative; width: 56px; height: 56px; border-radius: 50%; box-shadow: 0 0 0 3px #fff, 0 10px 30px rgba(21, 18, 31, .22); }
+  .especialista .cara img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+  .especialista .cara.wa { display: grid; place-items: center; background: #25d366; }
+  .especialista .cara.wa svg { width: 28px; height: 28px; fill: #fff; }
+  .especialista .cara i { position: absolute; right: 0; bottom: 0; width: 13px; height: 13px; border-radius: 50%; background: #25d366; box-shadow: 0 0 0 2.5px #fff; }
+  .especialista .globo {
+    padding: 10px 16px; border-radius: 999px; background: rgba(255, 255, 255, .95); white-space: nowrap;
+    font-size: 14px; color: var(--texto-2); box-shadow: 0 8px 24px rgba(21, 18, 31, .14);
+    opacity: 0; transform: translateX(10px); transition: opacity .4s var(--curva), transform .5s var(--curva);
+  }
+  .especialista .globo b { color: var(--texto); font-weight: 600; }
+  .especialista:hover .globo, .especialista.asoma .globo { opacity: 1; transform: none; }
+
+  /* Selector para comparar con la versión anterior (solo maqueta) */
+  .version { position: fixed; left: 20px; bottom: 20px; z-index: 20; font-size: 12px; padding: 8px 14px; border-radius: 999px; background: var(--texto); color: #fff; opacity: .85; }
+
+  /* ---------- Movimiento ---------- */
+  @keyframes aparece { from { opacity: 0; transform: scale(.96); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
+  @keyframes sube { from { opacity: 0; transform: translateY(16px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+  @keyframes gira { to { transform: rotate(360deg); } }
+  @keyframes sella { 0% { transform: scale(.4); opacity: 0; } 60% { transform: scale(1.08); opacity: 1; } 100% { transform: none; } }
+  @keyframes traza { to { stroke-dashoffset: 0; } }
+  .revela { opacity: 0; transform: translateY(24px); transition: opacity 1s var(--curva), transform 1s var(--curva); }
+  .revela.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 960px) {
+    /* En tablet y celular: el titular, luego la tarjeta y al final la prueba */
+    .portada-dentro { grid-template-columns: 1fr; grid-template-areas: "texto" "cita" "prueba"; padding-top: 40px; }
+    .portada-texto { padding-top: 0; }
+    .cita { margin-top: 36px; max-width: 560px; }
+    .dolores { grid-template-columns: 1fr 1fr; }
+    .pasos { grid-template-columns: 1fr; }
+    .casos { grid-template-columns: 1fr; }
+    .confianza, .revision { grid-template-columns: 1fr; }
+    .contacto { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    nav ul { display: none; }
+    .portada-dentro { padding: 32px 16px 64px; }
+    .cita { padding: 26px 20px 22px; border-radius: 24px; }
+    .dias { margin: 0 -20px; padding: 2px 20px 4px; }
+    .cita h2 { font-size: 25px; }
+    .sigue { flex-direction: column; align-items: stretch; padding: 20px; gap: 14px; }
+    .sigue .boton { justify-content: center; }
+    .opinion { padding: 28px 24px; }
+    .resenas { text-align: left; }
+    section.bloque { padding: 72px 0; }
+    .dolores { grid-template-columns: 1fr; gap: 10px; }
+    .dolor { padding: 20px 56px 20px 20px; column-gap: 14px; }
+    .dolor strong { font-size: 17px; }
+    .casilla { right: 18px; top: 20px; }
+    .veredicto { flex-direction: column; align-items: stretch; padding: 20px; gap: 16px; }
+    .veredicto .boton { justify-content: center; }
+    /* En móvil el logo va arriba del texto y la escena entra en el flujo: no se encima con ningún largo de texto */
+    .caso { height: auto; padding: 24px 24px 0; }
+    .logo-cliente, .logo-cliente.ovalo { position: static; margin-bottom: 18px; }
+    .logo-cliente img { height: 34px; }
+    .logo-cliente.ovalo img { height: 42px; }
+    .caso .escena { position: relative; top: auto; left: auto; margin-top: 28px; }
+    .brasa .escena { width: 150%; margin-left: -6%; margin-bottom: -26%; }
+    .verde .escena { width: 140%; margin-left: 16%; margin-bottom: -18%; }
+    .verde .escena .movil { width: 30%; left: -16%; }
+    .veredicto .lado { flex-direction: column; align-items: stretch; gap: 14px; text-align: center; }
+    .pasos { grid-template-columns: 1fr; gap: 10px; }
+    .paso { display: grid; grid-template-columns: 34px 1fr; column-gap: 16px; padding: 22px 20px; }
+    .paso::before { grid-row: span 2; }
+    .paso h3 { margin-top: 4px; font-size: 18px; }
+    .persona { padding: 28px 24px; }
+    .lista summary { padding: 20px; font-size: 17px; }
+    .lista details p { padding: 0 20px 22px; }
+    .cierre { padding: 80px 0 72px; }
+    .lugar .datos { grid-template-columns: 1fr; padding: 22px; }
+    .caminos { grid-template-rows: none; gap: 12px; }
+    .camino { padding: 22px; }
+    footer .fila { flex-direction: column; }
+    footer ul { text-align: left; }
+    footer .notas { flex-direction: column; }
+    .version { display: none; }
+    .especialista { right: 16px; bottom: 16px; }
+    .especialista .cara { width: 50px; height: 50px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before { animation: none !important; transition: none !important; }
+    .revela { opacity: 1; transform: none; }
+  }
+</style>
+<!-- Solo maqueta: ?fuente=Sora (o Lexend, Manrope, Figtree, Plus Jakarta Sans) prueba la portada con otra base -->
+<script>
+  (() => {
+    const BASES = ["Plus Jakarta Sans", "Sora", "Lexend", "Manrope", "Figtree"]
+    const f = new URLSearchParams(location.search).get("fuente")
+    if (!BASES.includes(f)) return
+    const l = document.createElement("link")
+    l.rel = "stylesheet"
+    l.href = `https://fonts.googleapis.com/css2?family=${f.replace(/ /g, "+")}:wght@400;500;600;700&display=swap`
+    document.head.appendChild(l)
+    document.documentElement.style.setProperty("--fuente", `"${f}", -apple-system, sans-serif`)
+  })()
+</script>
+</head>
+<body>
+
+<nav>
+  <div class="dentro">
+    <a href="#" aria-label="BR TECH, inicio"><img src="img/brtech-horizontal-oscuro.svg" alt="BR TECH Digital Systems" style="height:30px;width:auto" /></a>
+    <ul>
+      <li><a href="#trabajo">Trabajo</a></li>
+      <li><a href="#revision">Tu revisión</a></li>
+      <li><a href="#preguntas">Preguntas</a></li>
+      <li><a href="#contacto">Dónde estamos</a></li>
+    </ul>
+    <a class="pildora ir-agenda" href="#agenda">Agendar revisión</a>
+  </div>
+</nav>
+
+<!-- 1. Lo que vendemos es la cita: la tarjeta para agendar vive en la portada, como el registro de AgendaPro.
+     En Next, cada paso usa la disponibilidad real de consultarDisponibilidad y «Confirmar» llama a AgendarConsulta -->
+<header class="portada">
+  <div class="portada-dentro">
+    <div class="portada-texto">
+      <p class="ceja">Software a la medida · San Juan del Río, Qro.</p>
+      <h1>Tu negocio es diferente. <span>Tu software también debería serlo.</span></h1>
+      <p class="apoyo">Agenda <b>una revisión de 30 minutos</b> con nuestro equipo. Revisamos cómo trabajas hoy y te decimos qué se puede resolver con un sistema. Sin costo y sin compromiso.</p>
+      <ul class="giros" aria-label="Para quién trabajamos">
+        <li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h2a2 2 0 0 0 2-2V2M6 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>Restaurantes</li>
+        <li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18l-1.5-5h-15ZM4 9v11h16V9M9 20v-6h6v6"/></svg>Puntos de venta</li>
+        <li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>Venta en ruta</li>
+      </ul>
+    </div>
+
+    <aside class="cita" id="agenda" aria-labelledby="cita-titulo">
+      <!-- Paso 1: lo fácil primero (giro, día y hora). Nada de datos personales todavía -->
+      <form id="paso-elegir" novalidate>
+        <h2 id="cita-titulo">Agenda tu revisión</h2>
+        <p class="gancho">Sin costo · 30 minutos <span>· por videollamada o llamada</span></p>
+        <fieldset>
+          <legend>¿Qué negocio tienes? <i>(opcional)</i></legend>
+          <div class="opciones" data-grupo="giro">
+            <button class="op" type="button" aria-pressed="false" data-valor="Restaurante">Restaurante</button>
+            <button class="op" type="button" aria-pressed="false" data-valor="Punto de venta">Punto de venta</button>
+            <button class="op" type="button" aria-pressed="false" data-valor="Venta en ruta">Venta en ruta</button>
+            <button class="op" type="button" aria-pressed="false" data-valor="Otro">Otro</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Elige el día</legend>
+          <div class="dias" id="dias" aria-label="Días con espacio"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Y la hora <i>· hora del centro de México</i></legend>
+          <div class="horas" id="horas" aria-label="Horarios disponibles"></div>
+        </fieldset>
+        <button class="boton" type="submit" id="continuar" aria-disabled="true">Continuar
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="ayuda" id="ayuda-elegir" aria-live="polite">Elige día y hora para continuar.</p>
+      </form>
+
+      <!-- Paso 2: solo lo necesario para confirmar (lo mismo que pide /agendar) -->
+      <form id="paso-datos" novalidate hidden>
+        <h2>¿A quién buscamos?</h2>
+        <div class="resumen"><b id="resumen-cuando"></b><button type="button" id="cambiar">Cambiar</button></div>
+        <label><span>Tu nombre</span><input name="nombre" autocomplete="name" required maxlength="120" /></label>
+        <label><span>Tu WhatsApp</span><input name="telefono" type="tel" autocomplete="tel" inputmode="tel" placeholder="427 123 4567" required maxlength="30" />
+          <small>Por aquí te confirmamos y te mandamos el enlace.</small></label>
+        <fieldset>
+          <legend>¿Cómo prefieres platicar?</legend>
+          <div class="opciones" data-grupo="modalidad">
+            <button class="op" type="button" aria-pressed="true" data-valor="videollamada"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>Videollamada</button>
+            <button class="op" type="button" aria-pressed="false" data-valor="llamada"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>Llamada</button>
+          </div>
+        </fieldset>
+        <div class="temas" id="temas" hidden><b>Llevas a la plática</b><span id="temas-lista"></span></div>
+        <button class="boton" type="submit" id="confirmar" aria-disabled="true">Confirmar mi revisión</button>
+        <p class="ayuda" id="ayuda-datos" aria-live="polite">Falta tu nombre y tu WhatsApp.</p>
+      </form>
+
+      <!-- Espera con pasos y sello: momento que importa -->
+      <div class="esperando" id="paso-espera" hidden role="status"><span class="giro"></span><p id="espera-texto">Apartando tu horario…</p></div>
+      <div class="listo" id="paso-listo" hidden tabindex="-1">
+        <div class="sello"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+        <h2 id="listo-titulo"></h2>
+        <p id="listo-detalle"></p>
+        <a class="boton" id="listo-calendario" href="#" target="_blank" rel="noopener">Agregar a mi calendario</a>
+        <button class="enlace" type="button" id="otra" style="all:unset;cursor:pointer;color:var(--violeta);font-size:15px;display:inline-block;margin-top:16px">Agendar otra</button>
+      </div>
+    </aside>
+
+    <div class="portada-prueba">
+      <div class="producto"><img src="img/dispositivos/ipad-cierre.webp" alt="Cierre del día en Cesmar Soft: panel en tableta y app de ruta en el celular" width="1400" height="793" /></div>
+      <p class="prueba"><img src="../../../public/clientes/parrilla-nortena/logo-arracheras.png" alt="Parrilla Norteña" />
+        <span><b>Parrilla Norteña</b> ya opera sus sucursales con un sistema hecho por nosotros.</span></p>
+    </div>
+  </div>
+</header>
+
+<!-- 2. Que se sientan escuchados: lo primero después de la portada -->
+<section class="bloque" id="suena">
+  <div class="cabeza revela">
+    <h2 class="titular"><span class="acento">¿Te suena?</span> <span class="gris">Es lo que más nos cuentan.</span></h2>
+    <p class="bajada">Marca lo que te pasa hoy. Lo llevamos a tu revisión para empezar por ahí.</p>
+  </div>
+  <div class="dentro-ancho">
+    <div class="dolores" id="dolores">
+      <button class="dolor revela" type="button" aria-pressed="false" data-mensaje="el corte de caja no cuadra">
+        <svg class="icono" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h4"/></svg>
+        <strong>El corte de caja no cuadra.</strong>
+        <span class="respuesta">Cada venta queda registrada y el corte sale solo al cerrar el día.</span>
+        <i class="casilla" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i>
+      </button>
+      <button class="dolor revela" type="button" aria-pressed="false" data-mensaje="me entero tarde de que se acabó un producto">
+        <svg class="icono" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>
+        <strong>Me entero de que se acabó algo cuando el cliente lo pide.</strong>
+        <span class="respuesta">El sistema te avisa antes de que se acabe.</span>
+        <i class="casilla" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i>
+      </button>
+      <button class="dolor revela" type="button" aria-pressed="false" data-mensaje="mi operación vive en WhatsApp, Excel y libretas">
+        <svg class="icono" viewBox="0 0 24 24"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2Z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg>
+        <strong>Mi operación vive en WhatsApp, Excel y libretas.</strong>
+        <span class="respuesta">Todo en un solo lugar, y lo consultas desde tu celular.</span>
+        <i class="casilla" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i>
+      </button>
+      <button class="dolor revela" type="button" aria-pressed="false" data-mensaje="si yo no estoy, el negocio no avanza">
+        <svg class="icono" viewBox="0 0 24 24"><circle cx="10" cy="8" r="5"/><path d="M2 21a8 8 0 0 1 12.9-6.3M17 17l5 5M22 17l-5 5"/></svg>
+        <strong>Si yo no estoy, el negocio no avanza.</strong>
+        <span class="respuesta">Tu equipo sabe qué sigue y tú lo ves desde donde estés.</span>
+        <i class="casilla" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i>
+      </button>
+      <button class="dolor revela" type="button" aria-pressed="false" data-mensaje="se pierde producto y nadie responde por él">
+        <svg class="icono" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m9.5 10.5 5 5M14.5 10.5l-5 5"/></svg>
+        <strong>Se pierde producto y nadie responde por él.</strong>
+        <span class="respuesta">Cada movimiento queda con nombre, fecha y hora.</span>
+        <i class="casilla" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i>
+      </button>
+      <button class="dolor revela" type="button" aria-pressed="false" data-mensaje="no sé cuánto gano realmente">
+        <svg class="icono" viewBox="0 0 24 24"><path d="m22 17-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/></svg>
+        <strong>Vendo, pero no sé cuánto gano realmente.</strong>
+        <span class="respuesta">Ventas, gastos y ganancia, a la vista cada día.</span>
+        <i class="casilla" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i>
+      </button>
+    </div>
+    <div class="veredicto revela" aria-live="polite">
+      <p id="veredicto-texto">No hay respuestas incorrectas.</p>
+      <div class="lado">
+        <a class="enlace" id="veredicto-wa" href="#" target="_blank" rel="noopener">Prefiero escribir</a>
+        <a class="boton ir-agenda" href="#agenda"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span id="veredicto-accion">Agendar mi revisión</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. El trabajo: cada cliente aparece una sola vez en la página -->
+<section class="bloque blanco" id="trabajo">
+  <div class="cabeza revela">
+    <h2 class="titular"><span class="acento">Trabajo.</span> <span class="gris">Hecho a la medida de quien lo usa.</span></h2>
+  </div>
+  <div class="dentro-ancho">
+    <div class="casos">
+      <!-- Cliente con autorización para mostrar su logo (2026-12-02) -->
+      <article class="caso brasa revela">
+        <span class="logo-cliente"><img src="../../../public/clientes/parrilla-nortena/logo-arracheras.png" alt="Parrilla Norteña" /></span>
+        <p class="eti"><span class="estado">En operación</span> · Restaurantes</p>
+        <h3>Parrilla Norteña opera sus sucursales con Parrilla Soft.</h3>
+        <p class="dato">Cobran en la caja, el pedido llega a cocina y el cierre de cada sucursal se revisa desde el celular.</p>
+        <img class="escena" src="img/dispositivos/macbook-cocina.webp" alt="Parrilla Soft: comandas en cocina" />
+      </article>
+      <!-- Cliente con autorización para mostrar su logo (2026-12-02). Cesmar Soft está en construcción: siempre «Próximamente» -->
+      <article class="caso verde revela">
+        <span class="logo-cliente ovalo"><img src="img/clientes/tio-beto.webp" alt="Tío Beto, productos de maíz" /></span>
+        <p class="eti"><span class="estado">Próximamente</span> · Distribución en ruta</p>
+        <h3>La distribuidora de Tío Beto estrena Cesmar Soft.</h3>
+        <p class="dato">El repartidor cobra en la tienda y la venta de cada camioneta se ve al instante.</p>
+        <div class="escena">
+          <img class="web" src="img/sistema/web-8.webp" alt="Panel de ventas y finanzas de Cesmar Soft" />
+          <img class="movil" src="img/sistema/app-3.webp" alt="App de venta en ruta de Cesmar Soft" />
+        </div>
+      </article>
+    </div>
+    <div class="sigue revela">
+      <p><b>¿Algo así para tu negocio?</b> En tu revisión vemos qué se puede hacer y por dónde empezar.</p>
+      <a class="boton ir-agenda" href="#agenda"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Agendar mi revisión</a>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Confianza: una opinión real y tres cifras reales. Todo lo naranja se llena con datos reales antes de publicar -->
+<section class="bloque" id="confianza">
+  <div class="cabeza revela">
+    <h2 class="titular"><span class="acento">Confianza.</span> <span class="gris">Lo que dicen quienes ya trabajan con nosotros.</span></h2>
+  </div>
+  <div class="dentro-ancho">
+    <div class="confianza">
+      <figure class="opinion revela">
+        <span class="pendiente">Opinión por autorizar</span>
+        <h3 class="falta">[El resumen de lo que dice, en una frase]</h3>
+        <blockquote class="falta">“[Lo que dice el dueño de Parrilla Norteña sobre el sistema, con sus palabras y con su permiso para publicarlo.]”</blockquote>
+        <div class="estrellas" aria-label="5 de 5"><svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg></div>
+        <figcaption class="autor"><img src="../../../public/clientes/parrilla-nortena/logo-arracheras.png" alt="" />
+          <p><b class="falta">[Nombre]</b>[Cargo] de Parrilla Norteña</p></figcaption>
+      </figure>
+      <div>
+        <ul class="cifras">
+          <li class="revela"><i class="marca-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><b class="falta">[N] sucursales</b><span>operan todos los días con Parrilla Soft.</span></li>
+          <li class="revela"><i class="marca-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><b class="falta">[N] ventas</b><span>registradas en nuestros sistemas este año.</span></li>
+          <li class="revela"><i class="marca-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><b class="falta">[4.9] en Google</b><span>con [N] reseñas de clientes.</span></li>
+        </ul>
+        <p class="resenas revela"><a class="enlace" href="https://maps.google.com/?cid=3807320804895732616" target="_blank" rel="noopener">Lee las reseñas en Google</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Tu revisión: quita el miedo a agendar. Con quién platicas, qué pasa en los 30 minutos y qué sigue -->
+<section class="bloque blanco" id="revision">
+  <div class="cabeza revela">
+    <h2 class="titular"><span class="acento">Tu revisión.</span> <span class="gris">Treinta minutos que te sirven aunque no contrates.</span></h2>
+  </div>
+  <div class="dentro-ancho">
+    <div class="revision">
+      <div class="persona revela">
+        <div class="cara insignia" aria-hidden="true"><svg class="icono" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <p class="eti">Platicas con</p>
+        <blockquote>“Antes de proponerte nada, queremos ver cómo trabaja tu negocio.”</blockquote>
+        <p>Te atiende una persona de nuestro equipo, no un bot, y el mismo equipo construye tu sistema.</p>
+        <span class="pendiente">Texto por aprobar</span>
+        <p class="firma"><b>Equipo BR TECH</b> · San Juan del Río, Qro.</p>
+      </div>
+      <div class="revision-derecha">
+        <ol class="pasos">
+          <li class="paso revela"><h3>Nos cuentas cómo trabajas.</h3><p>Quién vende, quién cobra y dónde se atora. Por videollamada o llamada, a la hora que elegiste.</p></li>
+          <li class="paso revela"><h3>Te decimos qué se puede resolver.</h3><p>Qué conviene hacer primero y qué puede esperar. Si no hace falta un sistema, también te lo decimos.</p></li>
+          <li class="paso revela"><h3>Recibes tu propuesta en 48 horas.</h3><p>Por escrito, con alcance, tiempos y precio. La revisas con calma y decides tú.</p></li>
+        </ol>
+        <div class="sigue revela">
+          <p><b>Si decides seguir,</b> ves las pantallas antes de construir, pagas por etapas y tienes seis meses de soporte incluidos.<sup>1</sup></p>
+          <a class="boton ir-agenda" href="#agenda"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Agendar mi revisión</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Preguntas: primero las de la cita, luego las del proyecto -->
+<section class="bloque" id="preguntas">
+  <div class="cabeza revela">
+    <h2 class="titular"><span class="acento">Preguntas.</span> <span class="gris">Todo claro antes de agendar.</span></h2>
+  </div>
+  <div class="dentro-ancho">
+    <div class="lista revela">
+      <details open>
+        <summary>¿La revisión tiene costo?<i aria-hidden="true"></i></summary>
+        <p>No. Son treinta minutos sin costo y sin compromiso. Si al final no es para ti, no pasa nada.</p>
+      </details>
+      <details>
+        <summary>¿Cuánto cuesta un sistema?<i aria-hidden="true"></i></summary>
+        <p>Depende de cómo opera tu negocio: cada sistema se cotiza a la medida. Después de la revisión te mandamos la propuesta con precio en 48 horas.</p>
+      </details>
+      <details>
+        <summary>¿Cuánto tiempo toma?<i aria-hidden="true"></i></summary>
+        <p>Entre 30 y 60 días en la mayoría de los proyectos. El plazo exacto depende del alcance y de qué tan rápido tu equipo valide cada avance.</p>
+      </details>
+      <details>
+        <summary>¿Necesito saber de tecnología?<i aria-hidden="true"></i></summary>
+        <p>No. Nosotros nos encargamos de toda la parte técnica y capacitamos a tu equipo en tu negocio para que use el sistema con confianza desde el primer día.</p>
+      </details>
+      <details>
+        <summary>¿Qué pasa cuando terminan?<i aria-hidden="true"></i></summary>
+        <p>Cada proyecto incluye 6 meses de soporte. Después puedes contratar un plan de soporte continuo o seguir con tu propio equipo.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Contacto y dónde estamos, juntos -->
+<section class="cierre" id="contacto">
+  <div class="cabeza revela">
+    <h2 class="titular">Tu revisión, en treinta minutos.</h2>
+    <p class="bajada">Elige día y hora; te confirmamos por WhatsApp.</p>
+  </div>
+  <div class="dentro-ancho">
+    <div class="contacto">
+      <div class="lugar revela">
+        <div class="mapa">
+          <iframe title="Mapa de San Juan del Río, Querétaro" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=San+Juan+del+R%C3%ADo,+Quer%C3%A9taro&z=12&output=embed"></iframe>
+        </div>
+        <div class="datos">
+          <div>
+            <p class="eti">Dónde estamos</p>
+            <h3>San Juan del Río, Querétaro.</h3>
+            <p>Vamos a tu negocio en San Juan del Río y alrededores. Si estás más lejos, platicamos por videollamada.</p>
+          </div>
+          <a class="enlace" href="https://maps.google.com/?cid=3807320804895732616" target="_blank" rel="noopener">Ver en Google Maps</a>
+        </div>
+      </div>
+      <div class="caminos">
+        <a class="camino agenda revela ir-agenda" href="#agenda">
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+          <p class="eti">Sin costo · 30 minutos</p>
+          <h3>Agenda tu revisión.</h3>
+          <span class="enlace">Elegir día y hora</span>
+        </a>
+        <a class="camino whatsapp revela" href="https://wa.me/524272011625?text=Hola%2C%20me%20interesa%20una%20revisi%C3%B3n%20para%20mi%20negocio." target="_blank" rel="noopener">
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.79h0a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37A9.86 9.86 0 0 1 2.17 11.9c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.89-9.89 9.89m8.42-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h0c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41Z"/></svg>
+          <p class="eti">¿Prefieres escribir?</p>
+          <h3>Escríbenos por WhatsApp.</h3>
+          <span class="enlace">427 201 1625</span>
+        </a>
+        <p class="horario revela"><b>Revisiones</b> · lunes a viernes de 16:30 a 19:00 y sábado de 9:00 a 13:00, por videollamada o llamada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="dentro">
+    <div class="fila">
+      <div class="marca">
+        <img src="img/brtech-horizontal-oscuro.svg" alt="BR TECH Digital Systems" />
+        <p>Software a la medida desde San Juan del Río, Querétaro.</p>
+      </div>
+      <ul>
+        <li><a href="https://wa.me/524272011625" target="_blank" rel="noopener">WhatsApp 427 201 1625</a></li>
+        <li><a href="https://maps.google.com/?cid=3807320804895732616" target="_blank" rel="noopener">Google Maps y reseñas</a></li>
+        <li><a href="/privacidad">Aviso de privacidad</a></li>
+      </ul>
+    </div>
+    <div class="notas">
+      <p>1. El soporte incluido cubre 6 meses a partir de la entrega, en horario comercial. Las operaciones críticas pueden contratar atención a emergencias.</p>
+      <p>© 2026 BR TECH Digital Systems</p>
+    </div>
+  </div>
+</footer>
+
+<a class="especialista" href="https://wa.me/524272011625?text=Hola%2C%20vi%20su%20sitio%20y%20me%20gustar%C3%ADa%20platicar%20sobre%20mi%20negocio." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <span class="globo"><b>¿Dudas?</b> Escríbenos</span>
+  <span class="cara wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.79h0a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37A9.86 9.86 0 0 1 2.17 11.9c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.89-9.89 9.89m8.42-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h0c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41Z"/></svg></span>
+</a>
+
+<a class="version" href="clara-ligera-v1.html">Ver versión anterior</a>
+
+<script>
+  // Modo captura (?captura): todo visible y sin animaciones
+  if (location.search.includes("captura")) {
+    const st = document.createElement("style")
+    st.textContent = "*,*::before,*::after{animation:none!important;transition:none!important}.revela{opacity:1!important;transform:none!important}"
+    document.head.appendChild(st)
+  }
+
+  // ---------- Agenda de la portada ----------
+  // Espacios con las reglas reales de /agendar: L–V 16:30–19:00, sábado 9:00–13:00, citas de 30 min, 3 h de anticipación, 14 días.
+  // En Next salen de consultarDisponibilidad y «Confirmar» llama a AgendarConsulta; aquí todo es de mentiras
+  const WA = "https://wa.me/524272011625?text="
+  const DIA = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"]
+  const DIA_LARGO = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"]
+  const MES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+  const hhmm = (f) => `${f.getHours()}:${String(f.getMinutes()).padStart(2, "0")}`
+  const fechaLarga = (f) => `${DIA_LARGO[f.getDay()]} ${f.getDate()} de ${MES[f.getMonth()]}`
+  const espacios = (() => {
+    const ahora = new Date(), desde = new Date(ahora.getTime() + 3 * 3600e3), dias = []
+    for (let i = 0; i <= 14 && dias.length < 8; i++) {
+      const d = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate() + i)
+      if (d.getDay() === 0) continue
+      const [ini, fin] = d.getDay() === 6 ? [540, 780] : [990, 1140]
+      const horas = []
+      for (let m = ini; m + 30 <= fin; m += 30) {
+        const h = new Date(d); h.setHours(Math.floor(m / 60), m % 60, 0, 0)
+        // Maqueta: algunos espacios aparecen ocupados para que se vea como la agenda real
+        if (h >= desde && (d.getDate() + m / 30) % 4 !== 1) horas.push(h)
+      }
+      if (horas.length) dias.push({ fecha: d, horas })
+    }
+    return dias
+  })()
+
+  const estado = { giro: null, dia: 0, hora: null, modalidad: "videollamada", temas: [] }
+  const $ = (id) => document.getElementById(id)
+  const tarjeta = $("agenda"), pasos = ["paso-elegir", "paso-datos", "paso-espera", "paso-listo"].map($)
+  const muestra = (id) => pasos.forEach((p) => (p.hidden = p.id !== id))
+
+  // Grupos de opción única (giro y modalidad); el giro se puede desmarcar porque es opcional
+  document.querySelectorAll(".opciones[data-grupo]").forEach((g) => g.addEventListener("click", (e) => {
+    const b = e.target.closest(".op"); if (!b) return
+    const quitar = g.dataset.grupo === "giro" && b.getAttribute("aria-pressed") === "true"
+    g.querySelectorAll(".op").forEach((o) => o.setAttribute("aria-pressed", String(!quitar && o === b)))
+    estado[g.dataset.grupo] = quitar ? null : b.dataset.valor
+  }))
+
+  const pintaDias = () => {
+    $("dias").innerHTML = espacios.map((d, i) =>
+      `<button class="op dia" type="button" aria-pressed="${i === estado.dia}" data-i="${i}" aria-label="${fechaLarga(d.fecha)}"><small>${DIA[d.fecha.getDay()]}</small><b>${d.fecha.getDate()}</b></button>`).join("")
+  }
+  const pintaHoras = () => {
+    const d = espacios[estado.dia]
+    $("horas").innerHTML = d ? d.horas.map((h, i) =>
+      `<button class="op" type="button" aria-pressed="${i === estado.hora}" data-i="${i}">${hhmm(h)}</button>`).join("") : ""
+  }
+  const revisaElegir = () => {
+    const listo = estado.hora !== null
+    $("continuar").setAttribute("aria-disabled", String(!listo))
+    $("ayuda-elegir").innerHTML = listo
+      ? `<b>${fechaLarga(espacios[estado.dia].horas[estado.hora])} a las ${hhmm(espacios[estado.dia].horas[estado.hora])}</b>. Falta poco.`
+      : "Elige una hora para continuar."
+  }
+  $("dias").addEventListener("click", (e) => {
+    const b = e.target.closest(".dia"); if (!b) return
+    estado.dia = +b.dataset.i; estado.hora = null
+    pintaDias(); pintaHoras(); revisaElegir()
+  })
+  $("horas").addEventListener("click", (e) => {
+    const b = e.target.closest(".op"); if (!b) return
+    estado.hora = +b.dataset.i
+    pintaHoras(); revisaElegir()
+  })
+  $("paso-elegir").addEventListener("submit", (e) => {
+    e.preventDefault()
+    if (estado.hora === null) { $("horas").querySelector(".op")?.focus(); return }
+    const h = espacios[estado.dia].horas[estado.hora]
+    $("resumen-cuando").textContent = `${fechaLarga(h)} · ${hhmm(h)}`
+    pintaTemas(); muestra("paso-datos"); revisaDatos()
+    $("paso-datos").elements.nombre.focus({ preventScroll: true })
+  })
+  $("cambiar").addEventListener("click", () => muestra("paso-elegir"))
+
+  // Paso 2: nada se bloquea sin motivo; la ayuda dice qué falta
+  const datos = $("paso-datos")
+  const revisaDatos = () => {
+    const nombre = datos.elements.nombre.value.trim(), tel = datos.elements.telefono.value.replace(/\D/g, "")
+    const faltan = [!nombre && "tu nombre", tel.length < 10 && "tu WhatsApp a 10 dígitos"].filter(Boolean)
+    $("confirmar").setAttribute("aria-disabled", String(faltan.length > 0))
+    $("ayuda-datos").textContent = faltan.length ? `Falta ${faltan.join(" y ")}.` : "Te llega la confirmación por WhatsApp."
+    return !faltan.length
+  }
+  datos.addEventListener("input", revisaDatos)
+  datos.addEventListener("submit", (e) => {
+    e.preventDefault()
+    if (!revisaDatos()) { (datos.elements.nombre.value.trim() ? datos.elements.telefono : datos.elements.nombre).focus(); return }
+    const h = espacios[estado.dia].horas[estado.hora], nombre = datos.elements.nombre.value.trim().split(" ")[0]
+    // Momento que importa: confirmar → espera con pasos → sello
+    muestra("paso-espera"); $("espera-texto").textContent = "Apartando tu horario…"
+    setTimeout(() => ($("espera-texto").textContent = "Avisando a nuestro equipo…"), 800)
+    setTimeout(() => {
+      $("listo-titulo").textContent = `Listo, ${nombre}. Te esperamos el ${fechaLarga(h)} a las ${hhmm(h)}.`
+      $("listo-detalle").textContent = `${estado.modalidad === "videollamada" ? "Videollamada" : "Llamada"} de 30 minutos. Te mandamos la confirmación por WhatsApp.`
+      const fin = new Date(h.getTime() + 30 * 60e3)
+      const f = (x) => `${x.getFullYear()}${String(x.getMonth() + 1).padStart(2, "0")}${String(x.getDate()).padStart(2, "0")}T${String(x.getHours()).padStart(2, "0")}${String(x.getMinutes()).padStart(2, "0")}00`
+      $("listo-calendario").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=America/Mexico_City&text=" +
+        encodeURIComponent("Revisión con BR TECH") + `&dates=${f(h)}/${f(fin)}`
+      muestra("paso-listo"); navigator.vibrate?.(40); $("paso-listo").focus({ preventScroll: true })
+    }, 1700)
+  })
+  $("otra").addEventListener("click", () => { estado.hora = null; datos.reset(); pintaHoras(); revisaElegir(); muestra("paso-elegir") })
+
+  // Todos los «Agendar» de la página llevan a la tarjeta y la señalan
+  document.querySelectorAll(".ir-agenda").forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault()
+    tarjeta.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" })
+    tarjeta.classList.add("llamada"); setTimeout(() => tarjeta.classList.remove("llamada"), 1600)
+    setTimeout(() => (pasos.find((p) => !p.hidden).querySelector('[aria-pressed="true"].dia, .op, input') || tarjeta).focus({ preventScroll: true }), 600)
+  }))
+
+  // ¿Te suena?: lo que marques viaja a la tarjeta (en Next, como ?dolores= a AgendarConsulta) y al mensaje de WhatsApp
+  const dolores = [...document.querySelectorAll(".dolor")]
+  const lista = (xs) => xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " y " + xs.at(-1)
+  const pintaTemas = () => {
+    $("temas").hidden = !estado.temas.length
+    $("temas-lista").textContent = lista(estado.temas).replace(/^./, (c) => c.toUpperCase()) + "."
+  }
+  const veredicto = () => {
+    estado.temas = dolores.filter((d) => d.getAttribute("aria-pressed") === "true").map((d) => d.dataset.mensaje)
+    const n = estado.temas.length
+    $("veredicto-texto").innerHTML = !n ? "No hay respuestas incorrectas."
+      : `<b>Marcaste ${n}.</b> ${n === 1 ? "Tiene solución." : "Tiene solución, y no hace falta resolverlo todo de golpe."} Lo vemos en tu revisión.`
+    $("veredicto-wa").href = WA + encodeURIComponent("Hola, vi su sitio y me gustaría platicar sobre mi negocio." + (n ? ` Hoy ${lista(estado.temas)}.` : ""))
+    pintaTemas()
+  }
+  dolores.forEach((d) => d.addEventListener("click", () => {
+    d.setAttribute("aria-pressed", d.getAttribute("aria-pressed") === "true" ? "false" : "true")
+    veredicto()
+  }))
+
+  pintaDias(); pintaHoras(); revisaElegir(); veredicto()
+
+  // Escríbenos: aparece al salir de la portada y se esconde en el contacto (ahí ya está todo)
+  const esp = document.querySelector(".especialista")
+  const vistos = { portada: true, contacto: false }
+  const actualiza = () => esp.classList.toggle("activa", !vistos.portada && !vistos.contacto)
+  const vigia = new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => { vistos[e.target.dataset.vigia] = e.isIntersecting })
+    actualiza()
+  }, { threshold: 0.05 })
+  document.querySelector(".portada").dataset.vigia = "portada"
+  document.getElementById("contacto").dataset.vigia = "contacto"
+  vigia.observe(document.querySelector(".portada"))
+  vigia.observe(document.getElementById("contacto"))
+  // El globo se asoma una vez, cuando el visitante ya vio el trabajo
+  new IntersectionObserver(([e], o) => {
+    if (!e.isIntersecting) return
+    o.disconnect()
+    esp.classList.add("asoma")
+    setTimeout(() => esp.classList.remove("asoma"), 6000)
+  }, { threshold: 0.4 }).observe(document.getElementById("trabajo"))
+
+  // Aparición al entrar en pantalla, escalonada por hermanos
+  const io = new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => {
+      if (!e.isIntersecting) return
+      const hermanos = [...e.target.parentElement.querySelectorAll(":scope > .revela")]
+      e.target.style.transitionDelay = Math.max(0, hermanos.indexOf(e.target)) * 80 + "ms"
+      e.target.classList.add("visible")
+      setTimeout(() => (e.target.style.transitionDelay = ""), 1400)
+      io.unobserve(e.target)
+    })
+  }, { threshold: 0.15 })
+  document.querySelectorAll(".revela").forEach((el) => io.observe(el))
+</script>
+</body>
+</html>
