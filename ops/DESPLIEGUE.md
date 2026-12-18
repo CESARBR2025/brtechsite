@@ -1,15 +1,19 @@
-# Despliegue — sitio BR TECH (VPS + Dokploy)
+# Despliegue — sitio BR TECH (`brt-prod-01` + Dokploy)
 
 ## Estado
 
-- BD `brtech_site` + rol `brtech_app` **ya creados** en el contenedor
-  `parrillasoft-db` (Postgres 17). Migración inicial aplicada.
-- Servicio en Dokploy: `br-tech-digital-systems-sitioweb-gfn1ha` (hoy 0/1, sin desplegar).
+- Servidor `brt-prod-01` desde el 2026-12-18. Dokploy: proyecto `brtech`.
+- App `brtech-web` (interno `brtech-web-bbrf09`): Dockerfile, auto-deploy desde `main`,
+  512 MB / 1 CPU, dominios `brtechds.com` y `www.brtechds.com` (Let's Encrypt; el apex
+  redirige a `www`).
+- Base: servicio Postgres 17 `brtech-db` (interno `brtech-db-syq2ev`, 256 MB / 0.5 CPU), base
+  `brtech`. Superusuario `brtech_admin` (solo operación); la app usa `brtech_app` (dueño de las
+  tablas, `CONNECTION LIMIT 5`, `statement_timeout=10s`, `idle_in_transaction_session_timeout=15s`).
 
 ## Variables de entorno (Dokploy → el servicio → Environment)
 
 ```
-DATABASE_URL=postgresql://brtech_app:<PASSWORD>@parrillasoft-db:5432/brtech_site
+DATABASE_URL=postgresql://brtech_app:<PASSWORD>@brtech-db-syq2ev:5432/brtech
 DB_POOL_MAX=3
 PANEL_PASSWORD=<contraseña fuerte del panel>
 PANEL_SESSION_SECRET=<openssl rand -hex 32>
@@ -24,9 +28,11 @@ Para mostrar transferencia bancaria en las notas de servicio, configura también
 Son opcionales: si falta alguna o la CLABE es inválida, la página invita a pedir
 los datos por WhatsApp. Sus valores se definen en Dokploy, nunca en el código.
 
-El `<PASSWORD>` de `brtech_app` es el generado al crear el rol (guardado aparte,
-no está en el repo). Si se perdió, rotarlo:
-`docker exec -it parrillasoft-db psql -U parrillasoft -c "ALTER ROLE brtech_app WITH PASSWORD '...';"`
+El host es el nombre interno de Dokploy, con su sufijo (*Internal Host* del servicio `brtech-db`).
+El `<PASSWORD>` de `brtech_app` está en el gestor de contraseñas (`brt-prod-01 / brtech_app`),
+no en el repo. Para rotarlo, en el servidor:
+`docker exec -it $(docker ps -qf name=brtech-db) psql -U brtech_admin -d brtech -c "ALTER ROLE brtech_app PASSWORD '...';"`
+y luego actualizar `DATABASE_URL` en Dokploy y volver a desplegar.
 
 ## Build
 
@@ -35,32 +41,32 @@ no está en el repo). Si se perdió, rotarlo:
   sin los archivos del repo), puerto **3000**.
 - La imagen usa la salida `standalone` (`NEXT_STANDALONE=1` dentro del Dockerfile)
   y arranca con `node server.js`; `/api/salud` es el healthcheck.
-- Mientras exista `brtechds-vps`, su app sigue con Nixpacks (`npm run build` /
-  `npm run start`), sin cambios.
 - Las migraciones siguen siendo manuales; ver «Migraciones en cada release».
 
 ## Migraciones en cada release
 
-Ejecutar tras desplegar (hook post-deploy de Dokploy, o manual):
+Se aplican a mano desde la Mac, por el túnel (ver «Desarrollo local»): la imagen no trae
+`node-pg-migrate`.
 
 ```
-npx dotenv -e .env -- node-pg-migrate -m src/modules/shared/infrastructure/db/migrations up
+npm run migrate:up
 ```
 
-En prod `DATABASE_URL` ya apunta a `parrillasoft-db:5432`, sin túnel.
+## Backups
 
-## Backups (pendiente — hacer antes del uso real)
-
-1. Copiar `ops/backup-brtech.sh` a `/root/scripts/backup-brtech.sh` en el VPS (`chmod +x`).
-2. Añadir a `crontab -e`:
-   `45 3 * * * /root/scripts/backup-brtech.sh >> /root/backups/brtech/backup.log 2>&1`
+`brt-prod-01` respalda `brtech` cada hora (`pg_dump -Fc` + roles, cifrado con `age`) en
+Backblaze B2, con 30 días de retención. Los scripts de operación viven fuera de este repo.
 
 ## Desarrollo local
 
-Túnel SSH a la BD del VPS:
+Túnel SSH a la base de `brt-prod-01` (el puerto 5433 está cerrado en el firewall; solo se
+llega por el túnel):
 
 ```
-ssh -i ~/.ssh/id_ed25519_hetzner -o ServerAliveInterval=30 -N -L 5433:127.0.0.1:5433 root@204.168.144.99
+ssh -i ~/.ssh/id_ed25519_brt_prod -o IdentitiesOnly=yes -o ServerAliveInterval=30 -N -L 5433:127.0.0.1:5433 root@167.233.104.1
 ```
+
+En `.env.local`: `DATABASE_URL=postgresql://brtech_app:<PASSWORD>@127.0.0.1:5433/brtech`.
+Ojo: es la base de producción.
 
 Luego `npm run dev`. Migraciones: `npm run migrate:up`.

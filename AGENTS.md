@@ -176,10 +176,10 @@ src/app/           Solo routing y composición: la página llama a un caso de us
 
 ### Base de datos
 
-`brtech_site` en el contenedor `parrillasoft-db` del VPS (Postgres 17, compartido
-con parrilla). Rol `brtech_app` con `CONNECTION LIMIT 5` y `statement_timeout`.
-En dev se llega por túnel SSH a `127.0.0.1:5433`. En prod (Dokploy) el host es
-`parrillasoft-db:5432` por la red `dokploy-network`.
+Base `brtech` en el servicio `brtech-db` de `brt-prod-01` (Postgres 17, solo del sitio).
+Rol `brtech_app` con `CONNECTION LIMIT 5` y `statement_timeout`. En dev se llega por túnel
+SSH a `127.0.0.1:5433` (ver `ops/DESPLIEGUE.md`). En prod (Dokploy) el host es
+`brtech-db-syq2ev:5432` por la red `dokploy-network`.
 
 ## Agentes de código (Codex)
 
