@@ -1,0 +1,17 @@
+node_modules
+.next
+.git
+.github
+.env
+.env.*
+!.env.example
+marketing
+docs
+ops
+contratos
+coverage
+*.md
+public/originales
+public/clientes/**/_originales
+Dockerfile
+.dockerignore
