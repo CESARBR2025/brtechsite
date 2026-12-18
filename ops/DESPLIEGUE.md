@@ -30,9 +30,14 @@ no está en el repo). Si se perdió, rotarlo:
 
 ## Build
 
-- Comando: `npm run build` · Start: `npm run start` (o el buildpack de Dokploy).
-- Límite de memoria del contenedor: **256 MB** (`mem_limit`) para proteger a parrilla.
-- La red debe ser `dokploy-network` (misma que `parrillasoft-db`).
+- En `brt-prod-01` (Dokploy, app `brtech-web`): **Build Type = Dockerfile**,
+  **Dockerfile Path** `Dockerfile`, **Docker Context Path** `.` (vacío deja a Docker
+  sin los archivos del repo), puerto **3000**.
+- La imagen usa la salida `standalone` (`NEXT_STANDALONE=1` dentro del Dockerfile)
+  y arranca con `node server.js`; `/api/salud` es el healthcheck.
+- Mientras exista `brtechds-vps`, su app sigue con Nixpacks (`npm run build` /
+  `npm run start`), sin cambios.
+- Las migraciones siguen siendo manuales; ver «Migraciones en cada release».
 
 ## Migraciones en cada release
 
